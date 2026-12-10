@@ -1,71 +1,47 @@
-\begin{thebibliography}{10}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{xx}
 
-\bibitem[Ayg{\"u}n(2017)]{aygun2017}
-Haydar Ayg{\"u}n.
-\newblock Characterization of acoustical properties of felt and carpet made of natural and environmentally friendly materials.
-\newblock \emph{Open Journal of Acoustics}, 7\penalty0 (2):\penalty0 27--38, 2017.
-\newblock \doi{10.4236/oja.2017.72004}.
-\newblock URL \url{https://doi.org/10.4236/oja.2017.72004}.
+\harvarditem{Ayg{\"u}n}{2017}{aygun2017}
+Ayg{\"u}n, H.  \harvardyearleft 2017\harvardyearright , `Characterization of acoustical properties of felt and carpet made of natural and environmentally friendly materials', {\em Open Journal of Acoustics} {\bf 7}(2),~27--38.
+\newline\harvardurl{https://doi.org/10.4236/oja.2017.72004}
 
-\bibitem[Champoux and Allard(1991)]{champoux1991}
-Yvan Champoux and Jean-Fran{\c{c}}ois Allard.
-\newblock Dynamic tortuosity and bulk modulus in air-saturated porous media.
-\newblock \emph{Journal of Applied Physics}, 70\penalty0 (4):\penalty0 1975--1979, 1991.
-\newblock \doi{10.1063/1.349482}.
-\newblock URL \url{https://doi.org/10.1063/1.349482}.
+\harvarditem{Champoux \harvardand\ Allard}{1991}{champoux1991}
+Champoux, Y. \harvardand\ Allard, J.-F.  \harvardyearleft 1991\harvardyearright , `Dynamic tortuosity and bulk modulus in air-saturated porous media', {\em Journal of Applied Physics} {\bf 70}(4),~1975--1979.
+\newline\harvardurl{https://doi.org/10.1063/1.349482}
 
-\bibitem[Dupont et~al.(2013)Dupont, Leclaire, Panneton, Verdi{\`e}re, and Elkoun]{dupont2013}
-Thomas Dupont, Philippe Leclaire, Raymond Panneton, K{\'e}vin Verdi{\`e}re, and Sa{\"i}d Elkoun.
-\newblock A method for measuring the acoustic properties of a porous sample mounted in a rigid ring in acoustic tubes.
-\newblock \emph{Proceedings of Meetings on Acoustics}, 19\penalty0 (1):\penalty0 065008, 2013.
-\newblock \doi{10.1121/1.4799701}.
-\newblock URL \url{https://doi.org/10.1121/1.4799701}.
+\harvarditem[Dupont et~al.]{Dupont, Leclaire, Panneton, Verdi{\`e}re \harvardand\ Elkoun}{2013}{dupont2013}
+Dupont, T., Leclaire, P., Panneton, R., Verdi{\`e}re, K. \harvardand\ Elkoun, S.  \harvardyearleft 2013\harvardyearright , `A method for measuring the acoustic properties of a porous sample mounted in a rigid ring in acoustic tubes', {\em Proceedings of Meetings on Acoustics} {\bf 19}(1),~065008.
+\newblock ICA 2013, Montreal, Canad{\'a}, 2--7 de junio.
+\newline\harvardurl{https://doi.org/10.1121/1.4799701}
 
-\bibitem[Eser et~al.(2025)Eser, Emmerich, Gurbuz, and Marburg]{eser2025}
-Martin Eser, Leon Emmerich, Caglar Gurbuz, and Steffen Marburg.
-\newblock Deep learning-assisted two-cavity method for estimating sound propagation characteristics in porous media.
-\newblock \emph{Journal of Theoretical and Computational Acoustics}, 33\penalty0 (2):\penalty0 2440001, 2025.
-\newblock \doi{10.1142/S2591728524400012}.
-\newblock URL \url{https://doi.org/10.1142/S2591728524400012}.
+\harvarditem[Eser et~al.]{Eser, Emmerich, Gurbuz \harvardand\ Marburg}{2025}{eser2025}
+Eser, M., Emmerich, L., Gurbuz, C. \harvardand\ Marburg, S.  \harvardyearleft 2025\harvardyearright , `Deep learning-assisted two-cavity method for estimating sound propagation characteristics in porous media', {\em Journal of Theoretical and Computational Acoustics} {\bf 33}(2),~2440001.
+\newline\harvardurl{https://doi.org/10.1142/S2591728524400012}
 
-\bibitem[{International Organization for Standardization}(1998)]{iso10534_2}
-{International Organization for Standardization}.
-\newblock {ISO} 10534-2: Acoustics -- determination of sound absorption coefficient and impedance in impedance tubes -- part 2: Transfer-function method.
-\newblock Technical report, International Organization for Standardization, Ginebra, Suiza, 1998.
+\harvarditem{{ISO}}{1998}{iso10534_2}
+{ISO}  \harvardyearleft 1998\harvardyearright , {ISO} 10534-2: Acoustics -- determination of sound absorption coefficient and impedance in impedance tubes -- part 2: Transfer-function method, Technical report, International Organization for Standardization, Ginebra, Suiza.
 
-\bibitem[Johnson et~al.(1987)Johnson, Koplik, and Dashen]{johnson1987}
-David~Linton Johnson, Joel Koplik, and Roger Dashen.
-\newblock Theory of dynamic permeability and tortuosity in fluid-saturated porous media.
-\newblock \emph{Journal of Fluid Mechanics}, 176:\penalty0 379--402, 1987.
-\newblock \doi{10.1017/S0022112087000727}.
-\newblock URL \url{https://doi.org/10.1017/S0022112087000727}.
+\harvarditem[Johnson et~al.]{Johnson, Koplik \harvardand\ Dashen}{1987}{johnson1987}
+Johnson, D.~L., Koplik, J. \harvardand\ Dashen, R.  \harvardyearleft 1987\harvardyearright , `Theory of dynamic permeability and tortuosity in fluid-saturated porous media', {\em Journal of Fluid Mechanics} {\bf 176},~379--402.
+\newline\harvardurl{https://doi.org/10.1017/S0022112087000727}
 
-\bibitem[Jones and Stiede(1997)]{jones1997}
-Michael~G. Jones and Patricia~E. Stiede.
-\newblock Comparison of methods for determining specific acoustic impedance.
-\newblock \emph{The Journal of the Acoustical Society of America}, 101\penalty0 (5):\penalty0 2694--2704, 1997.
+\harvarditem{Jones \harvardand\ Stiede}{1997}{jones1997}
+Jones, M.~G. \harvardand\ Stiede, P.~E.  \harvardyearleft 1997\harvardyearright , `Comparison of methods for determining specific acoustic impedance', {\em The Journal of the Acoustical Society of America} {\bf 101}(5),~2694--2704.
 
-\bibitem[Oliveira et~al.(2016)Oliveira, Mareze, Pereira, Aguirre, Fonseca, Brand{\~a}o, and Pirk]{oliveira2016}
-Thaynan Oliveira, Paulo~H. Mareze, Matheus Pereira, Sergio Aguirre, William~D'A. Fonseca, Eric Brand{\~a}o, and Rog{\'e}rio Pirk.
-\newblock Sound absorption coefficient measurement based on the transfer function method specified by the standard {ISO} 10534-2 using low-cost alternatives.
-\newblock In \emph{Proceedings of the 22nd International Congress on Acoustics (ICA 2016)}, Buenos Aires, Argentina, September 2016.
+\harvarditem[Oliveira et~al.]{Oliveira, Mareze, Pereira, Aguirre, Fonseca, Brand{\~a}o \harvardand\ Pirk}{2016}{oliveira2016}
+Oliveira, T., Mareze, P.~H., Pereira, M., Aguirre, S., Fonseca, W.~D., Brand{\~a}o, E. \harvardand\ Pirk, R.  \harvardyearleft 2016\harvardyearright , Sound absorption coefficient measurement based on the transfer function method specified by the standard {ISO} 10534-2 using low-cost alternatives, {\em in} `Proceedings of the 22nd International Congress on Acoustics (ICA 2016)', Buenos Aires, Argentina.
+\newblock Paper FIA2016-102.
 
-\bibitem[Utsuno et~al.(1989)Utsuno, Tanaka, Fujikawa, and Seybert]{utsuno1989}
-Hideo Utsuno, Toru Tanaka, Takeshi Fujikawa, and A.~F. Seybert.
-\newblock Transfer function method for measuring characteristic impedance and propagation constant of porous materials.
-\newblock \emph{The Journal of the Acoustical Society of America}, 86\penalty0 (2):\penalty0 637--643, 1989.
-\newblock \doi{10.1121/1.398241}.
-\newblock URL \url{https://doi.org/10.1121/1.398241}.
+\harvarditem[Utsuno et~al.]{Utsuno, Tanaka, Fujikawa \harvardand\ Seybert}{1989}{utsuno1989}
+Utsuno, H., Tanaka, T., Fujikawa, T. \harvardand\ Seybert, A.~F.  \harvardyearleft 1989\harvardyearright , `Transfer function method for measuring characteristic impedance and propagation constant of porous materials', {\em The Journal of the Acoustical Society of America} {\bf 86}(2),~637--643.
+\newline\harvardurl{https://doi.org/10.1121/1.398241}
 
-\bibitem[Venegas(2011)]{venegas2011}
-Rodolfo~Gustavo Venegas.
-\newblock \emph{Microstructure Influence on Acoustical Properties of Multi-Scale Porous Materials}.
-\newblock Ph.d. thesis, University of Salford, Salford, UK, 2011.
+\harvarditem{Venegas}{2011}{venegas2011}
+Venegas, R.~G.  \harvardyearleft 2011\harvardyearright , Microstructure Influence on Acoustical Properties of Multi-Scale Porous Materials, Ph.d. thesis, University of Salford, Salford, UK.
 \newblock School of Computing, Science and Engineering.
+
+\harvarditem[Zarnekow et~al.]{Zarnekow, Ihlenburg \harvardand\ Gr{\"a}tsch}{2020}{zarnekow2020}
+Zarnekow, M., Ihlenburg, F. \harvardand\ Gr{\"a}tsch, T.  \harvardyearleft 2020\harvardyearright , `An efficient approach to the simulation of acoustic radiation from large structures with {FEM}', {\em Journal of Theoretical and Computational Acoustics} p.~1950019.
+\newblock 26 p{\'a}ginas.
+\newline\harvardurl{https://doi.org/10.1142/S2591728519500191}
 
 \end{thebibliography}

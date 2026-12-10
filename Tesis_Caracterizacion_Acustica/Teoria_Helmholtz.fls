@@ -1,9 +1,9 @@
-PWD /mnt/c/Users/isamu/OneDrive/Desktop/Proyectos TEX/Proyectos_TEX/Tesis_Caracterizacion_Acustica
+PWD /mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica
 INPUT /etc/texmf/web2c/texmf.cnf
 INPUT /usr/share/texmf/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT /mnt/c/Users/isamu/OneDrive/Desktop/Proyectos TEX/Proyectos_TEX/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex
+INPUT /mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex
 OUTPUT Teoria_Helmholtz.log
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/article.cls
@@ -221,6 +221,11 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/spanish.lbx
 INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/spanish.lbx
 INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/spanish.lbx
 OUTPUT Teoria_Helmholtz.bcf
+INPUT Teoria_Helmholtz.bbl
+INPUT ./Teoria_Helmholtz.bbl
+INPUT ./Teoria_Helmholtz.bbl
+INPUT ./Teoria_Helmholtz.bbl
+INPUT Teoria_Helmholtz.bbl
 INPUT ./Teoria_Helmholtz.out
 INPUT ./Teoria_Helmholtz.out
 INPUT Teoria_Helmholtz.out
@@ -259,10 +264,6 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT ./Teoria_Helmholtz.toc
 INPUT ./Teoria_Helmholtz.toc
 INPUT Teoria_Helmholtz.toc
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 OUTPUT Teoria_Helmholtz.toc
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
@@ -270,6 +271,18 @@ INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr9.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmib10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy7.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm
 INPUT ./Logo Construcción Uach.jpg
@@ -284,19 +297,17 @@ INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
-INPUT /usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmib10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmmib6.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
@@ -305,6 +316,9 @@ INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm0800.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm0600.tfm
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
@@ -313,26 +327,7 @@ INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
+INPUT /usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
@@ -372,14 +367,6 @@ INPUT ./Logo Construcción Uach.jpg
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmmi12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx7.tfm
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT ./Logo Construcción Uach.jpg
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
 INPUT ./Logo Construcción Uach.jpg
@@ -423,20 +410,24 @@ INPUT Teoria_Helmholtz.run.xml
 OUTPUT Teoria_Helmholtz.run.xml
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
-INPUT /usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb
+INPUT /usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb

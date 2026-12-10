@@ -1,0 +1,17 @@
+# Auxiliares de LaTeX
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.blg
+*.bbl
+*.bcf
+*.out
+*.run.xml
+*-SAVE-ERROR
+
+# Caché de Python
+__pycache__/
+*.pyc

@@ -79,7 +79,7 @@
       <file>Teoria_Helmholtz.bcf</file>
     </requires>
     <requires type="editable">
-      <file>ReferenciasSUS.bib</file>
+      <file>JCA_UTSUNO.bib</file>
     </requires>
   </external>
 </requests>

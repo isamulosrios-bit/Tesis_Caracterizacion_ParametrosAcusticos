@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.7.24)  27 OCT 2026 14:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.7.24)  23 NOV 2026 17:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**"/mnt/c/Users/isamu/OneDrive/Desktop/Proyectos TEX/Proyectos_TEX/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex"
-(/mnt/c/Users/isamu/OneDrive/Desktop/Proyectos TEX/Proyectos_TEX/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex
+**"/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex"
+(/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
 (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
@@ -819,17 +819,16 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = `Teoria_Helmholtz.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'Teoria_Helmholtz.bbl' not found.
-
-No file Teoria_Helmholtz.bbl.
+Package biblatex Info: ... file 'Teoria_Helmholtz.bbl' found.
+ (./Teoria_Helmholtz.bbl)
 Package biblatex Info: Reference section=0 on input line 150.
 Package biblatex Info: Reference segment=0 on input line 150.
 Package hyperref Info: Link coloring OFF on input line 150.
-(./Teoria_Helmholtz.out) (./Teoria_Helmholtz.out)
+ (./Teoria_Helmholtz.out) (./Teoria_Helmholtz.out)
 \@outlinefile=\write4
 \openout4 = `Teoria_Helmholtz.out'.
 
-<UACh-color-negro.png, id=265, 903.375pt x 527.9725pt>
+<UACh-color-negro.png, id=168, 903.375pt x 527.9725pt>
 File: UACh-color-negro.png Graphic file (type png)
 <use UACh-color-negro.png>
 Package pdftex.def Info: UACh-color-negro.png  used on input line 155.
@@ -842,51 +841,86 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 LaTeX Info: Redefining \sptext on input line 1.
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
- [1])
+)
 \tf@toc=\write5
 \openout5 = `Teoria_Helmholtz.toc'.
 
-<Logo Construcción Uach.jpg, id=348, 774.895pt x 776.9025pt>
+ [1]
+<Logo Construcción Uach.jpg, id=231, 774.895pt x 776.9025pt>
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 191.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 192.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.191 \clearpage
+l.192 \clearpage
                  [2 <./Logo Construcción Uach.jpg>]
-Overfull \hbox (43.52376pt too wide) in paragraph at lines 200--200
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:243: Undefined control sequence.
+<recently read> \rowcolor 
+                          
+l.243 \end{tabularx}
+                    
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:243: Undefined control sequence.
+<recently read> \rowcolor 
+                          
+l.243 \end{tabularx}
+                    
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:243: Undefined control sequence.
+<recently read> \rowcolor 
+                          
+l.243 \end{tabularx}
+                    
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Overfull \hbox (43.52376pt too wide) in paragraph at lines 246--246
 |[]\OT1/cmr/bx/n/14.4 FUNDAMENTOS F[]ISICO-MATEM[]ATI-COS DE LA AC[]USTI-
  []
 
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 225.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 250.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
 [4
 
 ]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 260.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 278.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
  [5]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 301.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 310.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
  [6]
-Overfull \hbox (2.40292pt too wide) in paragraph at lines 344--344
-|[]\OT1/cmr/bx/n/12 ECUACIONES DE NAVIER-STOKES (SE-GUN-DA LEY DE NEW-
+Overfull \hbox (1.80571pt too wide) in paragraph at lines 329--329
+|[]\OT1/cmr/bx/n/12 ECUACIONES DE NAVIER-STOKES Y EU-LER (SE-GUN-DA LEY
  []
 
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 349.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 347.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[7{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+[7]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
 Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 385.
@@ -894,245 +928,316 @@ Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 385.
  [8]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 420.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 429.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
  [9]
-Overfull \hbox (18.93217pt too wide) in paragraph at lines 435--435
-|[]\OT1/cmr/bx/n/12 GRADIENTE DE VE-LO-CI-DAD Y DES-COM-PO-SI-CI[]ON CI-NEM[]ATI-
- []
-
-
-Overfull \hbox (21.76105pt too wide) in paragraph at lines 449--449
-|[]\OT1/cmr/bx/n/12 LEY DE VIS-CO-SI-DAD DE NEW-TON Y ECUA-CIO-NES DE NAVIER-
- []
-
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 452.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 469.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[10]
-Overfull \hbox (0.54332pt too wide) in paragraph at lines 481--481
-|[]\OT1/cmr/bx/n/12 LINEALIZACI[]ON DE LAS ECUA-CIO-NES DE CON-SER-VA-CI[]ON
+ [10]
+Overfull \hbox (30.37515pt too wide) in paragraph at lines 484--484
+|[]\OT1/cmr/bx/n/12 TERMODIN[]AMI-CA DEL ME-DIO Y LEY ADIAB[]ATI-CA ISENTR[]OPI-
  []
 
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 487.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 504.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[11]
+[11{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 533.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 542.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
  [12]
+Overfull \hbox (5.28096pt too wide) in paragraph at lines 579--580
+[]\OT1/cmr/m/n/10.95 Dividiendo to-da la ex-pre-si^^Son por el pro-duc-to $\OML/cmm/m/it/10.95 P\OT1/cmr/m/n/10.95 (\OT1/cmr/bx/n/10.95 x\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 T\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 )$ (ba-jo la con-di-ci^^Son $\OML/cmm/m/it/10.95 P\OT1/cmr/m/n/10.95 (\OT1/cmr/bx/n/10.95 x\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 T\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 ) \OMS/cmsy/m/n/10.95 6\OT1/cmr/m/n/10.95 =
+ []
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 587.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 587.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 587.
+
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 574.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 589.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [13]
+[13]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 603.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 603.
+
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 620.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 633.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [14]
+[14]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 656.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 673.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
  [15]
-Overfull \hbox (6.69461pt too wide) in paragraph at lines 683--683
-|[]\OT1/cmr/bx/n/12 SEPARACI[]ON DE VA-RIA-BLES Y ECUA-CI[]ON DE HELMHOLTZ| 
- []
-
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 699.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 712.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[16]
+ [16]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 738.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 743.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
  [17]
-Overfull \hbox (21.05714pt too wide) in paragraph at lines 766--767
-[]\OT1/cmr/m/n/10.95 Consid^^Sere-se ^^Suni-ca-men-te la com-po-nen-te que via-ja ha-cia la de-re-cha, $\OML/cmm/m/it/10.95 P\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x; t\OT1/cmr/m/n/10.95 ) = \OML/cmm/m/it/10.95 A e[]e[]$\OT1/cmr/m/n/10.95 .
+File: Logo Construcción Uach.jpg Graphic file (type jpg)
+<use Logo Construcción Uach.jpg>
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 779.
+(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
+ [18]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 791.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 791.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 791.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 791.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 791.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 791.
+
+File: Logo Construcción Uach.jpg Graphic file (type jpg)
+<use Logo Construcción Uach.jpg>
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 818.
+(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
+[19]
+Overfull \hbox (5.53186pt too wide) in paragraph at lines 820--821
+[]\OT1/cmr/bx/n/10.95 Caso Ca-vi-dad Tra-se-ra ($\OML/cmm/m/it/10.95 Z \OT1/cmr/m/n/10.95 = \OML/cmm/m/it/10.95 Z[]$\OT1/cmr/bx/n/10.95 ): \OT1/cmr/m/n/10.95 Si $\OML/cmm/m/it/10.95 L > \OT1/cmr/m/n/10.95 0$, la im-pe-dan-cia reac-ti-va $\OML/cmm/m/it/10.95 Z[] \OT1/cmr/m/n/10.95 = \OMS/cmsy/m/n/10.95 ^^@\OML/cmm/m/it/10.95 jZ[] []\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 k[]L\OT1/cmr/m/n/10.95 )$
  []
 
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 767.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[18]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 789.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [19]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 792.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 792.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 813.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 813.
-
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 817.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 873.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
 [20]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 874.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 874.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 874.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 874.
+
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 857.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 911.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [21]
-Overfull \hbox (0.45825pt too wide) in paragraph at lines 864--866
-\OT1/cmr/m/n/10.95 (condici^^Son que en efec-to se ve-ri-fi-ca de for-ma in-me-dia-ta pa-ra $\OML/cmm/m/it/10.95 P\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 x\OT1/cmr/m/n/10.95 ) = \OML/cmm/m/it/10.95 e[]$\OT1/cmr/m/n/10.95 , ya que $[]\OML/cmm/m/it/10.95 e[] \OT1/cmr/m/n/10.95 =
- []
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 873.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 873.
-
+[21]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 878.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 956.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[22]
+ [22]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 998.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 998.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 998.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 998.
+
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 917.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1002.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [23]
+[23]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 918.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 918.
+(hyperref)                removing `math shift' on input line 1020.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 925.
+(hyperref)                removing `math shift' on input line 1020.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 925.
+(hyperref)                removing `math shift' on input line 1020.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1020.
 
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 952.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1051.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
 [24]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 986.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 986.
-
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 988.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1088.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[25]
-LaTeX Font Info:    Calculating math sizes for size <14> on input line 1002.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1002.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1002.
-
+ [25]
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1024.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1129.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[26]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1050.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [27]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1092.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [28]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1104.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1104.
-
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1135.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[29]
-Overfull \hbox (3.30228pt too wide) in paragraph at lines 1161--1161
-|[]\OT1/cmr/bx/n/12 2. SIS-TE-MA MA-TRI-CIAL CON CON-DI-CI[]ON DE SOM-MER-FELD| 
+ [26]
+Overfull \hbox (7.15143pt too wide) in paragraph at lines 1143--1143
+\OT1/cmr/bx/n/12 PU-RO A LA FOR-MU-LA-CI[]ON DE FLUI-DO EQUI-VA-LEN-TE (JCA)| 
  []
 
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1178.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[30]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1232.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [31]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1277.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [32]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1314.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [33]
-File: Logo Construcción Uach.jpg Graphic file (type jpg)
-<use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1345.
-(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
- [34]
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1148: Undefined control sequence.
+l.1148 ...leto sólido rígido e inamovible \citep
+                                                  {venegas2011}.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
-LaTeX Warning: Empty bibliography on input line 1387.
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1158: Undefined control sequence.
+l.1158 ...cosidad en la capa límite fluida \citep
+                                                  {johnson1987}.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1159: Undefined control sequence.
+l.1159 ...ire oscilante y la matriz sólida \citep
+                                                  {champoux1991}.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+File: Logo Construcción Uach.jpg Graphic file (type jpg)
+<use Logo Construcción Uach.jpg>
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1160.
+(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
+[27]
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1162: Undefined control sequence.
+l.1162 ...do en la literatura especializada \citep
+                                                  {johnson1987, champoux1991...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1164: Undefined control sequence.
+l.1164 ...étodo de Dos Cavidades de Utsuno \citep
+                                                  {utsuno1989, iso10534_2}.
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1164: Missing $ inserted.
+<inserted text> 
+                $
+l.1164 ...s de Utsuno \citep{utsuno1989, iso10534_
+                                                  2}.
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1164: Extra }, or forgotten $.
+l.1164 ...de Utsuno \citep{utsuno1989, iso10534_2}
+                                                  .
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1165: Missing $ inserted.
+<inserted text> 
+                $
+l.1165 
+       
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+File: Logo Construcción Uach.jpg Graphic file (type jpg)
+<use Logo Construcción Uach.jpg>
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1169.
+(pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
+[28]
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1170: Package biblatex Error: '\bibliographystyle' invalid for 'biblatex'.
+
+See the biblatex package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1170 \bibliographystyle{plainnat}
+                                   
+Use the package option 'style' instead.
+I'm ignoring this command.
+
+
+/mnt/c/Users/isamu/OneDrive/Desktop/Temas Ing. Construcción UACH/Tesis_Caracterizacion_ParametrosAcusticos/Tesis_Caracterizacion_Acustica/Teoria_Helmholtz.tex:1171: LaTeX Error: Can be used only in preamble.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1171 \bibliography
+                    {REFERENCIAS}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
 
 
 Package caption Warning: Unused \captionsetup[figure] on input line 21.
 See the caption package documentation for explanation.
 
-
-Package caption Warning: Unused \captionsetup[table] on input line 22.
-See the caption package documentation for explanation.
-
 File: Logo Construcción Uach.jpg Graphic file (type jpg)
 <use Logo Construcción Uach.jpg>
-Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1389.
+Package pdftex.def Info: Logo Construcción Uach.jpg  used on input line 1173.
 (pdftex.def)             Requested size: 17.02646pt x 17.07182pt.
-[35] (./Teoria_Helmholtz.aux
+[29] (./Teoria_Helmholtz.aux
 LaTeX Info: Redefining \sptext on input line 12.
 LaTeX Info: Redefining \. on input line 12.
 LaTeX Info: Redefining \% on input line 12.
@@ -1142,24 +1247,28 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `Teoria_Helmholtz.out' has not changed.
-(rerunfilecheck)             Checksum: C0F260DAC89425AF24193A7A9F3CBA6F;8292.
+(rerunfilecheck)             Checksum: B96C98EB6B8A0AC4CA19F23D63A5CE18;5610.
 Package logreq Info: Writing requests to 'Teoria_Helmholtz.run.xml'.
 \openout1 = `Teoria_Helmholtz.run.xml'.
 
- ) 
+ )
+(\end occurred inside a group at level 1)
+
+### simple group (level 1) entered at line 1164 ({)
+### bottom level 
 Here is how much of TeX's memory you used:
- 27579 strings out of 476047
- 523777 string characters out of 5792075
- 1951975 words of memory out of 5000000
- 49023 multiletter control sequences out of 15000+600000
- 570113 words of font info for 77 fonts, out of 8000000 for 9000
+ 27571 strings out of 476047
+ 524354 string characters out of 5792075
+ 1949975 words of memory out of 5000000
+ 49070 multiletter control sequences out of 15000+600000
+ 572127 words of font info for 83 fonts, out of 8000000 for 9000
  85 hyphenation exceptions out of 8191
- 73i,17n,81p,1258b,2802s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on Teoria_Helmholtz.pdf (35 pages, 460242 bytes).
+ 73i,17n,81p,1302b,1937s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb>
+Output written on Teoria_Helmholtz.pdf (29 pages, 491464 bytes).
 PDF statistics:
- 865 PDF objects out of 1000 (max. 8388607)
- 779 compressed objects within 8 object streams
- 305 named destinations out of 1000 (max. 500000)
- 531 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 720 PDF objects out of 1000 (max. 8388607)
+ 633 compressed objects within 7 object streams
+ 242 named destinations out of 1000 (max. 500000)
+ 339 words of extra memory for PDF output out of 10000 (max. 10000000)
 

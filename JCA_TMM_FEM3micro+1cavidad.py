@@ -151,11 +151,11 @@ class Tubo3MicrofonosCavidadFEM:
 if __name__ == "__main__":
     # Parámetros macroscópicos: Espuma Basotect G+
     params = {
-        "phi": 0.9838,  # Porosidad media (98.38%)
-        "sigma": 12200.0,  # Resistencia al flujo (12200 N s / m^4)
-        "alpha_inf": 1.06,  # Tortuosidad (1.06)
-        "Lambda_v": 91e-6,  # Longitud característica viscosa (91 um)
-        "Lambda_t": 190e-6,  # Longitud característica térmica (190 um)
+        "phi": 0.994,  # Porosidad media (
+        "sigma": 10934.0,  # Resistencia al flujo
+        "alpha_inf": 1.04,  # Tortuosidad
+        "Lambda_v": 92e-6,  # Longitud característica viscosa
+        "Lambda_t": 197e-6,  # Longitud característica térmica
     }
 
     d = 0.020  # Espesor muestra = 20 mm

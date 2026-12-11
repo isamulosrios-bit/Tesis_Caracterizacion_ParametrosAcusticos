@@ -48,11 +48,11 @@ ETA = 1.81e-5  # Viscosidad dinámica del aire (Pa s)
 # BLOQUE 1: MODELO TEÓRICO JCA Y PARÁMETROS NO ACÚSTICOS DE ENTRADA (Material Poroso)
 # =============================================================================
 params_entrada = {
-    "phi": 0.9838,  # Porosidad
-    "sigma": 12200.0,  # Resistividad estática al flujo (N s / m^4)
-    "alpha_inf": 1.06,  # Tortuosidad
-    "Lambda_v": 91e-6,  # Longitud característica viscosa (m)
-    "Lambda_t": 190e-6,  # Longitud característica térmica (m)
+    "phi": 0.994,  # Porosidad
+    "sigma": 10934.0,  # Resistividad estática al flujo (N s / m^4)
+    "alpha_inf": 1.04,  # Tortuosidad
+    "Lambda_v": 92e-6,  # Longitud característica viscosa (m)
+    "Lambda_t": 197e-6,  # Longitud característica térmica (m)
 }
 
 

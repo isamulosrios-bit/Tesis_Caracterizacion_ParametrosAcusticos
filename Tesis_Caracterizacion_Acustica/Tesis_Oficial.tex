@@ -3,6 +3,7 @@
 % =============================================================================
 % PREÁMBULO OFICIAL: PAQUETES, TIPOGRAFÍA Y CONFIGURACIÓN ACADÉMICA
 % =============================================================================
+\usepackage{tabularx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, patterns, calc, babel}
 \usepackage[labelfont=bf, labelsep=colon]{caption}
@@ -214,7 +215,7 @@ Bajo las hipótesis de esqueleto sólido rígido e inamovible y de separación d
 \addcontentsline{toc}{section}{Nomenclatura}
 
 \subsection*{Símbolos latinos y propiedades acústicas}
-\begin{longtable}{@{}llp{9.5cm}@{}}
+\begin{longtable}{@{}llp{9.2cm}@{}}
 \toprule
 \textbf{Símbolo} & \textbf{Unidad SI} & \textbf{Descripción} \\
 \midrule
@@ -231,10 +232,12 @@ Bajo las hipótesis de esqueleto sólido rígido e inamovible y de separación d
 $c_0$ & $\text{m/s}$ & Velocidad adiabática del sonido en el aire en condiciones ambientales \\
 $c_{\text{eq}}(\omega)$ & $\text{m/s}$ & Celeridad compleja del sonido en el fluido equivalente \\
 $d$ & $\text{m}$ & Espesor de la probeta porosa \\
+$D$ & $\text{m}$ & Diámetro interno del tubo de impedancia \\
 $E_{L_2}$ & $[\%]$ & Error relativo porcentual en norma $L_2$ entre solución FEM y analítica \\
-$f$ & $\text{Hz}$ & Frecuencia lineal \\
+$f, f_c$ & $\text{Hz}$ & Frecuencia lineal y frecuencia de corte del primer modo transversal \\
 $\mathbf{g}$ & $\text{m/s}^2$ & Vector aceleración de gravedad \\
 $h$ & $\text{m}$ & Tamaño característico de elemento finito en la discretización de malla \\
+$H_{12}(\omega), H_{13}(\omega)$ & $[-]$ & Funciones de transferencia complejas entre pares de micrófonos ($P_1/P_2$ y $P_3/P_1$) \\
 $\mathbf{I}$ & $[-]$ & Tensor o matriz identidad de $3 \times 3$ \\
 $j$ & $[-]$ & Unidad imaginaria ($\sqrt{-1}$) \\
 $\mathbf{J}$ & $\text{kg}/(\text{m}^2\cdot\text{s})$ & Vector densidad de flujo másico advectivo ($\rho\mathbf{v}$) \\
@@ -243,16 +246,19 @@ $k_c(\omega)$ & $\text{rad/m}$ & Número de onda complejo del fluido equivalente
 $K_0$ & $\text{Pa}$ & Módulo de compresibilidad adiabático del aire libre ($\gamma P_0$) \\
 $K_{\text{eq}}(\omega)$ & $\text{Pa}$ & Módulo de compresibilidad dinámico efectivo del fluido equivalente \\
 $L_1, L_2$ & $\text{m}$ & Profundidades de cavidad posterior en el tubo de impedancia \\
+$L_{\text{mic}}, L_t$ & $\text{m}$ & Distancia del micrófono $M_2$ a la muestra y longitud del tramo de aire aguas arriba \\
 $\mathbf{n}$ & $[-]$ & Vector unitario normal exterior a la frontera $\partial\Omega_{\text{dom}}$ \\
 $P$ & $\text{Pa}$ & Presión termodinámica total del fluido \\
 $P_0$ & $\text{Pa}$ & Presión atmosférica estática de equilibrio \\
 $P'(\mathbf{x}, t)$ & $\text{Pa}$ & Perturbación acústica de presión dependiente del espacio y del tiempo \\
 $P(\mathbf{x})$ & $\text{Pa}$ & Amplitud espacial compleja (fasor espacial) de la presión acústica \\
+$P_1, P_2, P_3$ & $\text{Pa}$ & Presiones acústicas complejas registradas en los micrófonos $M_1, M_2$ y $M_3$ \\
 $P_{\text{in}}, P_{\text{out}}$ & $\text{Pa}$ & Amplitudes complejas de presión de las ondas incidente y reflejada \\
 $\operatorname{Pr}$ & $[-]$ & Número de Prandtl del aire saturante ($\approx 0{,}71$ a $20\,^\circ\text{C}$) \\
 $q(\mathbf{x})$ & Varias & Función de prueba escalar compleja en la formulación variacional FEM \\
 $\mathbf{Q}(\mathbf{x})$ & $\text{m/s}^2$ & Vector auxiliar de flujo acústico ponderado ($\frac{1}{\rho(\mathbf{x})}\nabla P$) \\
 $R(\omega)$ & $[-]$ & Coeficiente de reflexión complejo en presión a incidencia normal \\
+$s$ & $\text{m}$ & Separación axial entre los micrófonos $M_1$ y $M_2$ ($|x_1| - |x_2|$) \\
 $s_m$ & $\text{kg}/(\text{m}^3\cdot\text{s})$ & Tasa neta de generación interna de masa por unidad de volumen \\
 $\mathbf{T}$ & Varias & Tensor genérico de segundo orden de componentes $T_{ij}$ ($i, j \in \{x, y, z\}$) \\
 $\mathbf{T}_{\text{TM}}, \mathbf{T}_p, \mathbf{T}_{\text{aire}}$ & Varias & Matrices de transferencia acústica $2 \times 2$ (genérica, porosa y de aire) \\
@@ -266,7 +272,7 @@ $Z_s(\omega)$ & $\text{Pa}\cdot\text{s/m}$ & Impedancia acústica superficial no
 \end{longtable}
 
 \subsection*{Parámetros macroestructurales del modelo JCA}
-\begin{tabular}{@{}llp{9.5cm}@{}}
+\begin{tabular}{@{}llp{9.2cm}@{}}
 \toprule
 \textbf{Símbolo} & \textbf{Unidad SI} & \textbf{Descripción} \\
 \midrule
@@ -279,7 +285,7 @@ $\phi$ & $[-]$ & Porosidad abierta o efectiva interconectada \\
 \end{tabular}
 
 \subsection*{Símbolos griegos, dominios y parámetros constitutivos}
-\begin{tabular}{@{}llp{9.5cm}@{}}
+\begin{tabular}{@{}llp{9.2cm}@{}}
 \toprule
 \textbf{Símbolo} & \textbf{Unidad SI} & \textbf{Descripción} \\
 \midrule
@@ -302,7 +308,7 @@ $\partial\Omega_{\text{dom}}$ & $[-]$ & Frontera exterior completa del dominio c
 \end{tabular}
 
 \subsection*{Tensores y operadores diferenciales}
-\begin{tabular}{@{}llp{9.5cm}@{}}
+\begin{tabular}{@{}llp{9.2cm}@{}}
 \toprule
 \textbf{Símbolo} & \textbf{Unidad SI} & \textbf{Descripción} \\
 \midrule
@@ -404,6 +410,7 @@ Para describir completamente la propagación de ondas sonoras y la disipación v
     \end{equation}
     Por definición geométrica, en todo medio poroso se cumple que $\Lambda \leq \Lambda'$ (dándose la igualdad estricta únicamente en canales cilíndricos de sección constante), ya que la ponderación por $|\mathbf{v}_i(\mathbf{r})|^2$ en $\Lambda$ prioriza las gargantas estrechas donde ocurre la fricción viscosa, mientras que $\Lambda'$ promedia uniformemente todo el volumen de vacío disponible para la transferencia térmica \citep{champoux1991, allard2009}.
 \end{description}
+\newpage
 
 \subsection{Caracterización mesoestructural tradicional (tomografía computarizada vs. ensayos invasivos de contraste)}
 Históricamente, los métodos para determinar las propiedades internas de las mezclas asfálticas se han dividido en metodologías invasivas de contraste y el análisis digital de imágenes por tomografía:
@@ -416,6 +423,7 @@ Históricamente, los métodos para determinar las propiedades internas de las me
 \caption{Caracterización mesoestructural destructiva mediante corte transversal de testigos cilíndricos de mezcla asfáltica y procesamiento digital de imágenes 2D (DIP): (a1, b1) imagen óptica RGB de la cara seccionada; (a2, b2) segmentación trifásica destacando los vacíos de aire en color rojo, el mástico asfáltico en amarillo y los agregados en negro (adaptado de \citet{moon2015microstructural}).}
 \label{fig:segmentacion_dip_moon}
 \end{figure}
+\newpage
 
     \item[Tomografía computarizada de rayos X (X-ray CT):] representa la alternativa tridimensional no destructiva para caracterizar la distribución interna de vacíos \citep{masad2002characterization} mediante programas especializados de procesamiento de imágenes como Avizo \citep{jing2023investigation}. El flujo operativo estándar consiste en adquirir proyecciones radiográficas bidimensionales a lo largo del eje longitudinal de la muestra rotatoria (Figura~\ref{fig:esquema_tomografia_masad}), las cuales son procesadas mediante algoritmos de umbralización (\textit{thresholding}) de vóxeles para aislar la fase sólida de la fase gaseosa. A partir de allí, se ejecuta un proceso automático de esqueletización que mapea la topología de la red de vacíos, permitiendo cuantificar directamente longitudes y radios capilares (Figura~\ref{fig:reconstruccion_avizo}) \citep{jing2023investigation}. No obstante, el elevado costo económico y la complejidad operacional de estos equipos restringen su uso a laboratorios de investigación avanzada de carácter centralizado.
 \end{description}
@@ -433,12 +441,12 @@ Históricamente, los métodos para determinar las propiedades internas de las me
 \caption{Proceso de reconstrucción 3D y extracción de la red de poros (esqueletización) a partir de imágenes de tomografía computarizada (CT) utilizando el software Avizo para la cuantificación volumétrica directa \citep{jing2023investigation}.}
 \label{fig:reconstruccion_avizo}
 \end{figure}
-\newpage
 
 \subsection{Caracterización acústica no destructiva en tubo de impedancia (tubo de Kundt)}
 Como alternativa experimental no destructiva y de bajo costo para inferir los cinco parámetros macroestructurales del modelo JCA, la acústica física emplea el tubo de impedancia o tubo de Kundt \citep{aygun2017, oliveira2016}. Este dispositivo consiste en un conducto rígido de sección uniforme con una fuente sonora en un extremo que genera ondas planas y un portamuestras en el extremo opuesto, existiendo distintas configuraciones según el número de sensores y las condiciones de contorno posteriores:
 \begin{description}
 \item[Método estándar de dos micrófonos (ISO 10534-2):] emplea dos micrófonos enrasados en la pared del tubo aguas arriba de la probeta, la cual se apoya directamente contra una terminación rígida impermeable \citep{iso10534_2}. A partir de la función de transferencia compleja entre ambos sensores, se separan las ondas incidente y reflejada para obtener el coeficiente de absorción sonora a incidencia normal y la impedancia acústica superficial \citep{jones1997, oliveira2016}. Sin embargo, al contar con una sola condición de respaldo rígido, este montaje no permite desacoplar directamente las propiedades intrínsecas del medio (impedancia característica compleja $Z_c$ y número de onda complejo $k_c$) sin recurrir a modelos de inversión indirecta.
+\newpage
 \item[Método de dos micrófonos con dos cavidades:] propuesto por \citet{utsuno1989}, mantiene dos micrófonos aguas arriba, pero desplaza el pistón rígido posterior para generar dos profundidades distintas de cavidad de aire detrás de la muestra. Al disponer de dos impedancias superficiales independientes medidas sobre la misma probeta, el sistema algebraico se cierra analíticamente para calcular $Z_c(\omega)$ y $k_c(\omega)$ sin asumir modelos empíricos previos, aunque requiere dos mediciones secuenciales y presenta singularidades numéricas cuando la diferencia entre cavidades coincide con múltiplos de media longitud de onda.
 \item[Métodos de tres micrófonos (sin cavidad y con cavidad posterior):] para evitar la reconfiguración mecánica del tubo entre ensayos, \citet{iwase1996} introdujeron un montaje de tres micrófonos donde dos sensores se ubican aguas arriba y un tercer micrófono se instala enrasado en la pared rígida posterior en contacto directo con la cara trasera de la muestra (sin cavidad de aire). Posteriormente, \citet{salissou2010wideband} analizaron y adaptaron este enfoque de banda ancha bajo la norma ISO 10534-2, comparándolo con métodos de dos cavidades y matriz de transferencia, siendo además fundamental asegurar el sellado perimetral mediante anillos rígidos en muestras asfálticas para evitar fugas acústicas \citep{dupont2013}.
 \end{description}
@@ -471,6 +479,14 @@ Para sortear las limitaciones económicas de la tomografía computarizada (CT) y
 \caption{Ejemplo de discretización por elementos finitos y distribución espacial del campo de presión acústica en un problema de radiación desde un pistón rígido ($kL = 8\pi$), tomado como referencia metodológica de simulación acústica por FEM \citep{zarnekow2020} (no corresponde al dominio de tubo de impedancia ni al medio poroso de este estudio).}
 \label{fig:referencia_fem_acustica}
 \end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{esquema_unet_eser2025.png}
+\caption{Esquema del método híbrido de dos cavidades asistido por aprendizaje profundo (\textit{deep U-net}): a partir de una única medición física de impedancia superficial $Z_s(f)$ en tubo de impedancia, la red neuronal estima la impedancia virtual $\hat{Z}_s'(f)$ correspondiente a una segunda cavidad $L'$ para reconstruir analíticamente $Z_c$ y la constante de propagación $\gamma$ (adaptado de \citet{eser2025}).}
+\label{fig:esquema_unet_eser}
+\end{figure}
+\newpage
 
 % =============================================================================
 % CAPÍTULO 3: FUNDAMENTOS FÍSICO-MATEMÁTICOS DE LA ACÚSTICA LINEAL
@@ -949,6 +965,7 @@ Físicamente, esta condición representa la entrada de un tubo de impedancia ($x
 \subsubsection{Condición de Neumann (velocidad normal / flujo prescrito)}
 Prescribe el valor de la derivada espacial de la presión en el borde. A través de la ecuación de Euler linealizada 1D ($\frac{\mathrm{d}P}{\mathrm{d}x} = -j \omega \rho_0 v(x)$), esta condición equivale a fijar la velocidad de partícula $v(x)$ en la frontera:
 \begin{enumerate}
+
 \item \textbf{Neumann homogénea (pared rígida / extremo cerrado):}
 cuando el borde $x = L$ se encuentra cerrado por una superficie perfectamente rígida, impermeable y de impedancia acústica infinita ($Z \to \infty$), las partículas de aire en contacto con la frontera presentan velocidad nula ($v(L) = 0$), anulándose la derivada espacial de la presión:
 \begin{equation}
@@ -956,6 +973,8 @@ cuando el borde $x = L$ se encuentra cerrado por una superficie perfectamente r�
 \label{eq:neumann_homogenea}
 \end{equation}
 Esta condición modela la reflexión total de la onda sonora incidente en una terminación rígida con un coeficiente de reflexión unitario ($R = 1$) \citep{allard2009}.
+\newpage
+
 \item \textbf{Neumann no homogénea (pistón vibrante / fuente de velocidad):}
 cuando un pistón rígido ubicado en el extremo $x = 0$ oscila uniformemente con una velocidad conocida $v(0) = V_0$ (idealización de la membrana de un altavoz en régimen de ondas planas), la derivada espacial de la presión queda fijada como:
 \begin{equation}
@@ -1026,6 +1045,7 @@ Para su posterior acoplamiento con la formulación variacional en FEM, considera
 \label{eq:sommerfeld_fem_normal}
 \end{equation}
 \end{enumerate}
+\newpage
 
 \section{Casos de estudio de condiciones de contorno en tubo de Kundt 1D}
 \label{sec:casos_contorno_kundt}
@@ -1339,6 +1359,7 @@ Para formular una ecuación gobernante única válida en todo el dominio heterog
 \frac{1}{K(\mathbf{x})} \frac{\partial P'(\mathbf{x},t)}{\partial t} + \nabla \cdot \mathbf{v}'(\mathbf{x},t) &= 0 \label{eq:masa_heterogenea_t} \\
 \rho(\mathbf{x}) \frac{\partial \mathbf{v}'(\mathbf{x},t)}{\partial t} &= -\nabla P'(\mathbf{x},t) \label{eq:momento_heterogenea_t}
 \end{align}
+\newpage
 
 Bajo régimen armónico estacionario con convención temporal $e^{+j\omega t}$, las perturbaciones espacio-temporales se expresan como $P'(\mathbf{x},t) = P(\mathbf{x}) e^{+j\omega t}$ y $\mathbf{v}'(\mathbf{x},t) = \mathbf{v}(\mathbf{x}) e^{+j\omega t}$, cuyas derivadas temporales son $\frac{\partial P'}{\partial t} = j\omega P(\mathbf{x}) e^{+j\omega t}$ y $\frac{\partial \mathbf{v}'}{\partial t} = j\omega \mathbf{v}(\mathbf{x}) e^{+j\omega t}$. Sustituyendo en la Ecuación~\eqref{eq:momento_heterogenea_t} y cancelando el factor $e^{+j\omega t}$, se despeja el fasor espacial de velocidad de partícula:
 \begin{equation}
@@ -1571,6 +1592,8 @@ cumpliéndose $0 \le \alpha(\omega) \le 1$ para todo medio pasivo.
 \caption{Esquema experimental del método de dos cavidades en tubo de impedancia propuesto por \citet{utsuno1989} y diagrama de flujo para la reconstrucción secuencial de la impedancia característica $Z_c(\omega)$ y la constante de propagación a partir de dos mediciones con profundidades de cavidad $L$ y $L'$ distintas (adaptado de \citet{eser2025}).}
 \label{fig:esquema_dos_cavidades}
 \end{figure}
+\newpage
+
 Para deducir la respuesta analítica del sistema acoplado (muestra porosa más cavidad posterior), el dominio físico del ensayo se divide en dos tramos conectados en serie: la \textbf{muestra porosa monocapa} de espesor $d$ ($0 \le x \le d$), modelada mediante su fluido equivalente $(Z_c, k_c)$, y la \textbf{cavidad de aire posterior} de profundidad $L$ ($d \le x \le d+L$), caracterizada por $(Z_0, k_0)$ y cerrada mediante una pared rígida en $x = d+L$.
 
 \paragraph{Paso 1: matriz de transferencia de la muestra porosa monocapa ($0 \le x \le d$).}
@@ -1811,11 +1834,77 @@ donde $\theta(\omega) = \operatorname{Arg}\big(\mathcal{X}(\omega)\big) \in (-\p
 \paragraph{Continuidad espectral y desenvolvimiento de fase ($\operatorname{unwrap}$).}
 En la expresión analítica de la Ecuación~\eqref{eq:kc_analitico_k}, el término $\theta(\omega) = \operatorname{Arg}\big(\mathcal{X}(\omega)\big) \in (-\pi, \pi]$ representa el argumento principal de $\mathcal{X}(\omega)$, mientras que $2m\pi$ ($m \in \mathbb{Z}$) corresponde a la multivaluación del logaritmo complejo \citep{utsuno1989, eser2025}. Al evaluar numéricamente mediante rutinas estándar que retornan únicamente $\theta(\omega) \in (-\pi, \pi]$ (rama $m=0$), se producen saltos artificiales de $2\pi$ cuando la fase física acumulada $2\operatorname{Re}(k_c)d$ supera $\pi$, generando una discontinuidad de $\Delta\operatorname{Re}(k_c) = \pi/d$.
 Para obtener una curva continua en frecuencia en la implementación numérica, se reemplaza la fase multivaluada por la fase desenvuelta mediante el operador $\operatorname{unwrap}$:
+\newpage
 \begin{equation}
 k_c(\omega) = -\frac{j}{2d} \ln|\mathcal{X}(\omega)| + \frac{\operatorname{unwrap}\big(\operatorname{Arg}(\mathcal{X}(\omega))\big)}{2d} = -\frac{j}{2d} \ln|\mathcal{X}(\omega)| + \frac{\arg\big(\mathcal{X}(\omega)\big)}{2d}
 \label{eq:kc_utsuno_continuo}
 \end{equation}
 donde $\arg\big(\mathcal{X}(\omega)\big) \equiv \operatorname{unwrap}\big(\operatorname{Arg}(\mathcal{X}(\omega))\big)$, garantizando $\operatorname{Re}(k_c) > 0$ e $\operatorname{Im}(k_c) < 0$ bajo la convención temporal $e^{+j\omega t}$.
+
+\medskip
+\noindent\textbf{Formulación experimental y numérica mediante funciones de transferencia ($H_{12}$)}
+
+\smallskip
+\noindent En la práctica experimental en tubo de impedancia conforme a la norma ISO 10534-2 \citep{iso10534_2}, así como en el posprocesamiento de las señales nodales obtenidas mediante simulación FEM en \texttt{FEniCSx/DOLFINx}, las tarjetas de adquisición de datos y analizadores de espectro multicanal miden directamente las funciones de transferencia complejas entre pares de sensores sin requerir la calibración de la amplitud ni de la fase absoluta de la onda incidente ($A \equiv P_{\text{in}}$). Cabe destacar que, al ejecutar ensayos experimentales con la configuración de tres micrófonos y cavidad posterior ($P_1, P_2$ y $P_3$) para dos profundidades distintas de cavidad, los registros de los dos micrófonos aguas arriba ($P_1$ y $P_2$) permiten aplicar simultáneamente el método de dos cavidades de \citet{utsuno1989}.
+
+Considerando el plano frontal de la muestra porosa como origen del eje axial ($x = 0$), el campo espacial de presión en el aire libre aguas arriba ($x \le 0$) viene dado por la Ecuación~\eqref{eq:solucion_helmholtz_1d}:
+\begin{equation}
+P(x) = A e^{-j k_0 x} + B e^{+j k_0 x}
+\end{equation}
+Introduciendo la definición del coeficiente de reflexión complejo en el plano de la muestra $R(\omega) \equiv P_{\text{out}}/P_{\text{in}} = B/A \implies B = R(\omega)\, A$, el campo de presión y la velocidad de partícula normalizada (Ecuaciones~\eqref{eq:presion_solucion} y~\eqref{eq:velocidad_solucion}) se expresan íntegramente en función de $A$ y $R(\omega)$:
+\begin{equation}
+P(x) = A \left( e^{-j k_0 x} + R(\omega)\, e^{+j k_0 x} \right), \qquad Z_0 v(x) = A \left( e^{-j k_0 x} - R(\omega)\, e^{+j k_0 x} \right)
+\label{eq:campos_en_funcion_R}
+\end{equation}
+
+Ubicando el micrófono $M_2$ a una distancia $L_{\text{mic}}$ aguas arriba de la cara frontal de la muestra ($x_2 = -L_{\text{mic}}$) y el micrófono $M_1$ separado una distancia $s$ aguas arriba de $M_2$ ($x_1 = -(L_{\text{mic}} + s)$, de modo que $|x_1| - |x_2| = s$), las presiones complejas registradas por ambos sensores son \citep{iso10534_2}:
+\begin{align}
+P_1(\omega) &\equiv P(-L_{\text{mic}} - s) = A \left( e^{+j k_0 (L_{\text{mic}} + s)} + R(\omega)\, e^{-j k_0 (L_{\text{mic}} + s)} \right) \label{eq:P1_iso_Lmic} \\
+P_2(\omega) &\equiv P(-L_{\text{mic}}) = A \left( e^{+j k_0 L_{\text{mic}}} + R(\omega)\, e^{-j k_0 L_{\text{mic}}} \right) \label{eq:P2_iso_Lmic}
+\end{align}
+Definiendo la función de transferencia compleja $H_{12}(\omega) \equiv P_1(\omega)/P_2(\omega)$, la amplitud desconocida $A$ se cancela idénticamente entre numerador y denominador:
+\begin{equation}
+H_{12}(\omega) = \frac{P_1(\omega)}{P_2(\omega)} = \frac{e^{+j k_0 (L_{\text{mic}} + s)} + R(\omega)\, e^{-j k_0 (L_{\text{mic}} + s)}}{e^{+j k_0 L_{\text{mic}}} + R(\omega)\, e^{-j k_0 L_{\text{mic}}}}
+\label{eq:H12_iso_Lmic}
+\end{equation}
+\newpage
+
+Para despejar el coeficiente de reflexión $R(\omega)$ de la Ecuación~\eqref{eq:H12_iso_Lmic}, se multiplica ambos miembros por el denominador, se expanden los productos término a término y se agrupan los factores que contienen $R(\omega)$:
+\begin{align}
+H_{12} \left( e^{+j k_0 L_{\text{mic}}} + R\, e^{-j k_0 L_{\text{mic}}} \right) &= e^{+j k_0 (L_{\text{mic}} + s)} + R\, e^{-j k_0 (L_{\text{mic}} + s)} \nonumber \\
+H_{12} e^{+j k_0 L_{\text{mic}}} + H_{12} R\, e^{-j k_0 L_{\text{mic}}} &= e^{+j k_0 L_{\text{mic}}} e^{+j k_0 s} + R\, e^{-j k_0 L_{\text{mic}}} e^{-j k_0 s} \nonumber \\
+R(\omega) \left( H_{12} e^{-j k_0 L_{\text{mic}}} - e^{-j k_0 L_{\text{mic}}} e^{-j k_0 s} \right) &= e^{+j k_0 L_{\text{mic}}} e^{+j k_0 s} - H_{12} e^{+j k_0 L_{\text{mic}}}
+\end{align}
+Factorizando $e^{-j k_0 L_{\text{mic}}}$ en el miembro izquierdo y $e^{+j k_0 L_{\text{mic}}}$ en el miembro derecho, se obtiene la expresión normalizada de $R(\omega)$ \citep{iso10534_2}:
+\begin{equation}
+R(\omega) = \left( \frac{e^{+j k_0 s} - H_{12}(\omega)}{H_{12}(\omega) - e^{-j k_0 s}} \right) e^{+2 j k_0 L_{\text{mic}}}
+\label{eq:R_despejado_H12_Lmic}
+\end{equation}
+
+Evaluando las Ecuaciones~\eqref{eq:campos_en_funcion_R} en la superficie frontal de la muestra ($x = 0$), se tiene $P(0) = A(1 + R)$ y $Z_0 v(0) = A(1 - R) \implies v(0) = \frac{A}{Z_0}(1 - R)$, de modo que la impedancia superficial $Z_s(\omega)$ resulta independiente de $A$ \citep{iso10534_2, allard2009}:
+\begin{equation}
+Z_s(\omega) = \frac{P(0)}{v(0)} = \frac{A(1 + R)}{\dfrac{A}{Z_0}(1 - R)} = Z_0 \left( \frac{1 + R(\omega)}{1 - R(\omega)} \right)
+\label{eq:Zs_en_funcion_R_iso}
+\end{equation}
+(Si bien algunos autores introducen una función de transferencia auxiliar de onda incidente $H_{0d}$, su uso resulta prescindible al operar directamente con $H_{12}(\omega)$ y el traslado de fase $e^{+2 j k_0 L_{\text{mic}}}$).
+
+\medskip
+\noindent\textbf{Restricciones geométricas y rango válido de frecuencias (ISO 10534-2)}
+
+\smallskip
+\noindent Para garantizar la propagación exclusiva de ondas planas y evitar el mal condicionamiento numérico al invertir la función de transferencia $H_{12}(\omega)$, el diseño geométrico del tubo de impedancia y la ubicación de los sensores deben satisfacer simultáneamente los criterios establecidos por la norma ISO 10534-2 \citep{iso10534_2}:
+
+\begin{infobox}{Criterios geométricos y espectrales del tubo de impedancia (ISO 10534-2)}
+\begin{align}
+f_{\text{máx}} &< f_c = \frac{1{,}84\, c_0}{\pi D} \approx \frac{0{,}58\, c_0}{D} \quad \text{(límite de ondas planas)} \\[6pt]
+s &> \frac{0{,}05\, c_0}{f_{\text{mín}}} \quad \text{(separación mínima para resolución de fase)} \\[6pt]
+s &< \frac{0{,}45\, c_0}{f_{\text{máx}}} \quad \text{(separación máxima; evita singularidad } k_0 s = \pi\text{)} \\[6pt]
+L_{\text{mic}} &\ge D \quad \text{(distancia mínima para disipar campo evanescente)}
+\end{align}
+\end{infobox}
+\newpage
+
+Finalmente, en el método de dos cavidades \citep{utsuno1989}, a partir de las dos funciones de transferencia experimentales o simuladas $H_{12}^{(1)}(\omega)$ y $H_{12}^{(2)}(\omega)$ (correspondientes a las profundidades de cavidad posterior $L_1$ y $L_2$), las Ecuaciones~\eqref{eq:R_despejado_H12_Lmic} y~\eqref{eq:Zs_en_funcion_R_iso} entregan directamente $Z_{s1}(\omega)$ y $Z_{s2}(\omega)$. Combinando ambas impedancias superficiales con las impedancias traseras analíticas del aire $Z_1 = -j Z_0 \cot(k_0 L_1)$ y $Z_2 = -j Z_0 \cot(k_0 L_2)$, las Ecuaciones~\eqref{eq:zc_utsuno_reconstruida} y~\eqref{eq:kc_utsuno_continuo} permiten reconstruir $Z_c(\omega)$ y $k_c(\omega)$ sin depender de la amplitud absoluta de excitación.
 
 \subsubsection{Método de tres micrófonos sin cavidad: formulación analítica}
 \label{sec:3mic_sin_cavidad_analitico}
@@ -1922,6 +2011,44 @@ k_c(\omega) &= -\frac{j}{d} \ln\big|\mathcal{X}_3(\omega)\big| + \frac{\operator
 \end{equation}
 donde $\arg\big(\mathcal{X}_3(\omega)\big) \equiv \operatorname{unwrap}\big(\operatorname{Arg}(\mathcal{X}_3(\omega))\big)$ garantiza $\operatorname{Re}(k_c) > 0$ e $\operatorname{Im}(k_c) < 0$ bajo la convención temporal $e^{+j\omega t}$.
 
+\medskip
+\noindent\textbf{Formulación experimental y numérica mediante funciones de transferencia ($H_{12}$ y $H_{13}$)}
+
+\smallskip
+\noindent En la configuración experimental de tres micrófonos sin cavidad posterior \citep{iwase1996, salissou2010wideband, doutres2010}, así como en su equivalente numérico en \texttt{FEniCSx/DOLFINx}, la caracterización de la cara frontal ($x = 0$) conserva exactamente el mismo esquema de dos micrófonos aguas arriba ($M_1$ en $x_1 = -(L_{\text{mic}} + s)$ y $M_2$ en $x_2 = -L_{\text{mic}}$) definido para el método anterior. Por lo tanto, la función de transferencia $H_{12}(\omega) = P_1(\omega)/P_2(\omega)$, el coeficiente de reflexión $R(\omega)$ (Ecuación~\eqref{eq:R_despejado_H12_Lmic}) y la impedancia superficial $Z_s(\omega)$ (Ecuación~\eqref{eq:Zs_en_funcion_R_iso}) se calculan mediante idéntico procedimiento.
+\newpage
+La diferencia fundamental respecto al método de dos cavidades radica en el dominio posterior del tubo y en la forma de cerrar el sistema inverso: al apoyarse la probeta porosa directamente sobre la pared rígida en $x = d$ (sin cavidad de aire intermedia), se incorpora un tercer micrófono $M_3$ enrasado en dicho respaldo rígido para registrar la presión trasera $P_3(\omega) \equiv P(d)$. De este modo, en lugar de requerir dos ensayos con impedancias posteriores $Z_1$ y $Z_2$, las ecuaciones de inversión dependen explícitamente del cociente entre la presión trasera $P_3(\omega)$ y la amplitud compleja de la onda incidente $A \equiv P_{\text{in}}$.
+
+Despejando $A(\omega)$ de la lectura del primer micrófono aguas arriba con $x_1 = L_{\text{mic}} + s$ \citep{salissou2010wideband}:
+\begin{equation}
+P_1(-x_1) = A(\omega) \left( e^{+j k_0 x_1} + R(\omega)\, e^{-j k_0 x_1} \right) \implies A(\omega) = \frac{P_1(\omega)}{e^{+j k_0 x_1} + R(\omega)\, e^{-j k_0 x_1}}
+\label{eq:A_en_funcion_P1_R}
+\end{equation}
+En la práctica experimental, las tarjetas de adquisición multicanal miden directamente la función de transferencia compleja entre el micrófono trasero $M_3$ y el primer micrófono de referencia aguas arriba $M_1$, definida como:
+\begin{equation}
+H_{13}(\omega) \equiv \frac{P_3(\omega)}{P_1(\omega)}
+\label{eq:def_H13}
+\end{equation}
+Dividiendo la presión trasera $P_3(\omega)$ por la amplitud incidente $A(\omega)$ de la Ecuación~\eqref{eq:A_en_funcion_P1_R} y sustituyendo la definición~\eqref{eq:def_H13}, la razón adimensional $P_3(\omega)/A(\omega)$ queda expresada íntegramente en términos de funciones de transferencia medibles sin depender de la amplitud absoluta de la fuente:
+\begin{equation}
+\begin{aligned}
+\frac{P_3(\omega)}{A(\omega)} &= \frac{P_3(\omega)}{P_1(\omega)} \left( e^{+j k_0 x_1} + R(\omega)\, e^{-j k_0 x_1} \right) \\[4pt]
+&= H_{13}(\omega) \left( e^{+j k_0 x_1} + R(\omega)\, e^{-j k_0 x_1} \right)
+\end{aligned}
+\label{eq:cociente_P3_A_sin_cav}
+\end{equation}
+
+Sustituyendo $P(d) \equiv P_3(\omega)$ y $P_{\text{in}} \equiv A(\omega)$ de las Ecuaciones~\eqref{eq:A_en_funcion_P1_R}--\eqref{eq:cociente_P3_A_sin_cav} en las expresiones analíticas~\eqref{eq:3mic_Zc_final_R} y~\eqref{eq:3mic_kc_unwrap}, la reconstrucción experimental y numérica de las propiedades intrínsecas se ejecuta directamente en un único ensayo mediante \citep{iwase1996, salissou2010wideband, doutres2010}:
+\begin{align}
+Z_c(\omega) &= Z_0 \, \frac{\sqrt{(1 + R)^2 - \left(\dfrac{P_3}{A}\right)^2}}{1 - R} \label{eq:3mic_sin_cav_Zc_exp} \\[6pt]
+k_c(\omega) &= -\frac{j}{d} \ln\big|\mathcal{X}_3(\omega)\big| + \frac{\operatorname{unwrap}\big(\operatorname{Arg}(\mathcal{X}_3(\omega))\big)}{d} \label{eq:3mic_sin_cav_kc_exp}
+\end{align}
+donde el argumento complejo $\mathcal{X}_3(\omega)$ se evalúa a partir de los mismos registros mediante:
+\begin{equation}
+\mathcal{X}_3(\omega) = \frac{A \left[ (1 + R) + \dfrac{Z_c(\omega)}{Z_0}(1 - R) \right]}{P_3}
+\end{equation}
+\newpage
+
 \subsubsection{Método de tres micrófonos con cavidad trasera: formulación analítica}
 \label{sec:3mic_con_cavidad_analitico}
 
@@ -1958,6 +2085,8 @@ P(0)^2 - P(d)^2 &= Z_c^2 \big[ v(0)^2 - v(d)^2 \big] \nonumber \\
 \implies Z_c^2(\omega) &= \frac{P(0)^2 - P(d)^2}{v(0)^2 - v(d)^2} \implies Z_c(\omega) = \sqrt{\frac{P(0)^2 - P(d)^2}{v(0)^2 - v(d)^2}}
 \label{eq:3mic_cav_Zc_p_v}
 \end{align}
+\newpage
+
 A continuación, se sustituyen en la Ecuación~\eqref{eq:3mic_cav_Zc_p_v} las expresiones frontales $P(0) = P_{\text{in}} + P_{\text{out}}$ y $v(0) = \frac{1}{Z_0}(P_{\text{in}} - P_{\text{out}})$, junto con las relaciones de la interfaz trasera~\eqref{eq:3mic_cav_pd_vd}, donde $P(d)^2 = P(d+L)^2 \cos^2(k_0 L)$ y $v(d)^2 = \left(\frac{j}{Z_0} \sin(k_0 L)\, P(d+L)\right)^2 = -\frac{P(d+L)^2}{Z_0^2} \sin^2(k_0 L)$:
 \begin{equation}
 Z_c(\omega) = \sqrt{\frac{(P_{\text{in}} + P_{\text{out}})^2 - P(d+L)^2 \cos^2(k_0 L)}{\dfrac{(P_{\text{in}} - P_{\text{out}})^2}{Z_0^2} + \dfrac{P(d+L)^2}{Z_0^2} \sin^2(k_0 L)}}
@@ -2039,7 +2168,6 @@ k_c(\omega) = -\frac{j}{d} \ln\!\left| \frac{(1 + R) + \dfrac{Z_c}{Z_0}(1 - R)}{
 \end{equation}
 donde $\theta(\omega) = \operatorname{Arg}\big(\mathcal{X}_{3,\text{cav}}(\omega)\big) \in (-\pi, \pi]$ es el argumento principal y $\mathcal{X}_{3,\text{cav}}(\omega)$ corresponde al argumento complejo definido en la Ecuación~\eqref{eq:3mic_cav_def_X} \citep{salissou2010wideband, doutres2010}.
 \end{infobox}
-
 Al igual que en los métodos precedentes, en la evaluación numérica sobre el espectro de frecuencias el argumento principal $\operatorname{Arg}\big(\mathcal{X}_{3,\text{cav}}(\omega)\big) \in (-\pi, \pi]$ (rama $m=0$) experimenta saltos discontinuos de $2\pi$ cuando la fase física acumulada $\operatorname{Re}(k_c)d$ excede $\pi$. Empleando el operador de desenvolvimiento continuo de fase $\operatorname{unwrap}$, se recupera la curva continua:
 \begin{equation}
 \begin{aligned}
@@ -2049,6 +2177,93 @@ k_c(\omega) &= -\frac{j}{d} \ln\big|\mathcal{X}_{3,\text{cav}}(\omega)\big| + \f
 \label{eq:3mic_cav_kc_unwrap}
 \end{equation}
 donde $\arg\big(\mathcal{X}_{3,\text{cav}}(\omega)\big) \equiv \operatorname{unwrap}\big(\operatorname{Arg}(\mathcal{X}_{3,\text{cav}}(\omega))\big)$ garantiza el cumplimiento de $\operatorname{Re}(k_c) > 0$ e $\operatorname{Im}(k_c) < 0$ bajo la convención temporal $e^{+j\omega t}$.
+\newpage
+
+\medskip
+\noindent\textbf{Formulación experimental y numérica mediante funciones de transferencia ($H_{12}$ y $H_{13}$)}
+
+\smallskip
+\noindent En la configuración experimental de tres micrófonos con cavidad posterior de aire de profundidad $L$ \citep{salissou2010wideband, doutres2010}, así como en su equivalente numérico en \texttt{FEniCSx/DOLFINx}, la caracterización en la cara frontal ($x = 0$) conserva exactamente el mismo esquema de dos micrófonos aguas arriba ($M_1$ en $x_1 = -(L_{\text{mic}} + s)$ y $M_2$ en $x_2 = -L_{\text{mic}}$). Por consiguiente, la función de transferencia $H_{12}(\omega) = P_1(\omega)/P_2(\omega)$, el coeficiente de reflexión $R(\omega)$ (Ecuación~\eqref{eq:R_despejado_H12_Lmic}), la impedancia superficial $Z_s(\omega)$ (Ecuación~\eqref{eq:Zs_en_funcion_R_iso}) y la amplitud de onda incidente $A(\omega)$ (Ecuación~\eqref{eq:A_en_funcion_P1_R}) mantienen idénticas expresiones.
+
+La diferencia respecto al caso sin cavidad radica en la ubicación del tercer micrófono $M_3$, el cual se instala enrasado en la pared rígida del fondo de la cavidad de aire ($x = d + L$), registrando la presión posterior $P_3(\omega) \equiv P(d + L)$. Empleando nuevamente la función de transferencia compleja medida entre el micrófono trasero y el primer micrófono aguas arriba, $H_{13}(\omega) \equiv P_3(\omega)/P_1(\omega)$, la razón adimensional $P_3(\omega)/A(\omega)$ se determina sin depender de la amplitud absoluta de excitación mediante:
+\begin{equation}
+\begin{aligned}
+\frac{P_3(\omega)}{A(\omega)} &= \frac{P_3(\omega)}{P_1(\omega)} \left( e^{+j k_0 x_1} + R(\omega)\, e^{-j k_0 x_1} \right) \\[4pt]
+&= H_{13}(\omega) \left( e^{+j k_0 x_1} + R(\omega)\, e^{-j k_0 x_1} \right)
+\end{aligned}
+\label{eq:cociente_P3_A_con_cav}
+\end{equation}
+
+Sustituyendo $P(d + L) \equiv P_3(\omega)$ y $P_{\text{in}} \equiv A(\omega)$ de la Ecuación~\eqref{eq:cociente_P3_A_con_cav} en las expresiones analíticas~\eqref{eq:3mic_cav_Zc_final} y~\eqref{eq:3mic_cav_kc_unwrap}, la reconstrucción experimental y numérica de las propiedades intrínsecas se ejecuta mediante \citep{salissou2010wideband, doutres2010}:
+\begin{align}
+Z_c(\omega) &= Z_0 \sqrt{\frac{(1 + R)^2 - \left(\dfrac{P_3}{A}\right)^2 \cos^2(k_0 L)}{(1 - R)^2 + \left(\dfrac{P_3}{A}\right)^2 \sin^2(k_0 L)}} \label{eq:3mic_con_cav_Zc_exp} \\[6pt]
+k_c(\omega) &= -\frac{j}{d} \ln\big|\mathcal{X}_{3,\text{cav}}(\omega)\big| + \frac{\operatorname{unwrap}\big(\operatorname{Arg}(\mathcal{X}_{3,\text{cav}}(\omega))\big)}{d} \label{eq:3mic_con_cav_kc_exp}
+\end{align}
+donde el argumento complejo $\mathcal{X}_{3,\text{cav}}(\omega)$ se evalúa directamente a partir de los mismos registros mediante:
+\begin{equation}
+\mathcal{X}_{3,\text{cav}}(\omega) = \frac{(1 + R) + \dfrac{Z_c(\omega)}{Z_0}(1 - R)}{\dfrac{P_3}{A} \cos(k_0 L) + j \dfrac{Z_c(\omega)}{Z_0} \dfrac{P_3}{A} \sin(k_0 L)}
+\end{equation}
+\newpage
+
+\subsection{Fusión espectral sigmoidal y optimización inversa de parámetros JCA}
+\label{sec:fusion_optimizacion_jca}
+
+Como demuestran \citet{salissou2010wideband} y \citet{doutres2010}, si bien las formulaciones analíticas de las Secciones~\ref{sec:utsuno}, \ref{sec:3mic_sin_cavidad_analitico} y~\ref{sec:3mic_con_cavidad_analitico} son exactas en ausencia de perturbaciones, en la práctica experimental cada configuración de ensayo presenta bandas espectrales de sensibilidad óptima y regiones de mal condicionamiento frente al ruido de medición:
+\begin{itemize}[leftmargin=1.5em]
+  \item En el \textbf{método de dos cavidades} \citep{utsuno1989}, la diferencia $(Z_{s1} - Z_{s2})$ en el denominador de la Ecuación~\eqref{eq:zc_utsuno_reconstruida} amplifica las incertidumbres de fase en bajas frecuencias (donde $k_0 L \ll 1$) y en torno a las frecuencias de antirresonancia de la cavidad, exhibiendo mayor dispersión que los esquemas de tres micrófonos (motivo por el cual se emplea como referencia comparativa de control).
+  \item En el \textbf{método de tres micrófonos sin cavidad posterior} ($L = 0$) \citep{iwase1996, salissou2010wideband}, en bajas frecuencias la probeta resulta acústicamente delgada ($|k_c d| \ll 1$), por lo que la caída de presión a través de la muestra es mínima ($P_3 \approx P(0)$) y el término $(1 + R)^2 - (P_3/A)^2$ de la Ecuación~\eqref{eq:3mic_sin_cav_Zc_exp} se vuelve altamente sensible al ruido instrumental.
+  \item Al incorporar una \textbf{cavidad posterior de aire} ($L > 0$) \citep{salissou2010wideband, doutres2010}, se desplaza la distribución de onda estacionaria hacia el interior del material, incrementando el gradiente de presión entre ambas caras en bajas frecuencias y estabilizando la inversión; sin embargo, en altas frecuencias surgen singularidades vinculadas a los nodos de presión en la cavidad trasera.
+\end{itemize}
+
+\subsubsection{Estrategia de fusión espectral mediante ventana sigmoidal continua}
+Para combinar la estabilidad de la configuración con cavidad en el régimen de bajas frecuencias con la precisión de la configuración sin cavidad en medias y altas frecuencias, evitando los saltos discontinuos propios de una conmutación abrupta por umbral \citep{salissou2010wideband} que degradan el cálculo numérico de gradientes, se formula en esta memoria un esquema de empalme continuo mediante funciones de ponderación sigmoidales complementarias:
+\begin{equation}
+w_{\text{ríg}}(f) = \frac{1}{1 + \exp\!\left( -\dfrac{4}{\Delta f_{\text{blend}}} (f - f_{\text{cross}}) \right)}, \qquad w_{\text{cav}}(f) = 1 - w_{\text{ríg}}(f)
+\label{eq:pesos_sigmoidales}
+\end{equation}
+donde $f_{\text{cross}}$ representa la frecuencia central de cruce (fijada en $f_{\text{cross}} = 800\text{ Hz}$) y $\Delta f_{\text{blend}}$ controla el ancho de la banda de transición suave (fijado en $\Delta f_{\text{blend}} = 100\text{ Hz}$). Ponderando linealmente los espectros reconstruidos mediante tres micrófonos con cavidad ($Z_c^{\text{cav}}, k_c^{\text{cav}}$) y sin cavidad ($Z_c^{\text{ríg}}, k_c^{\text{ríg}}$), se obtienen las curvas intrínsecas continuas de banda ancha:
+
+\begin{infobox}{Propiedades intrínsecas recuperadas por fusión espectral}
+\begin{align}
+Z_c^{\text{recup}}(\omega) &= w_{\text{cav}}(f)\, Z_c^{\text{cav}}(\omega) + w_{\text{ríg}}(f)\, Z_c^{\text{ríg}}(\omega) \label{eq:Zc_fusionada} \\[4pt]
+k_c^{\text{recup}}(\omega) &= w_{\text{cav}}(f)\, k_c^{\text{cav}}(\omega) + w_{\text{ríg}}(f)\, k_c^{\text{ríg}}(\omega) \label{eq:kc_fusionada}
+\end{align}
+\end{infobox}
+
+\subsubsection{Inversión no lineal de los cinco parámetros macroestructurales JCA}
+A partir de las curvas complejas fusionadas $Z_c^{\text{recup}}(\omega)$ y $k_c^{\text{recup}}(\omega)$, la determinación del vector de cinco parámetros macroestructurales no acústicos del medio poroso,
+\begin{equation}
+\boldsymbol{\theta} = \big[ \phi,\; \sigma,\; \alpha_\infty,\; \Lambda,\; \Lambda' \big]^T \in \mathbb{R}^5
+\label{eq:vector_parametros_jca}
+\end{equation}
+se plantea como un problema de optimización no lineal restringido (\textit{box-constrained optimization}), siguiendo la metodología estándar de caracterización inversa de fluidos equivalentes \citep{allard2009, doutres2010}. Dado que las variables físicas difieren en hasta nueve órdenes de magnitud (desde $\Lambda \sim 10^{-5}\text{ m}$ hasta $\sigma \sim 10^{4}\text{ Pa}\cdot\text{s/m}^2$), el dominio físico admisible $[\boldsymbol{\theta}_{\text{mín}}, \boldsymbol{\theta}_{\text{máx}}]$ se reescala al hipercubo unitario adimensional $\tilde{\mathbf{x}} \in [0, 1]^5$ para garantizar un condicionamiento numérico uniforme del gradiente:
+\begin{equation}
+\boldsymbol{\theta}(\tilde{\mathbf{x}}) = \boldsymbol{\theta}_{\text{mín}} + \tilde{\mathbf{x}} \odot (\boldsymbol{\theta}_{\text{máx}} - \boldsymbol{\theta}_{\text{mín}})
+\label{eq:escalado_adimensional_jca}
+\end{equation}
+donde $\odot$ denota el producto componente a componente.
+
+La función de costo adimensional $\mathcal{J}(\tilde{\mathbf{x}})$ minimiza simultáneamente la discrepancia relativa global en norma euclidiana compleja ($L_2$) entre las curvas teóricas del modelo JCA ($Z_c^{\text{JCA}}(\omega; \boldsymbol{\theta})$, $k_c^{\text{JCA}}(\omega; \boldsymbol{\theta})$) y los espectros recuperados por fusión, incorporando una penalización estricta para preservar la relación geométrica física $\Lambda' \ge \Lambda$ establecida por \citet{champoux1991} y \citet{allard2009}:
+
+\begin{infobox}{Función de costo adimensional y problema de optimización inversa}
+\begin{equation}
+\begin{aligned}
+\min_{\tilde{\mathbf{x}} \in [0,1]^5} \mathcal{J}(\tilde{\mathbf{x}}) &= \frac{\left\| Z_c^{\text{JCA}}\big(\omega; \boldsymbol{\theta}(\tilde{\mathbf{x}})\big) - Z_c^{\text{recup}}(\omega) \right\|_{L_2}}{\left\| Z_c^{\text{recup}}(\omega) \right\|_{L_2}} \\[6pt]
+&\quad + \frac{\left\| k_c^{\text{JCA}}\big(\omega; \boldsymbol{\theta}(\tilde{\mathbf{x}})\big) - k_c^{\text{recup}}(\omega) \right\|_{L_2}}{\left\| k_c^{\text{recup}}(\omega) \right\|_{L_2}} + \mathcal{P}(\Lambda, \Lambda')
+\end{aligned}
+\label{eq:funcion_costo_jca}
+\end{equation}
+sujeto a la restricción física $\mathcal{P}(\Lambda, \Lambda') = 0$ si $\Lambda' \ge \Lambda$ y $\mathcal{P}(\Lambda, \Lambda') = 10^8$ si $\Lambda' < \Lambda$.
+\end{infobox}
+
+La minimización de~\eqref{eq:funcion_costo_jca} se ejecuta numéricamente mediante el algoritmo cuasi-Newton de memoria limitada con restricciones de caja \textbf{L-BFGS-B} implementado en la biblioteca científica \texttt{SciPy}, inicializado en el punto central del espacio adimensional ($\tilde{\mathbf{x}}_0 = [0{,}5,\, 0{,}5,\, 0{,}5,\, 0{,}5,\, 0{,}5]^T$).
+
+\subsubsection{Arquitectura de validación: gemelo numérico vs. validación experimental}
+El acoplamiento entre los modelos analíticos, la simulación variacional FEM y la inversión no lineal se articula en dos flujos secuenciales diferenciados:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Protocolo de verificación (gemelo numérico en \texttt{FEniCSx/DOLFINx}):} se parte de un vector de parámetros JCA de referencia conocido $\boldsymbol{\theta}_{\text{ref}}$ (espuma de melamina Basotect G+ \citep{li2020diffuse}) para simular las presiones complejas virtuales ($P_1, P_2, P_3$) en las configuraciones sin cavidad ($L=0$) y con cavidad ($L>0$). A partir de dichas señales se reconstruyen $Z_c^{\text{recup}}(\omega)$ y $k_c^{\text{recup}}(\omega)$ mediante fusión sigmoidal y se ejecuta el optimizador~\eqref{eq:funcion_costo_jca}, verificando que el vector recuperado $\hat{\boldsymbol{\theta}}$ reproduzca el vector original $\boldsymbol{\theta}_{\text{ref}}$ con error despreciable.
+  \item \textbf{Protocolo de validación experimental (laboratorio):} a partir de las presiones acústicas medidas en el tubo de impedancia ($P_1, P_2, P_3$ con y sin cavidad), se reconstruyen experimentalmente $Z_c^{\text{exp}}(\omega)$ y $k_c^{\text{exp}}(\omega)$ mediante fusión sigmoidal (contrastándolos también con el método de dos cavidades) y se extrae el vector óptimo de cinco parámetros $\hat{\boldsymbol{\theta}}_{\text{exp}}$. Finalmente, dichos parámetros se congelan e ingresan en el solucionador numérico FEM en \texttt{FEniCSx/DOLFINx} para validar la superposición directa entre predicción numérica y medición experimental en todas las magnitudes intrínsecas ($Z_c, k_c$) y macroscópicas ($Z_s, R, \alpha$).
+\end{enumerate}
 
 % =============================================================================
 % CAPÍTULO 6: SIMULACIÓN VARIACIONAL FEM EN FENICSX/DOLFINX (ISO 10534-2)
@@ -2239,88 +2454,156 @@ En la implementación computacional desarrollada en \texttt{FEniCSx/DOLFINx} par
 \caption{Representación esquemática del dominio computacional heterogéneo por tramos $\Omega_{\text{dom}} = \Omega_{\text{aire}} \cup \Omega_{\text{poroso}}$ y condiciones de contorno implementadas en \texttt{FEniCSx/DOLFINx} para la simulación del tubo de impedancia conforme a la norma ISO 10534-2 \citep{iso10534_2}.}
 \label{fig:dominio_computacional_fenicsx}
 \end{figure}
+\newpage
 
 % =============================================================================
 % SECCIÓN 7: VERIFICACIÓN NUMÉRICA EN FENICSX/DOLFINX (BENCHMARKS Y CONVERGENCIA)
 % =============================================================================
-\section{Verificación Numérica de los Modelos en FEniCSx/DOLFINx}
+\section{Verificación numérica de los modelos en FEniCSx/DOLFINx}
 \label{cap:verificacion_numerica}
 
-Con el propósito de garantizar la exactitud matemática de las implementaciones computacionales antes de analizar datos experimentales de laboratorio, se ejecuta un protocolo sistemático de verificación numérica. Este procedimiento contrasta las soluciones aproximadas obtenidas mediante el Método de Elementos Finitos (FEM) en \texttt{FEniCSx/DOLFINx} \citep{baratta2023dolfinx} frente a las soluciones analíticas cerradas deducidas en los capítulos precedentes, evaluando el error relativo global en norma $L_2$:
+Con el propósito de garantizar la exactitud matemática de las implementaciones computacionales antes de analizar datos experimentales de laboratorio, se ejecuta un protocolo sistemático de verificación numérica. Este procedimiento contrasta las soluciones aproximadas obtenidas mediante el método de elementos finitos (FEM) \citep{zarnekow2020} en \texttt{FEniCSx/DOLFINx} \citep{baratta2023dolfinx} frente a las soluciones analíticas cerradas deducidas en los capítulos precedentes, evaluando el error relativo global en norma $L_2$:
 \begin{equation}
 E_{L_2} = \frac{\| P_{\text{FEM}} - P_{\text{analítico}} \|_{L_2(\Omega_{\text{dom}})}}{\| P_{\text{analítico}} \|_{L_2(\Omega_{\text{dom}})}} \times 100\,\%
 \label{eq:error_L2_verificacion}
 \end{equation}
 
-\subsection{Benchmarks Analíticos en Aire Libre (Casos 1 y 2)}
+\subsection{Benchmarks analíticos en aire libre (Casos 1 y 2)}
 \label{sec:benchmarks_aire}
 
-En una primera etapa, se verifica la correcta imposición de las condiciones de contorno esenciales y naturales sobre un dominio unidimensional compuesto exclusivamente por aire libre ($\rho_0, c_0$). Para ello, se resuelven las formas débiles~\eqref{eq:forma_debil_caso1_final} y~\eqref{eq:forma_debil_caso2_final} discretizando el conducto mediante elementos finitos lagrangianos de primer orden ($P_1$) y segundo orden ($P_2$) con soporte de aritmética compleja en \texttt{PETSc}:
+En una primera etapa, se verifica la correcta imposición de las condiciones de contorno esenciales y naturales sobre un dominio unidimensional de longitud $L = 1{,}0\text{ m}$ compuesto exclusivamente por aire libre ($\rho_0 = 1{,}225\text{ kg/m}^3$, $c_0 = 343{,}0\text{ m/s}$), excitado a una frecuencia de prueba $f = 500\text{ Hz}$ con impedancia de terminación compleja $Z_s = 150 + 50j\text{ Pa}\cdot\text{s/m}$. El dominio se discretiza mediante $n_x = 400$ elementos finitos lagrangianos de primer orden ($P_1$) con soporte de aritmética compleja en \texttt{PETSc} y factorización directa \texttt{LU}. Si bien el código de verificación evalúa también los límites particulares de pared rígida y salida anecoica, se presentan aquí los dos casos generales representativos:
 
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Verificación del Caso 1 (Dirichlet--Robin):} Se prescribe una amplitud de presión conocida $P_{\text{in}}$ en la entrada ($x=0$) y una impedancia de salida $Z_s$ en $x=L$. La distribución espacial de presión compleja $P(x)$ calculada por FEM reproduce con superposición exacta la solución analítica cerrada~\eqref{eq:solucion_analitica_caso1_final}, confirmando la correcta anulación de los grados de libertad nodales de prueba en el contorno esencial.
-  \item \textbf{Verificación del Caso 2 (Neumann No Homogénea--Robin):} Se impone una velocidad de pistón vibrante $v_{\text{in}}$ en $x=0$ mediante el funcional lineal de contorno $L(q) = j\omega \rho_0 v_{\text{in}} q(0)$ y la impedancia $Z_s$ en $x=L$. La respuesta nodal de presión y velocidad de partícula coincide con la solución exacta~\eqref{eq:solucion_analitica_caso2_final}, validando la integración por partes de los términos naturales de frontera.
+  \item \textbf{Verificación del Caso 1 (Dirichlet--Robin):} prescribiendo $P_{\text{in}} = 1{,}0 + 0j\text{ Pa}$ en $x=0$ y la condición de Robin en $x=L$, la distribución espacial de presión real y compleja calculada por FEM reproduce con superposición exacta la solución analítica cerrada~\eqref{eq:solucion_analitica_caso1_final} (Figura~\ref{fig:verificacion_caso1}), alcanzando un error relativo global en norma $L_2$ de $E_{L_2} = 0{,}0492\,\%$ y un error máximo absoluto nodal de $1{,}436 \times 10^{-3}\text{ Pa}$.
+  \item \textbf{Verificación del Caso 2 (Neumann no homogénea--Robin):} imponiendo una velocidad de pistón vibrante $v_{\text{in}} = 1{,}0 + 0j\text{ m/s}$ en $x=0$ mediante el funcional lineal de contorno $L(q) = j\omega \rho_0 v_{\text{in}} q(0)$ y la impedancia $Z_s$ en $x=L$, la respuesta nodal de presión coincide con la solución exacta~\eqref{eq:solucion_analitica_caso2_final} (Figura~\ref{fig:verificacion_caso2}), registrando un error relativo global de $E_{L_2} = 0{,}0111\,\%$ y un error máximo absoluto nodal de $7{,}755 \times 10^{-2}\text{ Pa}$ (para una amplitud de oscilación del orden de $150\text{ Pa}$).
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    % Reemplazar con el nombre real de tu figura de los Casos 1 y 2
-    \includegraphics[width=0.92\textwidth]{verificacion_casos1_2_fem.png}
-    \caption{Verificación numérica de los benchmarks en aire libre: superposición entre la solución analítica exacta y la simulación FEM en \texttt{FEniCSx/DOLFINx} para el Caso 1 (Dirichlet--Robin) y el Caso 2 (Neumann--Robin).}
-    \label{fig:verificacion_casos1_2}
+    \includegraphics[width=0.95\textwidth]{verificacion_caso1_dirichlet_robin.png}
+    \caption{Verificación numérica del Caso 1 (Dirichlet--Robin) en aire libre ($f = 500\text{ Hz}$, $L = 1{,}0\text{ m}$, $n_x = 400$ elementos $P_1$, $Z_s = 150 + 50j\text{ Pa}\cdot\text{s/m}$): superposición entre la simulación FEM en \texttt{FEniCSx/DOLFINx} y la solución analítica exacta ($E_{L_2} = 0{,}0492\,\%$).}
+    \label{fig:verificacion_caso1}
 \end{figure}
 
-\subsection{Estudio de Independencia y Convergencia de Malla FEM}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{verificacion_caso2_neumann_robin.png}
+    \caption{Verificación numérica del Caso 2 (Neumann no homogénea--Robin) en aire libre ($f = 500\text{ Hz}$, $L = 1{,}0\text{ m}$, $n_x = 400$ elementos $P_1$, $v_{\text{in}} = 1{,}0\text{ m/s}$, $Z_s = 150 + 50j\text{ Pa}\cdot\text{s/m}$): superposición entre la simulación FEM en \texttt{FEniCSx/DOLFINx} y la solución analítica exacta ($E_{L_2} = 0{,}0111\,\%$).}
+    \label{fig:verificacion_caso2}
+\end{figure}
+\newpage
+
+\subsection{Criterio de discretización espacial y resolución de malla FEM}
 \label{sec:convergencia_malla}
 
-Dado que la precisión espacial de una simulación acústica en régimen armónico depende de la densidad de nodos por longitud de onda acústica ($\lambda_{\text{onda}} / h$, donde $h$ es el tamaño característico del elemento finito), se realiza un análisis de convergencia refinando progresivamente la malla del tubo de impedancia en la frecuencia máxima de trabajo del ensayo ($f_{\text{máx}}$).
+Dado que la exactitud espacial de una simulación acústica en régimen armónico depende de la densidad de elementos por longitud de onda acústica ($\lambda_{\text{onda}} / h$, donde $h$ es el tamaño característico del elemento finito), en la discretización unidimensional del tubo de impedancia se adopta un paso de malla uniforme de $h = 2{,}5 \times 10^{-4}\text{ m}$ ($0{,}25\text{ mm}$). Evaluado en la frecuencia superior de análisis del tubo ($f_{\text{máx}} = 3500\text{ Hz}$, estrictamente inferior a la frecuencia de corte de primer modo transversal $f_c = 1{,}84\,c_0 / (\pi D) \approx 4018\text{ Hz}$ para un diámetro interno $D = 0{,}05\text{ m}$), donde la longitud de onda en el aire es $\lambda_{\text{onda}} \approx 0{,}098\text{ m}$, dicha malla garantiza una resolución superior a $390\text{ elementos}/\lambda_{\text{onda}}$. Este refinamiento excede ampliamente el criterio estándar de convergencia acústica ($20\text{ elementos}/\lambda_{\text{onda}}$) y asegura simultáneamente que todas las coordenadas geométricas críticas (micrófonos en $x = -x_1, -x_2$, interfaz frontal en $x = 0$, interfaz trasera en $x = d$ y pared rígida en $x = d + L$) coincidan de forma exacta con nodos de la malla sin errores de interpolación.
 
-\begin{table}[H]
-\centering
-\caption{Estudio de convergencia de malla en \texttt{FEniCSx/DOLFINx} evaluado en la frecuencia superior de análisis ($f_{\text{máx}}$) para elementos lagrangianos $P_1$ y $P_2$.}
-\label{tab:convergencia_malla}
-\begin{tabular}{@{}ccccc@{}}
-\toprule
-\textbf{N.° de Elementos} & \textbf{Resolución} & \textbf{Grados de Libertad} & \textbf{Error $E_{L_2}$ ($P_1$)} & \textbf{Error $E_{L_2}$ ($P_2$)} \\
- & $[\text{elementos}/\lambda_{\text{onda}}]$ & $[\text{DOFs}]$ & $[\%]$ & $[\%]$ \\
-\midrule
-\textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} \\
-\textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} \\
-\textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} \\
-\textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} & \textit{[valor]} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[H]
-    \centering
-    % Reemplazar con el nombre real de tu gráfico de convergencia
-    \includegraphics[width=0.85\textwidth]{convergencia_malla_fem.png}
-    \caption{Curva de convergencia del error relativo $E_{L_2}$ en función del refinamiento de malla ($\lambda_{\text{onda}}/h$) para interpolaciones polinómicas $P_1$ y $P_2$.}
-    \label{fig:convergencia_malla}
-\end{figure}
-
-A partir de los resultados de la Tabla~\ref{tab:convergencia_malla} y la Figura~\ref{fig:convergencia_malla}, se adopta una discretización que garantiza al menos \textit{[indicar criterio, ej. 20 elementos por longitud de onda con interpolación $P_2$]}, asegurando que el error de dispersión numérica sea despreciable frente a la incertidumbre experimental.
-
-\subsection{Verificación del Acoplamiento Aire--Fluido Equivalente (FEM vs. TMM--JCA)}
+\subsection{Verificación del método de dos cavidades (JCA vs. TMM vs. FEM)}
 \label{sec:verificacion_jca_fem}
 
-Para validar la formulación variacional heterogénea por tramos~\eqref{eq:forma_debil_global_fenicsx} con condición de radiación de Sommerfeld no homogénea en la entrada $\Gamma_{\text{in}}$ y subdominio poroso homogeneizado $\Omega_{\text{poroso}}$, se simula un tubo de impedancia virtual conforme a la norma ISO 10534-2 \citep{iso10534_2}. Se asignan parámetros JCA sintéticos conocidos ($\phi, \sigma, \alpha_\infty, \Lambda, \Lambda'$) al material poroso y se extraen las presiones complejas virtuales en las posiciones de los micrófonos para calcular la impedancia superficial $Z_s(\omega)$, el coeficiente de reflexión $R(\omega)$ y el coeficiente de absorción sonora $\alpha(\omega)$.
+Para validar integralmente la formulación variacional heterogénea por tramos~\eqref{eq:forma_debil_global_fenicsx} junto con el procesamiento basado en funciones de transferencia entre micrófonos y el algoritmo inverso de dos cavidades de \citet{utsuno1989}, se implementa un ensayo virtual de banda ancha entre $100\text{ Hz}$ y $3500\text{ Hz}$ ($341$ frecuencias) sobre una probeta de espesor $d = 20\text{ mm}$ de espuma de melamina de referencia \textbf{Basotect G+}, asignando sus cinco parámetros macroestructurales reportados en la literatura \citep{li2020diffuse}: porosidad abierta $\phi = 0{,}994$, resistividad estática al flujo de aire $\sigma = 10\,934\text{ Pa}\cdot\text{s/m}^2$, tortuosidad $\alpha_\infty = 1{,}04$, longitud característica viscosa $\Lambda = 92\ \mu\text{m}$ y longitud característica térmica $\Lambda' = 197\ \mu\text{m}$.
 
-El contraste directo entre la simulación en \texttt{FEniCSx/DOLFINx} y la solución analítica exacta obtenida mediante el Método de Matrices de Transferencia (Ecuaciones~\eqref{eq:zs_rigido} y~\eqref{eq:absorcion_formula}) demuestra la conservación natural del flujo acústico normal en la interfaz aire--material poroso y verifica la recuperación inversa de $Z_c(\omega)$ y $k_c(\omega)$ con errores relativos inferiores al $0{,}003\,\%$.
+En el dominio computacional $[-L_t, d + L]$ ($L_t = 0{,}15\text{ m}$, con micrófonos aguas arriba ubicados a $L_{\text{mic}} = x_2 = 0{,}080\text{ m}$ y $x_1 = L_{\text{mic}} + s = 0{,}100\text{ m}$, siendo $s = 0{,}020\text{ m}$), se simulan dos configuraciones con cavidades posteriores de aire de longitud $L_1 = 20\text{ mm}$ y $L_2 = 40\text{ mm}$. A partir de las presiones nodales complejas $P_1(\omega)$ y $P_2(\omega)$ extraídas en las coordenadas exactas de los micrófonos virtuales, se evalúan las funciones de transferencia $H_{12}^{(1)}(\omega)$ y $H_{12}^{(2)}(\omega)$, los coeficientes de reflexión $R_1(\omega), R_2(\omega)$ referidos al plano $x=0$ mediante la Ecuación~\eqref{eq:R_despejado_H12_Lmic} y las impedancias superficiales $Z_{s1}(\omega), Z_{s2}(\omega)$ mediante la Ecuación~\eqref{eq:Zs_en_funcion_R_iso}. Finalmente, se reconstruyen las propiedades intrínsecas $Z_c(\omega)$ y $k_c(\omega)$ aplicando las Ecuaciones~\eqref{eq:zc_utsuno_reconstruida} y~\eqref{eq:kc_utsuno_continuo} con desenvolvimiento continuo de fase ($\operatorname{unwrap}$).
+
+La Figura~\ref{fig:verificacion_fem_tmm_jca} contrasta las curvas espectrales obtenidas por tres vías independientes: (i) el modelo analítico directo de Johnson-Champoux-Allard (JCA exacto), (ii) el método de matrices de transferencia acoplado a la inversión de dos cavidades ($\text{TMM} + \text{Utsuno}$) y (iii) la simulación por elementos finitos acoplada al procesamiento de funciones de transferencia e inversión ($\text{FEM} + \text{Utsuno}$). La superposición de las partes real e imaginaria en todo el espectro arroja errores relativos globales en norma $L_2$ de \textbf{$0{,}0009\,\%$ para la impedancia característica $Z_c(\omega)$} y \textbf{$0{,}0042\,\%$ para el número de onda complejo $k_c(\omega)$}, confirmando la conservación natural del flujo acústico en las interfaces y la exactitud del esquema numérico antes de procesar mediciones experimentales de laboratorio.
 
 \begin{figure}[H]
     \centering
-    % Reemplazar con el nombre real de tu gráfico FEM vs TMM-JCA
-    \includegraphics[width=0.92\textwidth]{verificacion_fem_tmm_jca.png}
-    \caption{Verificación espectral del modelo heterogéneo aire--material poroso: comparación entre simulación FEM en \texttt{FEniCSx/DOLFINx} y modelo analítico TMM--JCA para (a) coeficiente de absorción $\alpha(\omega)$ y (b) impedancia superficial normalizada $Z_s(\omega)/Z_0$.}
+    \includegraphics[width=0.96\textwidth]{validacion_utsuno_doble_eje.png}
+    \caption{Verificación espectral del acoplamiento aire--fluido equivalente mediante funciones de transferencia y el método de dos cavidades \citep{utsuno1989} para espuma de melamina Basotect G+ \citep{li2020diffuse} ($100\text{--}3500\text{ Hz}$): comparación entre modelo JCA exacto, TMM analítico y simulación FEM en \texttt{FEniCSx/DOLFINx} para (izquierda) impedancia característica $Z_c(\omega)$ ($E_{L_2} = 0{,}0009\,\%$) y (derecha) número de onda complejo $k_c(\omega)$ ($E_{L_2} = 0{,}0042\,\%$).}
     \label{fig:verificacion_fem_tmm_jca}
 \end{figure}
 
-\subsection{Arquitectura Computacional y Reproducibilidad}
+\subsection{Verificación del método de tres micrófonos sin cavidad posterior (FEM vs. JCA)}
+\label{sec:verificacion_3mic_sin_cav}
+
+En segundo lugar, se verifica la implementación variacional y el algoritmo de inversión correspondiente a la configuración de tres micrófonos con terminación rígida directa ($L = 0$) \citep{iwase1996, salissou2010wideband, doutres2010}. El dominio unidimensional $[-L_t, d]$ ($L_t = 0{,}12\text{ m}$, espesor de muestra $d = 20\text{ mm}$ de espuma Basotect G+ \citep{li2020diffuse}) se discretiza con paso de malla $h = 2{,}5 \times 10^{-4}\text{ m}$ empleando elementos finitos lagrangianos cuadráticos ($P_2$) y pared rígida natural ($\frac{\partial P}{\partial n} = 0$) en $x = d$.
+
+En cada una de las $341$ frecuencias del barrido ($100\text{--}3500\text{ Hz}$), se extraen simultáneamente las tres presiones nodales complejas: $P_1$ en $x_1 = 0{,}100\text{ m}$, $P_2$ en $x_2 = 0{,}080\text{ m}$ ($L_{\text{mic}} = 0{,}080\text{ m}$, $s = 0{,}020\text{ m}$) y $P_3$ en el respaldo rígido ($x = d$). A partir de la función de transferencia $H_{12}(\omega)$ y del cociente adimensional $P_3(\omega)/A(\omega)$ (Ecuaciones~\eqref{eq:R_despejado_H12_Lmic} y~\eqref{eq:cociente_P3_A_sin_cav}), se reconstruyen $Z_c(\omega)$ y $k_c(\omega)$ mediante las Ecuaciones~\eqref{eq:3mic_sin_cav_Zc_exp} y~\eqref{eq:3mic_sin_cav_kc_exp}, que incorporan directamente las relaciones analíticas derivadas del TMM.
+
+Como se ilustra en la Figura~\ref{fig:verificacion_3mic_sin_cav}, el contraste directo entre las curvas reconstruidas a partir de la simulación FEM en \texttt{FEniCSx/DOLFINx} y la solución analítica exacta del modelo JCA demuestra una superposición exacta en todo el espectro, alcanzando errores relativos globales en norma $L_2$ de \textbf{$2{,}1261 \times 10^{-7}\,\%$ para la impedancia característica $Z_c(\omega)$} y \textbf{$2{,}5043 \times 10^{-8}\,\%$ para el número de onda complejo $k_c(\omega)$}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{validacion_3mic_sin_cavidad.png}
+    \caption{Verificación espectral del método de tres micrófonos sin cavidad posterior ($L = 0$) \citep{iwase1996, salissou2010wideband} para espuma de melamina Basotect G+ \citep{li2020diffuse} ($100\text{--}3500\text{ Hz}$): comparación entre modelo JCA exacto y reconstrucción inversa FEM ($P_2$) para (izquierda) impedancia característica $Z_c(\omega)$ ($E_{L_2} = 2{,}1261 \times 10^{-7}\,\%$) y (derecha) número de onda complejo $k_c(\omega)$ ($E_{L_2} = 2{,}5043 \times 10^{-8}\,\%$).}
+    \label{fig:verificacion_3mic_sin_cav}
+\end{figure}
+
+\subsection{Verificación del método de tres micrófonos con cavidad posterior (FEM vs. JCA)}
+\label{sec:verificacion_3mic_con_cav}
+
+En tercer lugar, se valida la formulación variacional heterogénea bicapa y el algoritmo de inversión correspondiente al método de tres micrófonos con cavidad posterior de aire ($L > 0$) \citep{salissou2010wideband, doutres2010}. El dominio computacional $[-L_t, d + L]$ ($L_t = 0{,}12\text{ m}$, espesor de la probeta de espuma Basotect G+ \citep{li2020diffuse} $d = 20\text{ mm}$ y profundidad de cavidad posterior $L = 20\text{ mm}$) se discretiza mediante elementos finitos lagrangianos cuadráticos ($P_2$) con paso uniforme $h = 2{,}5 \times 10^{-4}\text{ m}$, imponiendo la condición natural de pared rígida ($\frac{\partial P}{\partial n} = 0$) en $x = d + L$.
+
+Para cada una de las $341$ frecuencias del barrido ($100\text{--}3500\text{ Hz}$), se evalúan las presiones nodales complejas $P_1$ en $x_1 = 0{,}100\text{ m}$, $P_2$ en $x_2 = 0{,}080\text{ m}$ ($L_{\text{mic}} = 0{,}080\text{ m}$, $s = 0{,}020\text{ m}$) y $P_3$ en el fondo rígido de la cavidad ($x = d + L$). A partir de la función de transferencia $H_{12}(\omega)$ y de la razón adimensional $P_3(\omega)/A(\omega)$ (Ecuaciones~\eqref{eq:R_despejado_H12_Lmic} y~\eqref{eq:cociente_P3_A_con_cav}), se reconstruyen $Z_c(\omega)$ y $k_c(\omega)$ mediante las Ecuaciones~\eqref{eq:3mic_con_cav_Zc_exp} y~\eqref{eq:3mic_con_cav_kc_exp} con desenvolvimiento continuo de fase ($\operatorname{unwrap}$).
+
+La Figura~\ref{fig:verificacion_3mic_con_cav} contrasta los espectros reconstruidos desde la simulación FEM en \texttt{FEniCSx/DOLFINx} frente a las curvas analíticas exactas del modelo JCA, evidenciando una concordancia en el orden de la precisión numérica de máquina con errores relativos globales en norma $L_2$ de \textbf{$1{,}8613 \times 10^{-7}\,\%$ para la impedancia característica $Z_c(\omega)$} y \textbf{$2{,}7050 \times 10^{-8}\,\%$ para el número de onda complejo $k_c(\omega)$}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{validacion_3mic_con_cavidad.png}
+    \caption{Verificación espectral del método de tres micrófonos con cavidad posterior de aire ($L = 20\text{ mm}$) \citep{salissou2010wideband, doutres2010} para espuma de melamina Basotect G+ \citep{li2020diffuse} ($100\text{--}3500\text{ Hz}$): comparación entre modelo JCA exacto y reconstrucción inversa FEM ($P_2$) para (izquierda) impedancia característica $Z_c(\omega)$ ($E_{L_2} = 1{,}8613 \times 10^{-7}\,\%$) y (derecha) número de onda complejo $k_c(\omega)$ ($E_{L_2} = 2{,}7050 \times 10^{-8}\,\%$).}
+    \label{fig:verificacion_3mic_con_cav}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Resumen de errores relativos globales ($E_{L_2}$) en la reconstrucción espectral ($100\text{--}3500\text{ Hz}$) de $Z_c(\omega)$ y $k_c(\omega)$ en \texttt{FEniCSx/DOLFINx} frente al modelo analítico JCA para espuma Basotect G+.}
+\label{tab:resumen_verificacion_inversa}
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+\textbf{Método de caracterización inversa} & \textbf{Interpolación} & \textbf{Error $E_{L_2}$ ($Z_c$)} & \textbf{Error $E_{L_2}$ ($k_c$)} \\
+\midrule
+Dos cavidades ($L_1 = 20\text{ mm}$, $L_2 = 40\text{ mm}$) \citep{utsuno1989} & $P_1$ ($h=0{,}25\text{ mm}$) & $0{,}0009\,\%$ & $0{,}0042\,\%$ \\[4pt]
+Tres micrófonos sin cavidad ($L = 0$) \citep{iwase1996, salissou2010wideband} & $P_2$ ($h=0{,}25\text{ mm}$) & $2{,}1261 \times 10^{-7}\,\%$ & $2{,}5043 \times 10^{-8}\,\%$ \\[4pt]
+Tres micrófonos con cavidad ($L = 20\text{ mm}$) \citep{salissou2010wideband, doutres2010} & $P_2$ ($h=0{,}25\text{ mm}$) & $1{,}8613 \times 10^{-7}\,\%$ & $2{,}7050 \times 10^{-8}\,\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Verificación integral del gemelo numérico: fusión espectral e inversión de parámetros JCA}
+\label{sec:verificacion_gemelo_numerico}
+
+Con el fin de validar de extremo a extremo la cadena completa de caracterización inversa antes de procesar datos experimentales de laboratorio, se implementa un \textbf{gemelo numérico} en \texttt{FEniCSx/DOLFINx} \citep{baratta2023dolfinx} sobre la espuma de melamina de referencia \textbf{Basotect G+} ($d = 20\text{ mm}$) \citep{li2020diffuse}. Partiendo del vector de parámetros macroestructurales teóricos conocidos $\boldsymbol{\theta}_{\text{ref}}$ congelado como entrada, se ejecutan dos simulaciones FEM ($P_2$, $h = 2{,}5 \times 10^{-4}\text{ m}$) en la banda de $100\text{--}3500\text{ Hz}$ ($341$ frecuencias): una sin cavidad posterior ($L = 0\text{ mm}$) y otra con cavidad de aire posterior de profundidad $L = 15\text{ mm}$ (micrófonos en $x_1 = 0{,}100\text{ m}$ y $x_2 = 0{,}080\text{ m}$).
+\newpage
+
+A partir de las presiones nodales complejas $(P_1, P_2, P_3)$ extraídas de ambas simulaciones, se calculan los coeficientes de reflexión $R(\omega)$ mediante la Ecuación~\eqref{eq:R_despejado_H12_Lmic} y se reconstruyen las propiedades intrínsecas por separado mediante las Ecuaciones~\eqref{eq:3mic_sin_cav_Zc_exp}--\eqref{eq:3mic_sin_cav_kc_exp} (pared rígida) y~\eqref{eq:3mic_con_cav_Zc_exp}--\eqref{eq:3mic_con_cav_kc_exp} (con cavidad). Posteriormente, ambas curvas se empalman continuamente mediante la ventana sigmoidal~\eqref{eq:pesos_sigmoidales}--\eqref{eq:kc_fusionada} ($f_{\text{cross}} = 800\text{ Hz}$, $\Delta f_{\text{blend}} = 100\text{ Hz}$). Como se muestra en la Figura~\ref{fig:verificacion_gemelo_zc_kc}, los espectros fusionados $Z_c^{\text{recup}}(\omega)$ y $k_c^{\text{recup}}(\omega)$ reproducen con superposición exacta las curvas analíticas directas del modelo JCA, alcanzando errores relativos globales en norma $L_2$ de \textbf{$2{,}40 \times 10^{-7}\,\%$ para $Z_c(\omega)$} y \textbf{$1{,}60 \times 10^{-8}\,\%$ para $k_c(\omega)$}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{gemelo_numerico_jca_zc_kc.png}
+    \caption{Verificación del gemelo numérico JCA mediante fusión sigmoidal ($f_{\text{cross}} = 800\text{ Hz}$) de simulaciones FEM de tres micrófonos ($L = 0\text{ mm}$ y $L = 15\text{ mm}$) para espuma Basotect G+ \citep{li2020diffuse}: superposición entre el modelo JCA exacto y la reconstrucción fusionada para (izquierda) impedancia característica $Z_c(\omega)$ ($E_{L_2} = 2{,}40 \times 10^{-7}\,\%$) y (derecha) número de onda complejo $k_c(\omega)$ ($E_{L_2} = 1{,}60 \times 10^{-8}\,\%$).}
+    \label{fig:verificacion_gemelo_zc_kc}
+\end{figure}
+
+Finalmente, las curvas fusionadas alimentan el algoritmo de optimización inversa \textbf{L-BFGS-B} escalado en el hipercubo adimensional $[0, 1]^5$ (Ecuaciones~\eqref{eq:escalado_adimensional_jca}--\eqref{eq:funcion_costo_jca}). La Tabla~\ref{tab:recuperacion_parametros_gemelo} contrasta el vector original de entrada $\boldsymbol{\theta}_{\text{ref}}$ frente al vector recuperado $\hat{\boldsymbol{\theta}}$ por el optimizador, evidenciando una recuperación exacta de los cinco parámetros macroestructurales con errores relativos individuales inferiores a $8{,}5 \times 10^{-6}\,\%$.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Verificación de la inversión no lineal (L-BFGS-B) en el gemelo numérico FEM para espuma de melamina Basotect G+ \citep{li2020diffuse}: comparación entre los parámetros JCA de entrada y los recuperados.}
+\label{tab:recuperacion_parametros_gemelo}
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+\textbf{Parámetro macroestructural} & \textbf{Valor entrada (teórico)} & \textbf{Valor recuperado (FEM)} & \textbf{Error relativo} \\
+\midrule
+Porosidad abierta $\phi$ $[-]$ & $0{,}9940$ & $0{,}9940$ & $6{,}46 \times 10^{-7}\,\%$ \\[4pt]
+Resistividad al flujo $\sigma$ $[\text{Pa}\cdot\text{s/m}^2]$ & $10\,934{,}0$ & $10\,934{,}0$ & $2{,}81 \times 10^{-6}\,\%$ \\[4pt]
+Tortuosidad $\alpha_\infty$ $[-]$ & $1{,}0400$ & $1{,}0400$ & $4{,}64 \times 10^{-6}\,\%$ \\[4pt]
+Longitud característica viscosa $\Lambda$ $[\mu\text{m}]$ & $92{,}0$ & $92{,}0$ & $8{,}48 \times 10^{-6}\,\%$ \\[4pt]
+Longitud característica térmica $\Lambda'$ $[\mu\text{m}]$ & $197{,}0$ & $197{,}0$ & $3{,}20 \times 10^{-6}\,\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Arquitectura computacional y reproducibilidad}
 \label{sec:arquitectura_github}
 
-La totalidad de los algoritmos desarrollados en esta investigación (solucionadores variacionales en \texttt{FEniCSx/DOLFINx}, rutinas de procesamiento espectral mediante FFT, algoritmos de inversión de dos cavidades y tres micrófonos con desenvolvimiento continuo de fase $\operatorname{unwrap}$, fusión espectral y optimización no lineal en \texttt{SciPy}) se encuentran estructurados de forma modular y documentados en un repositorio abierto de control de versiones (\texttt{GitHub})\footnote{Repositorio oficial del código fuente y scripts de verificación: \url{https://github.com[tu-usuario]/[nombre-repositorio]}.}, asegurando la trazabilidad y reproducibilidad completa de los resultados computacionales.
+La totalidad de los algoritmos desarrollados en esta investigación (solucionadores variacionales en \texttt{FEniCSx/DOLFINx}, rutinas de procesamiento espectral mediante FFT, algoritmos de inversión de dos cavidades y tres micrófonos con desenvolvimiento continuo de fase $\operatorname{unwrap}$, fusión espectral y optimización no lineal en \texttt{SciPy}) se encuentran estructurados de forma modular y documentados en un repositorio abierto de control de versiones (\texttt{GitHub})\footnote{Repositorio oficial del código fuente y scripts de verificación: \url{https://github.com} (actualizar con la URL exacta de tu repositorio).}, asegurando la trazabilidad y reproducibilidad completa de los resultados computacionales.
+\newpage
 
 % =============================================================================
 % CAPÍTULO 8: METODOLOGÍA EXPERIMENTAL, FUSIÓN ESPECTRAL E INVERSIÓN JCA
@@ -2328,48 +2611,11 @@ La totalidad de los algoritmos desarrollados en esta investigación (solucionado
 \section{Metodología Experimental en Melamina y Asfalto Poroso, Fusión Espectral e Inversión JCA}
 \label{cap:experimental_inversion}
 
-\subsection{Protocolo Experimental en Tubo de Impedancia (Melamina y Mezclas Asfálticas Porosas)}
-La caracterización experimental en laboratorio se desarrolla en tubo de impedancia acústica conforme a la norma \textbf{ISO 10534-2} con arreglo de tres micrófonos, evaluando en paralelo dos familias de materiales porosos:
-\begin{enumerate}
-    \item \textbf{Espuma de melamina (material celular de referencia):} Posee alta porosidad abierta ($\phi \approx 0{,}98\text{--}0{,}99$) y una estructura microcelular homogénea que satisface con holgura la hipótesis de separación de escalas ($\ell \ll \lambda$), sirviendo como patrón experimental para validar el acoplamiento \texttt{TMM--FEM--Utsuno--3 Micrófonos}.
-    \item \textbf{Mezclas asfálticas porosas (material granular vial):} Presenta una matriz heterogénea de áridos ligados por cemento asfáltico con porosidad efectiva menor ($\phi \approx 0{,}15\text{--}0{,}28$), mayor tortuosidad y macroporos interconectados. Su análisis experimental permite evaluar los límites prácticos del modelo JCA de esqueleto rígido y la sensibilidad de los métodos inversos frente a la variabilidad geométrica propia de probetas viales.
-\end{enumerate}
-
-Para cada probeta se ejecutan mediciones bajo dos configuraciones de respaldo: (i) \textbf{sin cavidad posterior} ($v(d)=0$, micrófono $M_3$ en el respaldo rígido) y (ii) \textbf{con cavidades posteriores de aire} de profundidad conocida ($L_1, L_2$, micrófono $M_3$ en el fondo rígido de la cavidad).
-
-\subsection{Superposición Cruzada y Fusión Espectral}
-La articulación conjunta de las configuraciones sin cavidad y con cavidad permite superar las restricciones instrumentales de cada esquema individual:
-\begin{itemize}
-    \item \textbf{Validación cruzada mediante superposición ($Z_s$, $R$, $\alpha$):} Las curvas experimentales obtenidas en ambas configuraciones se superponen con las predicciones analíticas TMM--JCA y numéricas FEM para verificar la coherencia física y detectar fugas perimetrales o vibraciones de probeta.
-    \item \textbf{Fusión espectral en $Z_c(\omega)$ y $k_c(\omega)$:} Dado que el método de dos cavidades presenta amplificación de ruido en las vecindades de frecuencias singulares donde $\cot(k_0 L_1) \approx \cot(k_0 L_2)$ \citep{eser2025}, mientras que el esquema sin cavidad pierde sensibilidad en el extremo de muy baja frecuencia, las estimaciones de $Z_c(\omega)$ y $k_c(\omega)$ provenientes de ambas configuraciones se combinan mediante criterios de condicionamiento espectral para obtener curvas continuas y estables en todo el ancho de banda útil.
-\end{itemize}
-
-\subsection{Identificación Inversa de los Cinco Parámetros JCA}
-A partir de las funciones intrínsecas reconstruidas y fusionadas espectralmente, $Z_c^{\text{rec}}(\omega)$ y $k_c^{\text{rec}}(\omega)$ ---o equivalentemente $\rho_{eq}^{\text{rec}}(\omega) = \frac{Z_c^{\text{rec}} k_c^{\text{rec}}}{\omega}$ y $K_{eq}^{\text{rec}}(\omega) = \frac{\omega Z_c^{\text{rec}}}{k_c^{\text{rec}}}$---, se formula un problema inverso de optimización no lineal restringida para identificar el vector de parámetros microestructurales del modelo JCA:
-\begin{equation}
-\boldsymbol{\theta} = \begin{bmatrix} \phi, & \sigma, & \alpha_\infty, & \Lambda, & \Lambda' \end{bmatrix}^T
-\label{eq:vector_theta_jca}
-\end{equation}
-minimizado mediante una función objetivo multivariable de mínimos cuadrados normalizados sobre las partes real e imaginaria de $Z_c(\omega)$, $k_c(\omega)$ y el coeficiente de absorción $\alpha(\omega)$, sujeta a las restricciones físicas de admisibilidad del medio poroso:
-\begin{equation}
-0 < \phi < 1, \qquad \sigma > 0, \qquad \alpha_\infty \ge 1, \qquad 0 < \Lambda \le \Lambda'
-\label{eq:restricciones_jca}
-\end{equation}
-
-\subsection{Resultados Experimentales y Discusión Comparativa}
-\textit{[Espacio reservado para incorporar las tablas de caracterización física de las probetas de espuma de melamina y mezclas asfálticas porosas, gráficas comparativas entre resultados analíticos (TMM--JCA), numéricos (FEniCSx) y experimentales (tubo de impedancia), tabla de parámetros JCA recuperados ($\phi, \sigma, \alpha_\infty, \Lambda, \Lambda'$) y análisis cuantitativo de errores relativos.]}
-
 % =============================================================================
 % CAPÍTULO 9: CONCLUSIONES Y PROYECCIONES
 % =============================================================================
 \section{Conclusiones y Proyecciones}
 \label{cap:conclusiones}
-
-\begin{enumerate}
-    \item \textbf{Articulación teórico--numérica:} Se ha consolidado un marco formal riguroso que conecta las ecuaciones fundamentales de conservación de la acústica lineal con la teoría de homogeneización de fluido equivalente (modelo JCA), el Método de Matrices de Transferencia (TMM) y la formulación variacional por elementos finitos en \texttt{FEniCSx/DOLFINx} bajo la norma ISO 10534-2.
-    \item \textbf{Robustez de los métodos inversos y continuidad de fase:} La deducción completa de los algoritmos inversos de dos cavidades (Utsuno) y tres micrófonos (con y sin cavidad), combinada con el desenvolvimiento continuo de fase ($\operatorname{unwrap}$), elimina las discontinuidades de rama del logaritmo complejo y permite reconstruir $Z_c(\omega)$ y $k_c(\omega)$ con errores numéricos relativos inferiores al $0{,}003\%$ frente al modelo analítico exacto.
-    \item \textbf{Transferibilidad entre materiales porosos:} La metodología establecida proporciona una herramienta no destructiva, reproducible y computacionalmente eficiente para contrastar medios porosos ideales de edificación (espuma de melamina) y materiales heterogéneos de infraestructura vial (mezclas asfálticas porosas), abriendo la proyección hacia el diseño acústico optimizado de pavimentos fonoabsorbentes y revestimientos constructivos.
-\end{enumerate}
 
 % =============================================================================
 % REFERENCIAS

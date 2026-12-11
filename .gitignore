@@ -1,17 +1,24 @@
-# Auxiliares de LaTeX
+# Archivos auxiliares de LaTeX
 *.aux
-*.log
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.toc
-*.blg
 *.bbl
 *.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
 *.out
 *.run.xml
-*-SAVE-ERROR
+*.synctex.gz
+*.toc
+*.lof
+*.lot
 
-# Caché de Python
-__pycache__/
-*.pyc
+# Ignorar todas las imágenes y figuras
+*.png
+*.jpg
+*.jpeg
+*.eps
+
+# Ignorar todos los PDF excepto el documento oficial final
+*.pdf
+!Tesis_Oficial.pdf

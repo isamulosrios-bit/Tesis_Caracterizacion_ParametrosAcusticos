@@ -301,7 +301,7 @@ def utsuno(Zs1, Zs2, L1, L2, d, f):
 # =============================================================================
 if __name__ == "__main__":
     params = dict(
-        phi=0.9838, sigma=12200.0, alpha_inf=1.06, Lambda_v=91e-6, Lambda_t=190e-6
+        phi=0.994, sigma=10934, alpha_inf=1.04, Lambda_v=92e-6, Lambda_t=197e-6
     )
     d = 0.020
     L1, L2 = 0.02, 0.04

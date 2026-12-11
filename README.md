@@ -5,8 +5,6 @@
 * **👨‍🏫 Docentes Guía:** Ph.D. Uwe Mühlich Mühlich (Patrocinante) & Ph.D. Rodolfo Venegas Castillo (Copatrocinante)  
 * **🏢 Institución:** Universidad Austral de Chile (UACh), Valdivia, Chile  
 
----
-
 ## 1. 📝 Resumen del Proyecto
 
 Este repositorio contiene el desarrollo computacional y los modelos numéricos de la memoria de titulación orientada a la **caracterización acústica no destructiva de materiales porosos absorbentes** (espuma de melamina de referencia **Basotect G+** y **mezclas asfálticas porosas**).
@@ -14,20 +12,20 @@ Este repositorio contiene el desarrollo computacional y los modelos numéricos d
 El flujo de trabajo articula tres pilares metodológicos bajo la norma **ISO 10534-2**:
 * **📐 Modelación Analítica Directa (Ground Truth):** Formulación constitutiva semi-fenomenológica de **Johnson–Champoux–Allard (JCA)** y propagación estratificada mediante el **Método de Matrices de Transferencia (TMM)**.
 * **💻 Simulación Numérico-Variacional (FEM):** Resolución de la ecuación de Helmholtz heterogénea por tramos en forma conservativa en **FEniCSx/DOLFINx** con soporte de aritmética compleja en **PETSc** (`complex128`).
-* **🔄 Algoritmos Inversos, Fusión Espectral y Optimización:** Reconstrucción de la impedancia característica compleja \(Z_c(\omega)\) y el número de onda complejo \(k_c(\omega)\) mediante el **Método de Dos Cavidades (Utsuno)** y configuraciones de **Tres Micrófonos** (sin cavidad y con cavidad posterior), empleando desenvolvimiento continuo de fase (`unwrap`), **fusión espectral sigmoidal** y optimización no lineal restringida (**L-BFGS-B** en `SciPy`) para recuperar los cinco parámetros macroestructurales JCA (\(\phi, \sigma, \alpha_\infty, \Lambda, \Lambda'\)).
+* **🔄 Algoritmos Inversos, Fusión Espectral y Optimización:** Reconstrucción de la impedancia característica compleja $Z_c(\omega)$ y el número de onda complejo $k_c(\omega)$ mediante el **Método de Dos Cavidades (Utsuno)** y configuraciones de **Tres Micrófonos** (sin cavidad y con cavidad posterior), empleando desenvolvimiento continuo de fase (`unwrap`), **fusión espectral sigmoidal** y optimización no lineal restringida (**L-BFGS-B** en `SciPy`) para recuperar los cinco parámetros macroestructurales JCA ($\phi, \sigma, \alpha_\infty, \Lambda, \Lambda'$).
 
 ---
 
 ## 2. 🧮 Formulación Variacional del Problema
 
-El dominio acústico heterogéneo por tramos \(\Omega_{\text{dom}} = \Omega_{\text{aire}} \cup \Omega_{\text{poroso}}\) (tubo aguas arriba + muestra porosa JCA + cavidad trasera de aire) se resuelve mediante la formulación débil de la ecuación de Helmholtz en forma conservativa:
+El dominio acústico heterogéneo por tramos $\Omega_{\text{dom}} = \Omega_{\text{aire}} \cup \Omega_{\text{poroso}}$ (tubo aguas arriba + muestra porosa JCA + cavidad trasera de aire) se resuelve mediante la formulación débil de la ecuación de Helmholtz en forma conservativa:
 
-\[\int_{\Omega_{\text{dom}}} \frac{1}{\rho(\mathbf{x})} \nabla P \cdot \nabla q \, \mathrm{d}\Omega - \int_{\Omega_{\text{dom}}} \frac{\omega^2}{K(\mathbf{x})} P \, q \, \mathrm{d}\Omega + \int_{\Gamma_{\text{in}}} \frac{j k_0}{\rho_0} P \, q \, \mathrm{d}S - \int_{\Gamma_{\text{out}}} \frac{\omega \tan(k_0 L)}{\rho_0 c_0} P \, q \, \mathrm{d}S = \int_{\Gamma_{\text{in}}} \frac{2 j k_0 P_{\text{in}}}{\rho_0} q \, \mathrm{d}S\]
+$$
+\int_{\Omega_{\text{dom}}} \frac{1}{\rho(\mathbf{x})} \nabla P \cdot \nabla q \, \mathrm{d}\Omega - \int_{\Omega_{\text{dom}}} \frac{\omega^2}{K(\mathbf{x})} P \, q \, \mathrm{d}\Omega + \int_{\Gamma_{\text{in}}} \frac{j k_0}{\rho_0} P \, q \, \mathrm{d}S - \int_{\Gamma_{\text{out}}} \frac{\omega \tan(k_0 L)}{\rho_0 c_0} P \, q \, \mathrm{d}S = \int_{\Gamma_{\text{in}}} \frac{2 j k_0 P_{\text{in}}}{\rho_0} q \, \mathrm{d}S
+$$
 
-* En las celdas porosas (\(\Omega_{\text{poroso}}\)), \(\rho(\mathbf{x})\) y \(K(\mathbf{x})\) adoptan las funciones complejas \(\rho_{\text{eq}}(\omega)\) y \(K_{\text{eq}}(\omega)\) del modelo JCA asignadas mediante espacios discontinuos `DG0`.
-* En las simulaciones con discretización física completa de la cavidad posterior cerrada por pared rígida (\(\frac{\partial P}{\partial n} = 0\)), la integral sobre \(\Gamma_{\text{out}}\) se anula de forma natural.
-
----
+* En las celdas porosas ($\Omega_{\text{poroso}}$), $\rho(\mathbf{x})$ y $K(\mathbf{x})$ adoptan las funciones complejas $\rho_{\text{eq}}(\omega)$ y $K_{\text{eq}}(\omega)$ del modelo JCA asignadas mediante espacios discontinuos `DG0`.
+* En las simulaciones con discretización física completa de la cavidad posterior cerrada por pared rígida ($\frac{\partial P}{\partial n} = 0$), la integral sobre $\Gamma_{\text{out}}$ se anula de forma natural.
 
 ## 📂 3. Estructura del Repositorio
 

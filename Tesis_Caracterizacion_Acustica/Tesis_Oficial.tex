@@ -143,7 +143,7 @@
         {\normalsize \textbf{ESCUELA DE INGENIERÍA EN CONSTRUCCIÓN}}
         \vspace{1.2cm}
         \rule{\textwidth}{1.5pt} \\[0.4em]
-        {\huge \textbf{TRABAJO DE TITULO}} \\[0.6em]
+        {\huge \textbf{TRABAJO DE TÍTULO}} \\[0.6em]
         {\large \MakeUppercase{\textbf{Metodología Integrada de Simulación Variacional en FEniCSx y Validación Experimental en Tubo de Impedancia para la Caracterización Acústica de Materiales Porosos: Espuma de Melamina y Mezclas Asfálticas Porosas}}} \\[0.4em]
         \rule{\textwidth}{1.5pt}
         \vspace{1cm}
@@ -228,18 +228,21 @@ Bajo las hipótesis de esqueleto sólido rígido e inamovible y de separación d
 \bottomrule
 \endfoot
 
+$\mathcal{A}, \mathcal{B}$ & $[-]$ & Factores adimensionales de acoplamiento en el método de dos cavidades \\
 $c_0$ & $\text{m/s}$ & Velocidad adiabática del sonido en el aire en condiciones ambientales \\
 $c_{\text{eq}}(\omega)$ & $\text{m/s}$ & Celeridad compleja del sonido en el fluido equivalente \\
 $d$ & $\text{m}$ & Espesor de la probeta porosa \\
 $D$ & $\text{m}$ & Diámetro interno del tubo de impedancia \\
 $E_{L_2}$ & $[\%]$ & Error relativo porcentual en norma $L_2$ entre solución FEM y analítica \\
 $f, f_c$ & $\text{Hz}$ & Frecuencia lineal y frecuencia de corte del primer modo transversal \\
+$f_{\text{cross}}, \Delta f_{\text{blend}}$ & $\text{Hz}$ & Frecuencia central de cruce y ancho de transición en la fusión sigmoidal \\
 $\mathbf{g}$ & $\text{m/s}^2$ & Vector aceleración de gravedad \\
 $h$ & $\text{m}$ & Tamaño característico de elemento finito en la discretización de malla \\
 $H_{12}(\omega), H_{13}(\omega)$ & $[-]$ & Funciones de transferencia complejas entre pares de micrófonos ($P_1/P_2$ y $P_3/P_1$) \\
 $\mathbf{I}$ & $[-]$ & Tensor o matriz identidad de $3 \times 3$ \\
 $j$ & $[-]$ & Unidad imaginaria ($\sqrt{-1}$) \\
 $\mathbf{J}$ & $\text{kg}/(\text{m}^2\cdot\text{s})$ & Vector densidad de flujo másico advectivo ($\rho\mathbf{v}$) \\
+$\mathcal{J}(\tilde{\mathbf{x}})$ & $[-]$ & Función de costo adimensional en el problema de optimización inversa \\
 $k, k_0$ & $\text{rad/m}$ & Número de onda acústico en el aire libre ($\omega / c_0$) \\
 $k_c(\omega)$ & $\text{rad/m}$ & Número de onda complejo del fluido equivalente \\
 $K_0$ & $\text{Pa}$ & Módulo de compresibilidad adiabático del aire libre ($\gamma P_0$) \\
@@ -253,6 +256,7 @@ $P'(\mathbf{x}, t)$ & $\text{Pa}$ & Perturbación acústica de presión dependie
 $P(\mathbf{x})$ & $\text{Pa}$ & Amplitud espacial compleja (fasor espacial) de la presión acústica \\
 $P_1, P_2, P_3$ & $\text{Pa}$ & Presiones acústicas complejas registradas en los micrófonos $M_1, M_2$ y $M_3$ \\
 $P_{\text{in}}, P_{\text{out}}$ & $\text{Pa}$ & Amplitudes complejas de presión de las ondas incidente y reflejada \\
+$\mathcal{P}(\Lambda, \Lambda')$ & $[-]$ & Término de penalización física para garantizar $\Lambda' \ge \Lambda$ en la inversión \\
 $\operatorname{Pr}$ & $[-]$ & Número de Prandtl del aire saturante ($\approx 0{,}71$ a $20\,^\circ\text{C}$) \\
 $q(\mathbf{x})$ & Varias & Función de prueba escalar compleja en la formulación variacional FEM \\
 $\mathbf{Q}(\mathbf{x})$ & $\text{m/s}^2$ & Vector auxiliar de flujo acústico ponderado ($\frac{1}{\rho(\mathbf{x})}\nabla P$) \\
@@ -263,6 +267,9 @@ $\mathbf{T}$ & Varias & Tensor genérico de segundo orden de componentes $T_{ij}
 $\mathbf{T}_{\text{TM}}, \mathbf{T}_p, \mathbf{T}_{\text{aire}}$ & Varias & Matrices de transferencia acústica $2 \times 2$ (genérica, porosa y de aire) \\
 $\mathbf{v}$ & $\text{m/s}$ & Vector velocidad total de partícula del fluido $(v_x, v_y, v_z)^T$ \\
 $\mathbf{v}'$ & $\text{m/s}$ & Perturbación acústica de velocidad de partícula \\
+$w_{\text{ríg}}(f), w_{\text{cav}}(f)$ & $[-]$ & Funciones de ponderación sigmoidales complementarias en la fusión espectral \\
+$\mathbf{x}$ & $\text{m}$ & Vector de coordenadas espaciales cartesianas $(x, y, z)^T$ \\
+$\tilde{\mathbf{x}}$ & $[-]$ & Vector de variables de diseño normalizadas al hipercubo unitario $[0, 1]^5$ \\
 $\mathcal{X}, \mathcal{X}_3, \mathcal{X}_{3,\text{cav}}$ & $[-]$ & Variables auxiliares complejas en la inversión del número de onda $k_c(\omega)$ \\
 $Z_0$ & $\text{Pa}\cdot\text{s/m}$ & Impedancia característica del aire ($\rho_0 c_0$) \\
 $Z_b(\omega)$ & $\text{Pa}\cdot\text{s/m}$ & Impedancia acústica posterior de respaldo o cavidad \\
@@ -280,6 +287,7 @@ $\Lambda$ & $\text{m}$ & Longitud característica viscosa \\
 $\Lambda'$ & $\text{m}$ & Longitud característica térmica \\
 $\sigma$ & $\text{Pa}\cdot\text{s/m}^2$ & Resistividad estática al flujo de aire \\
 $\phi$ & $[-]$ & Porosidad abierta o efectiva interconectada \\
+$\boldsymbol{\theta}$ & Varias & Vector de los cinco parámetros macroestructurales JCA ($[\phi, \sigma, \alpha_\infty, \Lambda, \Lambda']^T$) \\
 \bottomrule
 \end{tabular}
 

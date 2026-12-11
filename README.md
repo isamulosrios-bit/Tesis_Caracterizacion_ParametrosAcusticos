@@ -1,75 +1,66 @@
-# 🔬 Caracterización de Parámetros Acústicos de Materiales Porosos mediante Elementos Finitos (FEniCSx) y Ensayos Virtuales de Dos Cavidades (ISO 10534-2)
+🔬 Caracterización Acústica de Materiales Porosos mediante Elementos Finitos (FEniCSx) y Validación Experimental en Tubo de Impedancia (ISO 10534-2)
 
-* **👤 Autor:** Álvaro Flores V.  
-* **🎓 Tesis:** Pregrado en Ingeniería en Construcción / Ingeniería Civil  
-* **🏢 Institución:** Universidad Austral de Chile (UACh), Valdivia, Chile  
+• 👤 Autor: Álvaro Samuel Flores Varas
+• 🎓 Tesis: Memoria de Título en Ingeniería en Construcción
+• 👨‍🏫 Docentes Guía: Ph.D. Uwe Mühlich Mühlich (Patrocinante) & Ph.D. Rodolfo Venegas Castillo (Copatrocinante)
+• 🏢 Institución: Universidad Austral de Chile (UACh), Valdivia, Chile
 
----
+1. 📝 Resumen del Proyecto
 
-## 1. 📝 Resumen del Proyecto
+Este repositorio contiene el desarrollo computacional y los modelos numéricos de la memoria de titulación orientada a la caracterización acústica no destructiva de materiales porosos absorbentes (espuma de melamina de referencia Basotect G+ y mezclas asfálticas porosas).
+El flujo de trabajo articula tres pilares metodológicos bajo la norma ISO 10534-2:
+• 📐 Modelación Analítica Directa (Ground Truth): Formulación constitutiva semi-fenomenológica de Johnson–Champoux–Allard (JCA) y propagación estratificada mediante el Método de Matrices de Transferencia (TMM).
+• 💻 Simulación Numérico-Variacional (FEM): Resolución de la ecuación de Helmholtz heterogénea por tramos en forma conservativa en FEniCSx/DOLFINx con soporte de aritmética compleja en PETSc (complex128).
+• 🔄 Algoritmos Inversos, Fusión Espectral y Optimización: Reconstrucción de la impedancia característica compleja \(Z_c(\omega)\) y el número de onda complejo \(k_c(\omega)\) mediante el Método de Dos Cavidades (Utsuno) y configuraciones de Tres Micrófonos (sin cavidad y con cavidad posterior), empleando desenvolvimiento continuo de fase (unwrap), fusión espectral sigmoidal y optimización no lineal restringida (L-BFGS-B en SciPy) para recuperar los cinco parámetros macroestructurales JCA (\(\phi, \sigma, \alpha_\infty, \Lambda, \Lambda'\)).
 
-Este proyecto implementa un **gemelo digital computacional** para la caracterización acústica de materiales porosos absorbentes utilizados en construcción sostenible y control de ruido. 
+2. 🧮 Formulación Variacional del Problema
 
-El flujo de trabajo integra:
-* **📐 Modelos analíticos directos (Ground Truth):** Formulación constitutiva JCA y propagación multicapa mediante el Método de Matrices de Transferencia (TMM).
-* **💻 Simulaciones numéricas variacionales (FEM):** Resolución de la ecuación de Helmholtz para medios disipativos complejos en FEniCSx con soporte sesquilineal en PETSc (modo complejo).
-* **🧪 Emulación virtual de tubo de impedancia (Kundt):** Medición de presiones mediante micrófonos virtuales en posiciones exactas de la malla, cálculo de la función de transferencia acústica \(H_{12}\), transferencia de fase al plano frontal de la muestra (\(x = 0\)) e identificación de la impedancia superficial (\(Z_s\)) y el coeficiente de reflexión (\(R\)).
-* **🔄 Algoritmo inverso de caracterización (Two-Cavity Method):** Reconstrucción robusta de las propiedades intrínsecas del material (impedancia característica \(Z_c\) y número de onda complejo \(k_c\)) a partir de dos ensayos con cavidades de aire traseras (\(L_1\) y \(L_2\)) según la formulación de Utsuno et al. (1989), incorporando desenvolvimiento de fase continuo (*unwrap*) y validación cuantitativa mediante errores relativos globales frente a TMM y JCA exacto.
+El dominio acústico heterogéneo por tramos \(\Omega_{\text{dom}} = \Omega_{\text{aire}} \cup \Omega_{\text{poroso}}\) (tubo aguas arriba + muestra porosa JCA + cavidad trasera de aire) se resuelve mediante la formulación débil de la ecuación de Helmholtz en forma conservativa:
+\(\int _{\Omega _{\text{dom}}}\frac{1}{\rho (\mathbf{x})}\nabla P\cdot \nabla q\,\mathrm{d}\Omega -\int _{\Omega _{\text{dom}}}\frac{\omega ^{2}}{K(\mathbf{x})}P\,q\,\mathrm{d}\Omega +\int _{\Gamma _{\text{in}}}\frac{jk_{0}}{\rho _{0}}P\,q\,\mathrm{d}S-\int _{\Gamma _{\text{out}}}\frac{\omega \tan (k_{0}L)}{\rho _{0}c_{0}}P\,q\,\mathrm{d}S=\int _{\Gamma _{\text{in}}}\frac{2jk_{0}P_{\text{in}}}{\rho _{0}}q\,\mathrm{d}S\)
+• En las celdas porosas (\(\Omega _{\text{poroso}}\)), \(\rho(\mathbf{x})\) y \(K(\mathbf{x})\) adoptan las funciones complejas \(\rho_{\text{eq}}(\omega)\) y \(K_{\text{eq}}(\omega)\) del modelo JCA asignadas mediante espacios discontinuos DG0.
+• En las simulaciones con discretización física completa de la cavidad posterior cerrada por pared rígida (\(\frac{\partial P}{\partial n} = 0\)), la integral sobre \(\Gamma _{\text{out}}\) se anula de forma natural.
 
----
+📂 3. Estructura del Repositorio
 
-## 2. 🧮 Formulación Variacional del Problema
+Mostrar código
+Descargar SVG del diagrama
 
-El problema acústico acoplado (tubo vacío + muestra porosa JCA + cavidad trasera de aire con pared rígida) se resuelve mediante la siguiente forma débil variacional derivada analíticamente:
+⚙️ 4. Requisitos e Instalación
 
-$$\int_{\Omega} \frac{1}{\rho_{eq}} \nabla p \cdot \nabla q \, d\Omega - \int_{\Omega} \frac{\omega^2}{K_{eq}} p \cdot q \, d\Omega + \int_{\partial \Omega_{\text{izq}}} \frac{j k_0}{\rho_0} p \cdot q \, ds - \int_{\partial \Omega_{\text{der}}} \frac{\omega \tan(k_0 L)}{\rho_0 c_0} p \cdot q \, ds = \int_{\partial \Omega_{\text{izq}}} \frac{2 k_0 P_{in}}{\rho_0} q \, ds$$
+Para ejecutar las simulaciones numéricas es necesario contar con un entorno de Python configurado con soporte de números complejos en DOLFINx y PETSc (fenics-complex).
 
-Donde $\rho_{eq}$ y $K_{eq}$ varían espacialmente celda por celda mediante una máscara booleana (`np.where`), asignando las propiedades efectivas del modelo JCA en la zona porosa y las del aire puro en el resto del dominio.
+🔹 Paso 1: Activar el entorno Conda con soporte complejo
 
----
-
-## 📂 3. Estructura del Repositorio
-
-```text
-├── README.md                            # Documentación oficial del proyecto de tesis
-├── JCA_TMMutsuno_FEMUtsuno.py           # Script unificado: JCA + TMM + Solver FEM TuboFEM + Utsuno + Gráficas
-├── validacion_utsuno_tmm_fem_dolfinx.png # Gráfica comparativa de validación (Re/Im de Zc y kc)
-└── Malla/                               # Archivos de discretización espacial y geometrías complementarias
-```
-
----
-
-## ⚙️ 4. Requisitos e Instalación
-
-Para ejecutar con éxito las simulaciones numéricas de elementos finitos es estrictamente necesario contar con un entorno de Python configurado con soporte para números complejos en DOLFINx y PETSc (`fenics-complex`).
-
-### 🔹 Paso 1: Configurar y activar el entorno FEniCSx (modo complejo)
-Asegúrate de activar el entorno virtual o conda configurado para cálculos en complejos:
-
-```bash
+bash
 conda activate fenics-complex
-```
+Usa el código con precaución.
 
-### 🔹 Paso 2: Instalación de dependencias científicas
-El script requiere librerías estándar orientadas al cálculo numérico, álgebra lineal distribuida y generación de gráficos:
+🔹 Paso 2: Dependencias científicas requeridas
 
-```bash
-pip install numpy matplotlib mpi4py petsc4py ufl dolfinx
-```
+bash
+pip install numpy scipy matplotlib mpi4py petsc4py ufl fenics-dolfinx
+Usa el código con precaución.
 
----
+🚀 5. Instrucciones de Ejecución y Resultados de Verificación
 
-## 🚀 5. Instrucciones de Ejecución
+Cada script de verificación puede ejecutarse de manera independiente desde la terminal en el rango de banda ancha (100 Hz - 3500 Hz) para la espuma de melamina de referencia Basotect G+:
+bash
+# 1. Verificación del Método de Dos Cavidades (Utsuno)
+python JCA_TMMUtsuno_FEMUtsuno.py
 
-Una vez configurado el entorno e instaladas las dependencias, ejecuta el script principal de validación mediante el siguiente comando en tu terminal:
+# 2. Verificación del Método de Tres Micrófonos sin cavidad posterior (L = 0)
+python JCA_TMM_FEM3microfonos.py
 
-```bash
-python JCA_TMMutsuno_FEMUtsuno.py
-```
+# 3. Verificación del Método de Tres Micrófonos con cavidad posterior (L > 0)
+python JCA_TMM_FEM3micro+1cavidad.py
 
-### ⚙️ ¿Qué realiza el script al ejecutarse?
-* **🔍 Verificación de restricciones físicas:** Calcula la frecuencia de corte ($f_c$) del tubo para garantizar que no aparezcan modos transversales no planos.
-* **📊 Barrido en frecuencias:** Resuelve iterativamente el sistema FEM y TMM en el rango especificado ($200\text{ Hz} - 3500\text{ Hz}$).
-* **🎯 Validación de Utsuno:** Combina las dos cavidades de aire ($L_1$ y $L_2$) para extraer numéricamente $Z_c$ y $k_c$.
-* **📈 Métricas de salida:** Imprime en la terminal los errores relativos porcentuales de convergencia entre FEM, TMM y el modelo teórico JCA exacto.
-* **🖼️ Exportación gráfica:** Genera y guarda automáticamente la imagen de validación `validacion_utsuno_tmm_fem_dolfinx.png`.
+# 4. Gemelo numérico completo: fusión sigmoidal e inversión de los 5 parámetros JCA
+python Recu_parametros_FEM_JCA.py
+Usa el código con precaución.
+
+📊 Resumen de Precisión Numérica Alcanzada (\(E_{L_{2}}\))
+
+• Dos Cavidades (L₁ = 20 mm, L₂ = 40 mm, elementos P₁): Error \(E_{L_2} = 0{,}0009\,\%\) en \(Z_c(\omega)\) y 0,0042 % en \(k_c(\omega)\).
+• Tres Micrófonos sin cavidad (L = 0, elementos P₂): Error \(E_{L_2} = 2{,}13 \times 10^{-7}\,\%\) en \(Z_c(\omega)\) y 2,50 × 10⁻⁸ % en \(k_c(\omega)\).
+• Tres Micrófonos con cavidad (L = 20 mm, elementos P₂): Error \(E_{L_2} = 1{,}86 \times 10^{-7}\,\%\) en \(Z_c(\omega)\) y 2,71 × 10⁻⁸ % en \(k_c(\omega)\).
+• Recuperación Inversa (L-BFGS-B tras fusión sigmoidal a \(f_{\text{cross}} = 800\text{ Hz}\)): Errores relativos inferiores a 8,5 × 10⁻⁶ % en los cinco parámetros macroestructurales (\(\phi, \sigma, \alpha_\infty, \Lambda, \Lambda'\)).

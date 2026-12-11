@@ -3,7 +3,6 @@
 % =============================================================================
 % PREÁMBULO OFICIAL: PAQUETES, TIPOGRAFÍA Y CONFIGURACIÓN ACADÉMICA
 % =============================================================================
-\usepackage{tabularx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, patterns, calc, babel}
 \usepackage[labelfont=bf, labelsep=colon]{caption}
@@ -602,15 +601,15 @@ Las fuerzas por unidad de volumen que actúan sobre el elemento diferencial de f
 \begin{equation}
 \mathbf{f}_{\text{vol, presión}} = -\nabla P
 \end{equation}
-\item \textbf{Fuerza de esfuerzos viscosos ($\boldsymbol{\sigma}{\text{viscoso}}$):} proviene del rozamiento interno entre las capas de fluido en movimiento. La fuerza resultante por unidad de volumen corresponde a la divergencia del tensor de esfuerzos viscosos:
+\item \textbf{Fuerza de esfuerzos viscosos ($\boldsymbol{\sigma}_{\text{viscoso}}$):} proviene del rozamiento interno entre las capas de fluido en movimiento. La fuerza resultante por unidad de volumen corresponde a la divergencia del tensor de esfuerzos viscosos:
 \begin{equation}
-\mathbf{f}{\text{vol, viscosa}} = \nabla \cdot \boldsymbol{\sigma}{\text{viscoso}}
+\mathbf{f}_{\text{vol, viscosa}} = \nabla \cdot \boldsymbol{\sigma}_{\text{viscoso}}
 \end{equation}
 \end{enumerate}
 \end{enumerate}
 Combinando las fuerzas másicas y superficiales en la ecuación de balance de cantidad de movimiento, se obtiene la \textbf{ecuación de movimiento de Cauchy} para medios continuos:
 \begin{equation}
-\rho \frac{D\mathbf{v}}{Dt} = \rho \mathbf{g} - \nabla P + \nabla \cdot \boldsymbol{\sigma}{\text{viscoso}}
+\rho \frac{D\mathbf{v}}{Dt} = \rho \mathbf{g} - \nabla P + \nabla \cdot \boldsymbol{\sigma}_{\text{viscoso}}
 \label{eq:cauchy_movimiento}
 \end{equation}
 
@@ -888,8 +887,8 @@ P(x) = A e^{-j k x} + B e^{+j k x}
 donde $A$ y $B$ representan las amplitudes complejas de presión (en $\text{Pa}$) de las ondas viajeras en sentido positivo y negativo, respectivamente.
 Reconstruyendo el campo de presión instantáneo completo en el dominio espacio-temporal $P'(x, t)$ bajo la convención fasorial temporal armónica $e^{+j\omega t}$:
 \begin{align}
-P'(x, t) &= \operatorname{Re}\left{ P(x) e^{+j\omega t} \right} = \operatorname{Re}\left{ \left( A e^{-j k x} + B e^{+j k x} \right) e^{+j\omega t} \right} \nonumber \
-&= \operatorname{Re}\left{ A e^{+j(\omega t - k x)} + B e^{+j(\omega t + k x)} \right}
+P'(x, t) &= \operatorname{Re}\left\{ P(x) e^{+j\omega t} \right\} = \operatorname{Re}\left\{ \left( A e^{-j k x} + B e^{+j k x} \right) e^{+j\omega t} \right\} \nonumber \\
+&= \operatorname{Re}\left\{ A e^{+j(\omega t - k x)} + B e^{+j(\omega t + k x)} \right\}
 \end{align}
 Analizando la dirección física de propagación de cada término mediante el método de la fase constante:
 \begin{enumerate}[leftmargin=1.5em]
@@ -946,7 +945,7 @@ cuya unidad derivada se denomina \textit{rayl} (equivalente a $\text{Pa}\cdot\te
 Físicamente, $Z_0$ cuantifica la amplitud de presión acústica requerida para inducir una unidad de velocidad de partícula en el medio:
 \begin{itemize}
 \item Un medio con impedancia elevada (como el agua, $Z_{0,\text{agua}} \approx 1{,}48 \times 10^6\text{ rayl}$) presenta una alta inercia acústica, requiriendo grandes amplitudes de presión para generar pequeñas velocidades de partícula.
-\item Un medio con impedancia baja (como el aire atmosférico a $20,^\circ\text{C}$, donde $\rho_0 \approx 1{,}204\text{ kg/m}^3$ y $c_0 \approx 343{,}2\text{ m/s}$, resultando $Z_{0,\text{aire}} \approx 413\text{ rayl}$) ofrece baja resistencia dinámica y se pone en movimiento oscilatorio con facilidad.
+\item Un medio con impedancia baja (como el aire atmosférico a $20\,^\circ\text{C}$, donde $\rho_0 \approx 1{,}204\text{ kg/m}^3$ y $c_0 \approx 343{,}2\text{ m/s}$, resultando $Z_{0,\text{aire}} \approx 413\text{ rayl}$) ofrece baja resistencia dinámica y se pone en movimiento oscilatorio con facilidad.
 \end{itemize}
 Esta disparidad superior a tres órdenes de magnitud explica por qué una onda acústica que incide sobre una interfaz aire--agua o aire--sólido rígido se refleja prácticamente en su totalidad, justificando la hipótesis de contorno rígido en las paredes metálicas del tubo de impedancia \citep{iso10534_2}.
 
@@ -969,7 +968,7 @@ Prescribe el valor de la derivada espacial de la presión en el borde. A través
 \item \textbf{Neumann homogénea (pared rígida / extremo cerrado):}
 cuando el borde $x = L$ se encuentra cerrado por una superficie perfectamente rígida, impermeable y de impedancia acústica infinita ($Z \to \infty$), las partículas de aire en contacto con la frontera presentan velocidad nula ($v(L) = 0$), anulándose la derivada espacial de la presión:
 \begin{equation}
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = L} = 0
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = L} = 0
 \label{eq:neumann_homogenea}
 \end{equation}
 Esta condición modela la reflexión total de la onda sonora incidente en una terminación rígida con un coeficiente de reflexión unitario ($R = 1$) \citep{allard2009}.
@@ -978,7 +977,7 @@ Esta condición modela la reflexión total de la onda sonora incidente en una te
 \item \textbf{Neumann no homogénea (pistón vibrante / fuente de velocidad):}
 cuando un pistón rígido ubicado en el extremo $x = 0$ oscila uniformemente con una velocidad conocida $v(0) = V_0$ (idealización de la membrana de un altavoz en régimen de ondas planas), la derivada espacial de la presión queda fijada como:
 \begin{equation}
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = 0} = -j \omega \rho_0 V_0
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = 0} = -j \omega \rho_0 V_0
 \label{eq:neumann_no_homogenea}
 \end{equation}
 \end{enumerate}
@@ -986,16 +985,16 @@ En la formulación del método de elementos finitos (FEM), las condiciones de Ne
 
 \subsubsection{Condición de Robin (impedancia acústica de superficie y respaldo $Z_s$ / $Z_b$)}
 Relaciona linealmente la presión acústica $P$ y su derivada espacial (asociada a la velocidad de partícula $v$) en una frontera mediante una impedancia acústica de superficie $Z_s$ o una impedancia posterior de respaldo $Z_b$ (\textit{backing impedance}) \citep{allard2009, zarnekow2020}.
-Sustituyendo la velocidad de partícula $v(x_b) = -\frac{1}{j \omega \rho_0} \left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = x_b}$ en la definición formal de impedancia $Z = \frac{P(x_b)}{v(x_b)}$:
+Sustituyendo la velocidad de partícula $v(x_b) = -\frac{1}{j \omega \rho_0} \left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = x_b}$ en la definición formal de impedancia $Z = \frac{P(x_b)}{v(x_b)}$:
 \begin{equation}
-Z = \frac{P(x_b)}{-\frac{1}{j \omega \rho_0} \left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = x_b}} \implies \left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = x_b} + \frac{j \omega \rho_0}{Z} P(x_b) = 0
+Z = \frac{P(x_b)}{-\frac{1}{j \omega \rho_0} \left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = x_b}} \implies \left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = x_b} + \frac{j \omega \rho_0}{Z} P(x_b) = 0
 \label{eq:robin_general}
 \end{equation}
 En el estudio de materiales porosos acoplados a tubos de impedancia, se distinguen dos terminaciones de Robin fundamentales:
 \begin{enumerate}
 \item \textbf{Impedancia de superficie frontal ($Z_s$):} cuando la frontera $x = x_b$ representa la cara expuesta de un material absorbente de impedancia superficial $Z_s$:
 \begin{equation}
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = x_b} + \frac{j \omega \rho_0}{Z_s} P(x_b) = 0
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = x_b} + \frac{j \omega \rho_0}{Z_s} P(x_b) = 0
 \end{equation}
 \item \textbf{Impedancia posterior de respaldo / cavidad ($Z_b$):} cuando detrás de la muestra porosa (ubicada en $x = d$) se dispone una cavidad de aire de profundidad $L$ terminada en pared rígida, el subíndice $b$ (\textit{backing}) denota la impedancia acústica vista desde la cara posterior de la probeta \citep{utsuno1989, allard2009}:
 \begin{equation}
@@ -1021,27 +1020,27 @@ Permite truncar un dominio computacional continuo dejando escapar ondas viajeras
 \end{equation}
 Evaluando en la salida $x = L$, se obtiene la condición de radiación homogénea:
 \begin{equation}
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = L} + j k_0 P(L) = 0
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = L} + j k_0 P(L) = 0
 \label{eq:sommerfeld_homogenea}
 \end{equation}
-\item \textbf{Sommerfeld no homogénea (entrada radiante con fuente en $x = 0$):} cuando en la entrada $x = 0$ una fuente emite una onda incidente conocida $P{\text{in}} e^{-j k_0 x}$ y simultáneamente permite la salida libre de la onda reflejada desconocida $P_{\text{out}} e^{+j k_0 x}$, el campo total en las proximidades del contorno es $P(x) = P_{\text{in}} e^{-j k_0 x} + P_{\text{out}} e^{+j k_0 x}$.
+\item \textbf{Sommerfeld no homogénea (entrada radiante con fuente en $x = 0$):} cuando en la entrada $x = 0$ una fuente emite una onda incidente conocida $P_{\text{in}} e^{-j k_0 x}$ y simultáneamente permite la salida libre de la onda reflejada desconocida $P_{\text{out}} e^{+j k_0 x}$, el campo total en las proximidades del contorno es $P(x) = P_{\text{in}} e^{-j k_0 x} + P_{\text{out}} e^{+j k_0 x}$.
 Evaluando el campo de presión y su derivada espacial en $x = 0$:
 \begin{align}
-P(0) &= P_{\text{in}} + P_{\text{out}} \implies P_{\text{out}} = P(0) - P_{\text{in}} \label{eq:pout_def} \
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = 0} &= -j k_0 P{\text{in}} + j k_0 P_{\text{out}}
+P(0) &= P_{\text{in}} + P_{\text{out}} \implies P_{\text{out}} = P(0) - P_{\text{in}} \label{eq:pout_def} \\
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = 0} &= -j k_0 P_{\text{in}} + j k_0 P_{\text{out}}
 \end{align}
 Sustituyendo $P_{\text{out}}$ de la Ecuación~\eqref{eq:pout_def} en la expresión de la derivada espacial:
 \begin{equation}
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = 0} = -j k_0 P{\text{in}} + j k_0 \left( P(0) - P_{\text{in}} \right) = j k_0 P(0) - 2 j k_0 P_{\text{in}}
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = 0} = -j k_0 P_{\text{in}} + j k_0 \left( P(0) - P_{\text{in}} \right) = j k_0 P(0) - 2 j k_0 P_{\text{in}}
 \end{equation}
 Reordenando los términos, se obtiene la condición de radiación de Sommerfeld no homogénea:
 \begin{equation}
-\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|{x = 0} - j k_0 P(0) = -2 j k_0 P{\text{in}}
+\left. \frac{\mathrm{d}P}{\mathrm{d}x} \right|_{x = 0} - j k_0 P(0) = -2 j k_0 P_{\text{in}}
 \label{eq:sommerfeld_no_homogenea}
 \end{equation}
-Para su posterior acoplamiento con la formulación variacional en FEM, considerando que el vector unitario normal exterior en la frontera izquierda $x = 0$ apunta en sentido negativo ($\frac{\partial P}{\partial n} = -\left.\frac{\mathrm{d}P}{\mathrm{d}x}\right|{x=0}$), la Ecuación~\eqref{eq:sommerfeld_no_homogenea} se reescribe directamente en términos de la derivada normal exterior como:
+Para su posterior acoplamiento con la formulación variacional en FEM, considerando que el vector unitario normal exterior en la frontera izquierda $x = 0$ apunta en sentido negativo ($\frac{\partial P}{\partial n} = -\left.\frac{\mathrm{d}P}{\mathrm{d}x}\right|_{x=0}$), la Ecuación~\eqref{eq:sommerfeld_no_homogenea} se reescribe directamente en términos de la derivada normal exterior como:
 \begin{equation}
-\frac{\partial P}{\partial n} + j k_0 P(0) = 2 j k_0 P{\text{in}}
+\frac{\partial P}{\partial n} + j k_0 P(0) = 2 j k_0 P_{\text{in}}
 \label{eq:sommerfeld_fem_normal}
 \end{equation}
 \end{enumerate}
@@ -1433,13 +1432,13 @@ Formulación propuesta por \citet{johnson1987} bajo la convención temporal arm�
 K_{\text{eq}}(\omega) = \frac{\gamma P_0 / \phi}{\gamma - (\gamma - 1) \left[ 1 + \frac{8 \eta}{j \omega \rho_0 \operatorname{Pr} \Lambda'^2} \sqrt{1 + j \frac{\omega \rho_0 \operatorname{Pr} \Lambda'^2}{16 \eta}} \right]^{-1}}
 \label{eq:keq_jca}
 \end{equation}
-Formulación propuesta por \citet{champoux1991}, donde $\eta$ es la viscosidad dinámica del aire y $\operatorname{Pr}$ es el número de Prandtl ($\operatorname{Pr} \approx 0{,}71$ a $20,^\circ\text{C}$).
+Formulación propuesta por \citet{champoux1991}, donde $\eta$ es la viscosidad dinámica del aire y $\operatorname{Pr}$ es el número de Prandtl ($\operatorname{Pr} \approx 0{,}71$ a $20\,^\circ\text{C}$).
 \end{infobox}
 A partir de las funciones complejas $\rho_{\text{eq}}(\omega)$ y $K_{\text{eq}}(\omega)$, se definen la celeridad compleja del sonido $c_{\text{eq}}(\omega)$, el número de onda complejo $k_c(\omega)$ y la impedancia acústica característica compleja $Z_c(\omega)$ del fluido equivalente:
 \begin{equation}
 c_{\text{eq}}(\omega) = \sqrt{\frac{K_{\text{eq}}(\omega)}{\rho_{\text{eq}}(\omega)}}, \qquad
 k_c(\omega) = \omega \sqrt{\frac{\rho_{\text{eq}}(\omega)}{K_{\text{eq}}(\omega)}}, \qquad
-Z_c(\omega) = \sqrt{\rho_{\text{eq}}(\omega) , K_{\text{eq}}(\omega)}
+Z_c(\omega) = \sqrt{\rho_{\text{eq}}(\omega) \, K_{\text{eq}}(\omega)}
 \label{eq:propiedades_intrinsecas}
 \end{equation}
 donde se selecciona la rama física de la raíz cuadrada que garantiza pasividad y causalidad bajo la convención temporal $e^{+j\omega t}$, es decir, $\operatorname{Re}(Z_c) > 0$, $\operatorname{Re}(k_c) > 0$ (propagación de fase progresiva) e $\operatorname{Im}(k_c) < 0$ (atenuación espacial por disipación visco-térmica).
@@ -2602,19 +2601,19 @@ Longitud característica térmica $\Lambda'$ $[\mu\text{m}]$ & $197{,}0$ & $197{
 \subsection{Arquitectura computacional y reproducibilidad}
 \label{sec:arquitectura_github}
 
-La totalidad de los algoritmos desarrollados en esta investigación (solucionadores variacionales en \texttt{FEniCSx/DOLFINx}, rutinas de procesamiento espectral mediante FFT, algoritmos de inversión de dos cavidades y tres micrófonos con desenvolvimiento continuo de fase $\operatorname{unwrap}$, fusión espectral y optimización no lineal en \texttt{SciPy}) se encuentran estructurados de forma modular y documentados en un repositorio abierto de control de versiones (\texttt{GitHub})\footnote{Repositorio oficial del código fuente y scripts de verificación: \url{https://github.com} (actualizar con la URL exacta de tu repositorio).}, asegurando la trazabilidad y reproducibilidad completa de los resultados computacionales.
+La totalidad de los algoritmos desarrollados en esta investigación (solucionadores variacionales en \texttt{FEniCSx/DOLFINx}, rutinas de procesamiento espectral mediante FFT, algoritmos de inversión de dos cavidades y tres micrófonos con desenvolvimiento continuo de fase $\operatorname{unwrap}$, fusión espectral y optimización no lineal en \texttt{SciPy}) se encuentran estructurados de forma modular y documentados en un repositorio abierto de control de versiones (\texttt{GitHub})\footnote{Repositorio oficial del código fuente y scripts de verificación: \url{https://github.com/isamulosrios-bit/Tesis_Caracterizacion_ParametrosAcusticos}.}, asegurando la trazabilidad y reproducibilidad completa de los resultados computacionales.
 \newpage
 
 % =============================================================================
 % CAPÍTULO 8: METODOLOGÍA EXPERIMENTAL, FUSIÓN ESPECTRAL E INVERSIÓN JCA
 % =============================================================================
-\section{Metodología Experimental en Melamina y Asfalto Poroso, Fusión Espectral e Inversión JCA}
+\section{Metodología experimental en melamina y asfalto poroso, fusión espectral e inversión JCA}
 \label{cap:experimental_inversion}
 
 % =============================================================================
 % CAPÍTULO 9: CONCLUSIONES Y PROYECCIONES
 % =============================================================================
-\section{Conclusiones y Proyecciones}
+\section{Conclusiones y proyecciones}
 \label{cap:conclusiones}
 
 % =============================================================================
@@ -2627,14 +2626,14 @@ La totalidad de los algoritmos desarrollados en esta investigación (solucionado
 \printbibliography[title={Referencias Bibliográficas}]
 
 \appendix
-\section{Desarrollo Matricial de Operadores y Tensores en Mecánica de Fluidos}
+\section{Desarrollo matricial de operadores y tensores en mecánica de fluidos}
 \label{anexo:tensores}
 
 En un sistema de coordenadas cartesianas ortogonales $(x, y, z)$ con base canónica $\{\hat{\mathbf{e}}_x, \hat{\mathbf{e}}_y, \hat{\mathbf{e}}_z\}$, sea $\mathbf{v} = (v_x, v_y, v_z)^T$ el vector campo de velocidades del fluido y $P(x,y,z,t)$ el campo escalar de presión. A continuación se explicitan todos los operadores diferenciales, vectores y matrices de $3 \times 3$ empleados en la deducción de las ecuaciones de conservación.
 
-\subsection{Operador Nabla, Gradiente, Divergencia Escalar y Laplaciano}
+\subsection{Operador nabla, gradiente, divergencia escalar y laplaciano}
 
-\paragraph{Operador Diferencial Nabla ($\nabla$):}
+\paragraph{Operador diferencial nabla ($\nabla$):}
 Se define como el operador vectorial de derivadas parciales espaciales de primer orden:
 \begin{equation}
 \nabla \equiv \begin{pmatrix}
@@ -2644,7 +2643,7 @@ Se define como el operador vectorial de derivadas parciales espaciales de primer
 \end{pmatrix}
 \end{equation}
 
-\paragraph{Vector Gradiente de Presión ($\nabla P$):}
+\paragraph{Vector gradiente de presión ($\nabla P$):}
 Al aplicar $\nabla$ sobre un campo escalar $P$, se obtiene el vector que apunta en la dirección de máxima variación espacial de presión:
 \begin{equation}
 \nabla P = \begin{pmatrix}
@@ -2654,13 +2653,13 @@ Al aplicar $\nabla$ sobre un campo escalar $P$, se obtiene el vector que apunta 
 \end{pmatrix}
 \end{equation}
 
-\paragraph{Divergencia del Campo de Velocidades ($\nabla \cdot \mathbf{v}$):}
+\paragraph{Divergencia del campo de velocidades ($\nabla \cdot \mathbf{v}$):}
 Corresponde al producto escalar entre el operador $\nabla$ y el vector velocidad $\mathbf{v}$, representando la tasa de dilatación o expansión volumétrica por unidad de volumen:
 \begin{equation}
 \nabla \cdot \mathbf{v} = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}
 \end{equation}
 
-\paragraph{Operador Laplaciano Escalar y Vectorial ($\nabla^2$):}
+\paragraph{Operador Laplaciano escalar y vectorial ($\nabla^2$):}
 El Laplaciano escalar se define como la divergencia del gradiente ($\nabla^2 \equiv \nabla \cdot \nabla = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}$). Al aplicarse sobre el campo vectorial $\mathbf{v}$, actúa componente a componente:
 \begin{equation}
 \nabla^2 \mathbf{v} = \begin{pmatrix}
@@ -2674,9 +2673,9 @@ El Laplaciano escalar se define como la divergencia del gradiente ($\nabla^2 \eq
 \end{pmatrix}
 \end{equation}
 
-\subsection{Tensores Cinemáticos, Matriz Identidad y Operador Traza}
+\subsection{Tensores cinemáticos, matriz identidad y operador traza}
 
-\paragraph{Matriz Identidad ($\mathbf{I}$):}
+\paragraph{Matriz identidad ($\mathbf{I}$):}
 Tensor isótropo de segundo orden de dimensión $3 \times 3$, cuyos elementos corresponden a la delta de Kronecker $\delta_{ij}$ ($1$ en la diagonal principal y $0$ fuera de ella):
 \begin{equation}
 \mathbf{I} = \begin{pmatrix}
@@ -2686,7 +2685,7 @@ Tensor isótropo de segundo orden de dimensión $3 \times 3$, cuyos elementos co
 \end{pmatrix}
 \end{equation}
 
-\paragraph{Tensor Gradiente de Velocidad ($\nabla \mathbf{v}$) y su Traspuesta ($(\nabla \mathbf{v})^T$):}
+\paragraph{Tensor gradiente de velocidad ($\nabla \mathbf{v}$) y su traspuesta ($(\nabla \mathbf{v})^T$):}
 El gradiente de un campo vectorial genera un tensor de segundo orden cuyas componentes son $(\nabla \mathbf{v})_{ij} = \frac{\partial v_j}{\partial x_i}$. Su matriz traspuesta $(\nabla \mathbf{v})^T$ se obtiene intercambiando filas por columnas, es decir, $[(\nabla \mathbf{v})^T]_{ij} = \frac{\partial v_i}{\partial x_j}$:
 \begin{equation}
 \nabla \mathbf{v} = \begin{pmatrix}
@@ -2701,7 +2700,7 @@ El gradiente de un campo vectorial genera un tensor de segundo orden cuyas compo
 \end{pmatrix}
 \end{equation}
 
-\paragraph{Tensor Tasa de Deformación Pura ($\mathbf{D}$) y Tensor Rotación ($\mathbf{\Omega}$):}
+\paragraph{Tensor tasa de deformación pura ($\mathbf{D}$) y tensor rotación ($\mathbf{\Omega}$):}
 A partir de $\nabla \mathbf{v}$ y $(\nabla \mathbf{v})^T$, la parte simétrica $\mathbf{D}$ y la parte antisimétrica $\mathbf{\Omega}$ se expresan matricialmente como:
 \begin{equation}
 \mathbf{D} = \frac{1}{2}\left(\nabla \mathbf{v} + (\nabla \mathbf{v})^T\right) = \begin{pmatrix}
@@ -2718,16 +2717,16 @@ A partir de $\nabla \mathbf{v}$ y $(\nabla \mathbf{v})^T$, la parte simétrica $
 \end{pmatrix}
 \end{equation}
 
-\paragraph{Operador Traza ($\operatorname{tr}$):}
+\paragraph{Operador traza ($\operatorname{tr}$):}
 Para cualquier matriz cuadrada $\mathbf{A} \in \mathbb{R}^{3 \times 3}$, la traza corresponde a la suma de los elementos situados en su diagonal principal:
 \begin{equation}
 \operatorname{tr}(\mathbf{A}) = A_{xx} + A_{yy} + A_{zz} = \sum_{i=1}^{3} A_{ii}
 \end{equation}
 En particular, $\operatorname{tr}(\mathbf{D}) = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z} = \nabla \cdot \mathbf{v}$ y $\operatorname{tr}(\mathbf{I}) = 1 + 1 + 1 = 3$.
 
-\subsection{Tensor de Esfuerzos Viscosos y Divergencia Tensorial}
+\subsection{Tensor de esfuerzos viscosos y divergencia tensorial}
 
-\paragraph{Tensor de Esfuerzos Viscosos de Cauchy ($\boldsymbol{\sigma}_{\text{viscoso}}$):}
+\paragraph{Tensor de esfuerzos viscosos de Cauchy ($\boldsymbol{\sigma}_{\text{viscoso}}$):}
 Sustituyendo $\mathbf{D}$ y $\mathbf{I}$ en la relación constitutiva $\boldsymbol{\sigma}_{\text{viscoso}} = 2\mu \mathbf{D} + \lambda(\nabla \cdot \mathbf{v})\mathbf{I}$, su representación matricial explícita es:
 \begin{equation}
 \boldsymbol{\sigma}_{\text{viscoso}} = \begin{pmatrix}
@@ -2742,7 +2741,7 @@ Sustituyendo $\mathbf{D}$ y $\mathbf{I}$ en la relación constitutiva $\boldsymb
 \end{equation}
 donde los elementos de la diagonal principal ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) corresponden a los esfuerzos viscosos normales y los elementos fuera de la diagonal ($\sigma_{xy} = \sigma_{yx}$, $\sigma_{xz} = \sigma_{zx}$, $\sigma_{yz} = \sigma_{zy}$) representan los esfuerzos cortantes simétricos.
 
-\paragraph{Divergencia de un Tensor de Segundo Orden ($\nabla \cdot \mathbf{T}$):}
+\paragraph{Divergencia de un tensor de segundo orden ($\nabla \cdot \mathbf{T}$):}
 Dado un tensor genérico $\mathbf{T}$ de componentes $T_{ij}$ ($i,j \in \{x,y,z\}$), su divergencia $\nabla \cdot \mathbf{T}$ es un vector cuya componente $j$-ésima resulta de derivar e integrar la columna $j$ respecto de cada coordenada $x_i$:
 \begin{equation}
 \mathbf{T} = \begin{pmatrix}

@@ -22,3 +22,4 @@
 # Ignorar todos los PDF excepto el documento oficial final
 *.pdf
 !Tesis_Oficial.pdf
+__pycache__/

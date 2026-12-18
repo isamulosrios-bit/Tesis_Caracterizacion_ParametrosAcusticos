@@ -23,3 +23,4 @@
 *.pdf
 !Tesis_Oficial.pdf
 __pycache__/
+__pycache__/

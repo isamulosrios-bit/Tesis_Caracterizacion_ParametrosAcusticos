@@ -21,12 +21,14 @@ El flujo de trabajo articula tres pilares metodológicos vinculados al método d
 
 ## 2. 🧮 Formulación Variacional del Problema
 
-El dominio acústico heterogéneo por tramos \(\Omega_{\text{dom}} = \Omega_{\text{aire}} \cup \Omega_{\text{poroso}}\) (tramo de aire en la sección de incidencia + muestra porosa JCA + cavidad posterior de aire) se resuelve mediante la formulación débil de la ecuación de Helmholtz en forma conservativa:
+El dominio acústico heterogéneo por tramos $\Omega_{\text{dom}} = \Omega_{\text{aire}} \cup \Omega_{\text{poroso}}$ (tramo de aire en la sección de incidencia + muestra porosa JCA + cavidad posterior de aire) se resuelve mediante la formulación débil de la ecuación de Helmholtz en forma conservativa:
 
-\[\int_{\Omega_{\text{dom}}} \frac{1}{\rho(\mathbf{x})} \nabla P \cdot \nabla q \, \mathrm{d}\Omega - \int_{\Omega_{\text{dom}}} \frac{\omega^2}{K(\mathbf{x})} P \, q \, \mathrm{d}\Omega + \int_{\Gamma_{\text{in}}} \frac{j k_0}{\rho_0} P \, q \, \mathrm{d}S - \int_{\Gamma_{\text{out}}} \frac{\omega \tan(k_0 L)}{\rho_0 c_0} P \, q \, \mathrm{d}S = \int_{\Gamma_{\text{in}}} \frac{2 j k_0 P_{\text{in}}}{\rho_0} q \, \mathrm{d}S\]
+$$
+\int_{\Omega_{\text{dom}}} \frac{1}{\rho(\mathbf{x})} \nabla P \cdot \nabla q \, \mathrm{d}\Omega - \int_{\Omega_{\text{dom}}} \frac{\omega^2}{K(\mathbf{x})} P \, q \, \mathrm{d}\Omega + \int_{\Gamma_{\text{in}}} \frac{j k_0}{\rho_0} P \, q \, \mathrm{d}S - \int_{\Gamma_{\text{out}}} \frac{\omega \tan(k_0 L)}{\rho_0 c_0} P \, q \, \mathrm{d}S = \int_{\Gamma_{\text{in}}} \frac{2 j k_0 P_{\text{in}}}{\rho_0} q \, \mathrm{d}S
+$$
 
-* En las celdas porosas ( \(\Omega_{\text{poroso}}\) ), \(\rho(\mathbf{x})\) y \(K(\mathbf{x})\) adoptan las funciones complejas \(\rho_{\text{eq}}(\omega)\) y \(K_{\text{eq}}(\omega)\) del modelo JCA asignadas mediante espacios discontinuos `DG0`.
-* En las simulaciones con discretización física completa de la cavidad posterior cerrada por pared rígida ( \(\frac{\partial P}{\partial n} = 0\) ), la integral sobre \(\Gamma_{\text{out}}\) se anula de forma natural.
+* En las celdas porosas ($\Omega_{\text{poroso}}$), $\rho(\mathbf{x})$ y $K(\mathbf{x})$ adoptan las funciones complejas $\rho_{\text{eq}}(\omega)$ y $K_{\text{eq}}(\omega)$ del modelo JCA asignadas mediante espacios discontinuos `DG0`.
+* En las simulaciones con discretización física completa de la cavidad posterior cerrada por pared rígida ($\frac{\partial P}{\partial n} = 0$), la integral sobre $\Gamma_{\text{out}}$ se anula de forma natural.
 
 ---
 

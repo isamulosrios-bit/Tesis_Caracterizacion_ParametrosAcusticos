@@ -16,7 +16,7 @@ k = (
     omega / c0
 )  # Número de onda. Cuánto más grande es k, más rápido varía la onda en el espacio.
 vin = (
-    1.0 + 0.0j
+    2.4 * 10 ** (-3) + 0.0j
 )  # Velocidad de partícula incidente compleja. Se calcula a partir de la presión incidente y las propiedades del medio (densidad y velocidad del sonido). Es un número complejo que representa la velocidad de oscilación de las partículas del aire debido a la onda acústica.
 L_val = 1.0  # Longitud del dominio [m].
 Zs = 150.0 + 50.0j  # Impedancia superficial de prueba [Pa s / m] (ejemplo complejo)

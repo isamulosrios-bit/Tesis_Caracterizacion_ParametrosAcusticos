@@ -9,7 +9,7 @@ from petsc4py import PETSc
 # =============================================================================
 # 1. PARÁMETROS FÍSICOS Y MODELO JCA (Basotect G+)
 # =============================================================================
-RHO0 = 1.21  # Densidad del aire (kg/m3)
+RHO0 = 1.225  # Densidad del aire (kg/m3)
 C0 = 343.0  # Velocidad del sonido (m/s)
 Z0 = RHO0 * C0  # Impedancia característica del aire
 P0 = 101325.0  # Presión atmosférica (Pa)
@@ -223,34 +223,73 @@ if __name__ == "__main__":
     print(f"Error Relativo Global kc (FEM vs JCA): {err_kc:.4e} %")
 
     # =============================================================================
-    # 4. GENERACIÓN DEL GRÁFICO COMPACTO (Título formal para defensa de tesis)
+    # 4. GENERACIÓN DEL GRÁFICO DE ALTA CALIDAD PARA TESIS (300 DPI + PDF)
     # =============================================================================
-    plt.rcParams.update({"font.size": 10, "font.family": "serif"})
-    fig, (ax_Zc, ax_kc) = plt.subplots(1, 2, figsize=(13, 5))
+    plt.rcParams.update(
+        {
+            "font.family": "serif",
+            "font.size": 12,
+            "axes.labelsize": 13,
+            "axes.titlesize": 14,
+            "xtick.labelsize": 11.5,
+            "ytick.labelsize": 11.5,
+            "legend.fontsize": 11,
+            "axes.linewidth": 1.2,
+        }
+    )
+
+    fig, (ax_Zc, ax_kc) = plt.subplots(1, 2, figsize=(16, 6.8), dpi=150)
 
     # ------------------ GRÁFICO IZQUIERDO: Zc(w) ------------------
     line1 = ax_Zc.plot(
-        freqs, np.real(Zc_exact), "k-", linewidth=2.5, label="Real - JCA Exacto"
+        freqs, np.real(Zc_exact), "k-", linewidth=3.0, label="Real - JCA Exacto"
     )
-    line2 = ax_Zc.plot(freqs, np.real(Zc_rec), "r--", linewidth=1.5, label="Real - FEM")
-    ax_Zc.set_xlabel("Frecuencia [Hz]")
-    ax_Zc.set_ylabel("$\\mathrm{Real}(Z_c)$ [Pa s / m]")
-    ax_Zc.grid(True, linestyle=":")
+    line2 = ax_Zc.plot(freqs, np.real(Zc_rec), "r--", linewidth=2.5, label="Real - FEM")
+    ax_Zc.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    ax_Zc.set_ylabel(
+        "$\\mathrm{Real}(Z_c)$ [Pa·s/m]",
+        color="black",
+        fontweight="bold",
+        labelpad=8,
+    )
+    ax_Zc.tick_params(axis="both", width=1.2, length=5)
+    ax_Zc.grid(True, linestyle="--", alpha=0.4)
 
     ax_Zc_imag = ax_Zc.twinx()
     line3 = ax_Zc_imag.plot(
-        freqs, np.imag(Zc_exact), "g-", linewidth=2.5, label="Imag - JCA Exacto"
+        freqs,
+        np.imag(Zc_exact),
+        color="#1b7837",
+        linestyle="-",
+        linewidth=3.0,
+        label="Imag - JCA Exacto",
     )
     line4 = ax_Zc_imag.plot(
-        freqs, np.imag(Zc_rec), "b--", linewidth=1.5, label="Imag - FEM"
+        freqs, np.imag(Zc_rec), "b--", linewidth=2.5, label="Imag - FEM"
     )
-    ax_Zc_imag.set_ylabel("$\\mathrm{Imag}(Z_c)$ [Pa s / m]")
+    ax_Zc_imag.set_ylabel(
+        "$\\mathrm{Imag}(Z_c)$ [Pa·s/m]",
+        color="#1b7837",
+        fontweight="bold",
+        labelpad=8,
+    )
+    ax_Zc_imag.tick_params(axis="y", labelcolor="#1b7837", width=1.2, length=5)
 
     lines_Zc = line1 + line2 + line3 + line4
     labels_Zc = [l.get_label() for l in lines_Zc]
-    ax_Zc.legend(lines_Zc, labels_Zc, loc="lower right")
+    ax_Zc.legend(
+        lines_Zc,
+        labels_Zc,
+        loc="lower right",
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
+    )
     ax_Zc.set_title(
-        f"Impedancia Característica $Z_c(\\omega)$\nError Global: {err_Zc:.4e}%"
+        f"Impedancia Característica $Z_c(\\omega)$\nError Global: {err_Zc:.4e}%",
+        fontweight="bold",
+        pad=10,
     )
 
     # ------------------ GRÁFICO DERECHO: kc(w) ------------------
@@ -258,51 +297,77 @@ if __name__ == "__main__":
         freqs,
         np.real(kc_exact),
         "k-",
-        linewidth=2.5,
+        linewidth=3.0,
         label="Real ($\\beta$) - JCA Exacto",
     )
     line6 = ax_kc.plot(
         freqs,
         np.real(kc_rec),
         "r--",
-        linewidth=1.5,
+        linewidth=2.5,
         label="Real ($\\beta$) - FEM",
     )
-    ax_kc.set_xlabel("Frecuencia [Hz]")
-    ax_kc.set_ylabel("$\\mathrm{Real}(k_c)$ [rad / m]")
-    ax_kc.grid(True, linestyle=":")
+    ax_kc.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    ax_kc.set_ylabel(
+        "$\\mathrm{Real}(k_c)$ [rad/m]",
+        color="black",
+        fontweight="bold",
+        labelpad=8,
+    )
+    ax_kc.tick_params(axis="both", width=1.2, length=5)
+    ax_kc.grid(True, linestyle="--", alpha=0.4)
 
     ax_kc_imag = ax_kc.twinx()
     line7 = ax_kc_imag.plot(
         freqs,
         np.imag(kc_exact),
-        "g-",
-        linewidth=2.5,
+        color="#1b7837",
+        linestyle="-",
+        linewidth=3.0,
         label="Imag ($\\alpha$) - JCA Exacto",
     )
     line8 = ax_kc_imag.plot(
         freqs,
         np.imag(kc_rec),
         "b--",
-        linewidth=1.5,
+        linewidth=2.5,
         label="Imag ($\\alpha$) - FEM",
     )
-    ax_kc_imag.set_ylabel("$\\mathrm{Imag}(k_c)$ [np / m]")
+    ax_kc_imag.set_ylabel(
+        "$\\mathrm{Imag}(k_c)$ [Np/m]",
+        color="#1b7837",
+        fontweight="bold",
+        labelpad=8,
+    )
+    ax_kc_imag.tick_params(axis="y", labelcolor="#1b7837", width=1.2, length=5)
 
     lines_kc = line5 + line6 + line7 + line8
     labels_kc = [l.get_label() for l in lines_kc]
-    ax_kc.legend(lines_kc, labels_kc, loc="center right")
+    ax_kc.legend(
+        lines_kc,
+        labels_kc,
+        loc="center right",
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
+    )
     ax_kc.set_title(
-        f"Número de Onda Complejo $k_c(\\omega)$\nError Global: {err_kc:.4e}%"
+        f"Número de Onda Complejo $k_c(\\omega)$\nError Global: {err_kc:.4e}%",
+        fontweight="bold",
+        pad=10,
     )
 
     # TÍTULO ACÚSTICO FORMAL UNIFICADO
-    plt.suptitle(
-        "Caracterización Inversa por Método de 3 Micrófonos con Cavidad de Aire Posterior \n"
+    fig.suptitle(
+        "Caracterización Inversa por Método de 3 Micrófonos con Cavidad de Aire Posterior\n"
         "Validación Numérica FEM vs. Modelo Teórico JCA (Espuma Basotect G+)",
-        fontsize=11,
+        fontsize=15,
         fontweight="bold",
+        y=0.99,
     )
 
-    plt.tight_layout()
+    plt.tight_layout(rect=[0, 0, 1, 0.91])
+    plt.savefig("validacion_3mic_cavidad.png", dpi=300, bbox_inches="tight")
+    plt.savefig("validacion_3mic_cavidad.pdf", bbox_inches="tight")
     plt.show()

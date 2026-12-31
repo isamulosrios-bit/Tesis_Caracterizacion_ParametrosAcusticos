@@ -14,7 +14,7 @@ plt.rcParams["grid.linestyle"] = "--"
 # =============================================================================
 # CONSTANTES FÍSICAS UNIVERSALES DEL AIRE
 # =============================================================================
-RHO0 = 1.21  # Densidad del aire (kg/m3)
+RHO0 = 1.225  # Densidad del aire (kg/m3)
 C0 = 343.0  # Velocidad del sonido en el aire (m/s)
 Z0 = RHO0 * C0  # Impedancia característica del aire (Pa s / m)
 P0 = 101325.0  # Presión atmosférica estática (Pa)
@@ -333,7 +333,7 @@ def cargar_datos_laboratorio(
         )
         freqs = np.linspace(100, 4000, 500)
         d_sim = 0.020
-        L_sim = 0.015
+        L_sim = 0.020
         x1_sim = 0.100
         s_sim = 0.020
         x2_sim = x1_sim - s_sim
@@ -347,7 +347,7 @@ def cargar_datos_laboratorio(
         Zs_rig_ref = -1j * Zc_ref / np.tan(kc_ref * d_sim + 1e-12)
         R_rig_ref = (Zs_rig_ref - Z0) / (Zs_rig_ref + Z0)
 
-        # Bicapa (L = 15 mm)
+        # Bicapa (L = 20 mm)
         Zb_ref = -1j * Z0 / np.tan(k0_sim * L_sim + 1e-12)
         Zs_cav_ref = (
             Zc_ref
@@ -438,7 +438,7 @@ def ejecutar_script_maestro():
     print("=========================================================")
 
     # -------------------------------------------------------------------------
-    # BANDERAS DE SELECCIÓN OPERATIVA (Modifica aquí según lo que desees procesar)
+    # BANDERAS DE SELECCIÓN OPERATIVA
     # -------------------------------------------------------------------------
     CORRER_EXPERIMENTAL = True  # True: Lee laboratorio (.txt) | False: Omite el Lab
     CORRER_FEM = True  # True: Resuelve Helmholtz FEM   | False: Omite DOLFINx
@@ -452,7 +452,7 @@ def ejecutar_script_maestro():
 
     # 1. PARÁMETROS GEOMÉTRICOS DEL ENSAYO
     d = 0.020  # Espesor muestra porosa (20 mm)
-    L_cav = 0.015  # Cavidad posterior (15 mm)
+    L_cav = 0.020  # Cavidad posterior (20 mm)
     x1 = 0.100  # Micrófono 1 (100 mm)
     s = 0.020  # Separación M1-M2 (20 mm)
     x2 = x1 - s
@@ -621,13 +621,25 @@ def ejecutar_script_maestro():
         t_int_kc += f" (err={err_kc_recup_util:.2f}%)"
 
     # =============================================================================
-    # BLOQUE D: CONFIGURACIÓN DINÁMICA DE REPORTES GRÁFICOS (MATPLOTLIB)
+    # BLOQUE D: CONFIGURACIÓN DINÁMICA DE REPORTES GRÁFICOS (300 DPI + PDF)
     # =============================================================================
+    plt.rcParams.update(
+        {
+            "font.family": "serif",
+            "font.size": 12,
+            "axes.labelsize": 13,
+            "axes.titlesize": 14,
+            "xtick.labelsize": 11.5,
+            "ytick.labelsize": 11.5,
+            "legend.fontsize": 11,
+            "axes.linewidth": 1.2,
+        }
+    )
 
     # -------------------------------------------------------------------------
-    # FIGURA I: VALIDACIÓN MACOSCÓPICA SISTEMA MONOCAPA (PARED RÍGIDA L = 0 mm)
+    # FIGURA I: VALIDACIÓN MACROSCÓPICA SISTEMA MONOCAPA (PARED RÍGIDA L = 0 mm)
     # -------------------------------------------------------------------------
-    figI, (axM1, axM2) = plt.subplots(1, 2, figsize=(14, 5))
+    figI, (axM1, axM2) = plt.subplots(1, 2, figsize=(16, 6.8), dpi=150)
     axM1_r, axM1_i = axM1, axM1.twinx()
 
     if CORRER_EXPERIMENTAL:
@@ -635,24 +647,26 @@ def ejecutar_script_maestro():
             freqs,
             Re_Zs_exp_rig,
             color="#009e73",
-            lw=2,
+            lw=3.0,
             label=r"Re($Z_s$) Laboratorio Real",
         )
         axM1_i.plot(
             freqs,
             Im_Zs_exp_rig,
             color="#e69f00",
-            lw=2,
+            lw=3.0,
             label=r"Im($Z_s$) Laboratorio Real",
         )
-        axM2.plot(freqs, alpha_exp_rig, color="#009e73", lw=2, label="Laboratorio Real")
+        axM2.plot(
+            freqs, alpha_exp_rig, color="#009e73", lw=3.0, label="Laboratorio Real"
+        )
 
     if CORRER_FEM:
         axM1_r.plot(
             freqs,
             Re_Zs_fem_rig,
             color="#0072b2",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Re($Z_s$) {label_ref}",
         )
@@ -660,51 +674,88 @@ def ejecutar_script_maestro():
             freqs,
             Im_Zs_fem_rig,
             color="#d55e00",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Im($Z_s$) {label_ref}",
         )
         axM2.plot(
-            freqs, alpha_fem_rig, color="#0072b2", lw=1.8, ls="--", label=f"{label_ref}"
+            freqs,
+            alpha_fem_rig,
+            color="#0072b2",
+            lw=2.5,
+            ls="--",
+            label=f"{label_ref}",
         )
 
-    axM1_r.set_xlabel("Frecuencia (Hz)")
-    axM1_r.set_ylabel("Componente Real [Pa s / m]", color="#0072b2")
-    axM1_i.set_ylabel("Componente Imaginaria [Pa s / m]", color="#d55e00")
+    axM1_r.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    axM1_r.set_ylabel(
+        "Componente Real [Pa·s/m]", color="#0072b2", fontweight="bold", labelpad=8
+    )
+    axM1_r.tick_params(axis="y", labelcolor="#0072b2", width=1.2, length=5)
+    axM1_r.tick_params(axis="x", width=1.2, length=5)
+    axM1_r.grid(True, linestyle="--", alpha=0.4)
+
+    axM1_i.set_ylabel(
+        "Componente Imaginaria [Pa·s/m]",
+        color="#d55e00",
+        fontweight="bold",
+        labelpad=8,
+    )
+    axM1_i.tick_params(axis="y", labelcolor="#d55e00", width=1.2, length=5)
+
     linesI = [l for l in axM1_r.get_lines() + axM1_i.get_lines()]
     axM1_r.legend(
         linesI,
         [l.get_label() for l in linesI],
         loc="center right",
-        fontsize=8,
-        framealpha=0.6,
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
     )
-    axM1_r.set_title(t_mono_zs)
+    axM1_r.set_title(t_mono_zs, fontweight="bold", pad=10)
     declutter_ax(axM1)
     axM1_i.spines["right"].set_visible(True)
-    axM1_i.spines["right"].set_color("#cccccc")
+    axM1_i.spines["right"].set_color("#888888")
 
-    axM2.set_xlabel("Frecuencia (Hz)")
-    axM2.set_ylabel(r"Coeficiente de Absorción $\alpha$")
+    axM2.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    axM2.set_ylabel(
+        r"Coeficiente de Absorción $\alpha$ [-]", fontweight="bold", labelpad=8
+    )
     axM2.set_ylim(0, 1.05)
-    axM2.legend(loc="center right", fontsize=8, framealpha=0.6)
-    axM2.set_title(t_mono_alpha)
+    axM2.tick_params(axis="both", width=1.2, length=5)
+    axM2.grid(True, linestyle="--", alpha=0.4)
+    axM2.legend(
+        loc="center right",
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
+    )
+    axM2.set_title(t_mono_alpha, fontweight="bold", pad=10)
     declutter_ax(axM2)
+
     figI.suptitle(
         "Validación Macroscópica: Sistema Monocapa (Pared Rígida $L = 0$ mm)",
-        fontsize=13,
+        fontsize=15,
         fontweight="bold",
+        y=0.98,
     )
-    plt.savefig(
+    figI.tight_layout(rect=[0, 0, 1, 0.93])
+    figI.savefig(
         os.path.join(scratch_dir, "fig1_mediciones_brutas.png"),
-        dpi=200,
+        dpi=300,
+        bbox_inches="tight",
+    )
+    figI.savefig(
+        os.path.join(scratch_dir, "fig1_mediciones_brutas.pdf"),
         bbox_inches="tight",
     )
 
     # -------------------------------------------------------------------------
-    # FIGURA II: VALIDACIÓN MACROSCÓPICA SISTEMA BICAPA (CON CAVIDAD posterior L = 15 mm)
+    # FIGURA II: VALIDACIÓN MACROSCÓPICA SISTEMA BICAPA (CAVIDAD L = 15 mm)
     # -------------------------------------------------------------------------
-    figII, (axB1, axB2) = plt.subplots(1, 2, figsize=(14, 5))
+    figII, (axB1, axB2) = plt.subplots(1, 2, figsize=(16, 6.8), dpi=150)
     axB1_r, axB1_i = axB1, axB1.twinx()
 
     if CORRER_EXPERIMENTAL:
@@ -712,24 +763,26 @@ def ejecutar_script_maestro():
             freqs,
             Re_Zs_exp_cav,
             color="#009e73",
-            lw=2,
+            lw=3.0,
             label=r"Re($Z_s$) Laboratorio Real",
         )
         axB1_i.plot(
             freqs,
             Im_Zs_exp_cav,
             color="#e69f00",
-            lw=2,
+            lw=3.0,
             label=r"Im($Z_s$) Laboratorio Real",
         )
-        axB2.plot(freqs, alpha_exp_cav, color="#009e73", lw=2, label="Laboratorio Real")
+        axB2.plot(
+            freqs, alpha_exp_cav, color="#009e73", lw=3.0, label="Laboratorio Real"
+        )
 
     if CORRER_FEM:
         axB1_r.plot(
             freqs,
             Re_Zs_fem_cav,
             color="#0072b2",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Re($Z_s$) {label_ref}",
         )
@@ -737,51 +790,88 @@ def ejecutar_script_maestro():
             freqs,
             Im_Zs_fem_cav,
             color="#d55e00",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Im($Z_s$) {label_ref}",
         )
         axB2.plot(
-            freqs, alpha_fem_cav, color="#0072b2", lw=1.8, ls="--", label=f"{label_ref}"
+            freqs,
+            alpha_fem_cav,
+            color="#0072b2",
+            lw=2.5,
+            ls="--",
+            label=f"{label_ref}",
         )
 
-    axB1_r.set_xlabel("Frecuencia (Hz)")
-    axB1_r.set_ylabel("Componente Real [Pa s / m]", color="#0072b2")
-    axB1_i.set_ylabel("Componente Imaginaria [Pa s / m]", color="#d55e00")
+    axB1_r.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    axB1_r.set_ylabel(
+        "Componente Real [Pa·s/m]", color="#0072b2", fontweight="bold", labelpad=8
+    )
+    axB1_r.tick_params(axis="y", labelcolor="#0072b2", width=1.2, length=5)
+    axB1_r.tick_params(axis="x", width=1.2, length=5)
+    axB1_r.grid(True, linestyle="--", alpha=0.4)
+
+    axB1_i.set_ylabel(
+        "Componente Imaginaria [Pa·s/m]",
+        color="#d55e00",
+        fontweight="bold",
+        labelpad=8,
+    )
+    axB1_i.tick_params(axis="y", labelcolor="#d55e00", width=1.2, length=5)
+
     linesII = [l for l in axB1_r.get_lines() + axB1_i.get_lines()]
     axB1_r.legend(
         linesII,
         [l.get_label() for l in linesII],
         loc="center right",
-        fontsize=8,
-        framealpha=0.6,
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
     )
-    axB1_r.set_title(t_bic_zs)
+    axB1_r.set_title(t_bic_zs, fontweight="bold", pad=10)
     declutter_ax(axB1)
     axB1_i.spines["right"].set_visible(True)
-    axB1_i.spines["right"].set_color("#cccccc")
+    axB1_i.spines["right"].set_color("#888888")
 
-    axB2.set_xlabel("Frecuencia (Hz)")
-    axB2.set_ylabel(r"Coeficiente de Absorción $\alpha$")
+    axB2.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    axB2.set_ylabel(
+        r"Coeficiente de Absorción $\alpha$ [-]", fontweight="bold", labelpad=8
+    )
     axB2.set_ylim(0, 1.05)
-    axB2.legend(loc="center right", fontsize=8, framealpha=0.6)
-    axB2.set_title(t_bic_alpha)
+    axB2.tick_params(axis="both", width=1.2, length=5)
+    axB2.grid(True, linestyle="--", alpha=0.4)
+    axB2.legend(
+        loc="center right",
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
+    )
+    axB2.set_title(t_bic_alpha, fontweight="bold", pad=10)
     declutter_ax(axB2)
+
     figII.suptitle(
         f"Validación Macroscópica: Sistema Bicapa (Cavidad Posterior $L = {L_cav * 1000:.1f}$ mm)",
-        fontsize=13,
+        fontsize=15,
         fontweight="bold",
+        y=0.98,
     )
-    plt.savefig(
+    figII.tight_layout(rect=[0, 0, 1, 0.93])
+    figII.savefig(
         os.path.join(scratch_dir, "fig4_val_macroscopica_tmm.png"),
-        dpi=200,
+        dpi=300,
+        bbox_inches="tight",
+    )
+    figII.savefig(
+        os.path.join(scratch_dir, "fig4_val_macroscopica_tmm.pdf"),
         bbox_inches="tight",
     )
 
     # -------------------------------------------------------------------------
     # FIGURA III: VALIDACIÓN INTRÍNSECA DEL MATERIAL POROSO FUSIONADO (Zc y kc)
     # -------------------------------------------------------------------------
-    figIII, (axC1, axC2) = plt.subplots(1, 2, figsize=(14, 5))
+    figIII, (axC1, axC2) = plt.subplots(1, 2, figsize=(16, 6.8), dpi=150)
     axC1_r, axC1_i = axC1, axC1.twinx()
     axC2_r, axC2_i = axC2, axC2.twinx()
 
@@ -790,28 +880,28 @@ def ejecutar_script_maestro():
             freqs,
             np.real(Zc_exp_recup),
             color="#009e73",
-            lw=2,
+            lw=3.0,
             label=r"Re($Z_c$) Laboratorio Real",
         )
         axC1_i.plot(
             freqs,
             np.imag(Zc_exp_recup),
             color="#e69f00",
-            lw=2,
+            lw=3.0,
             label=r"Im($Z_c$) Laboratorio Real",
         )
         axC2_r.plot(
             freqs,
             np.real(kc_exp_recup),
             color="#009e73",
-            lw=2,
+            lw=3.0,
             label=r"Re($k_c$) Laboratorio Real",
         )
         axC2_i.plot(
             freqs,
             np.imag(kc_exp_recup),
             color="#e69f00",
-            lw=2,
+            lw=3.0,
             label=r"Im($k_c$) Laboratorio Real",
         )
 
@@ -820,7 +910,7 @@ def ejecutar_script_maestro():
             freqs,
             np.real(Zc_fem_recup),
             color="#0072b2",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Re($Z_c$) {label_ref}",
         )
@@ -828,7 +918,7 @@ def ejecutar_script_maestro():
             freqs,
             np.imag(Zc_fem_recup),
             color="#d55e00",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Im($Z_c$) {label_ref}",
         )
@@ -836,7 +926,7 @@ def ejecutar_script_maestro():
             freqs,
             np.real(kc_fem_recup),
             color="#0072b2",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Re($k_c$) {label_ref}",
         )
@@ -844,63 +934,101 @@ def ejecutar_script_maestro():
             freqs,
             np.imag(kc_fem_recup),
             color="#d55e00",
-            lw=1.8,
+            lw=2.5,
             ls="--",
             label=f"Im($k_c$) {label_ref}",
         )
 
-    axC1_r.set_xlabel("Frecuencia (Hz)")
-    axC1_r.set_ylabel("Parte Real [Pa s / m]", color="#0072b2")
-    axC1_i.set_ylabel("Parte Imaginaria [Pa s / m]", color="#d55e00")
+    axC1_r.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    axC1_r.set_ylabel(
+        "Parte Real [Pa·s/m]", color="#0072b2", fontweight="bold", labelpad=8
+    )
+    axC1_r.tick_params(axis="y", labelcolor="#0072b2", width=1.2, length=5)
+    axC1_r.tick_params(axis="x", width=1.2, length=5)
+    axC1_r.grid(True, linestyle="--", alpha=0.4)
+    axC1_i.set_ylabel(
+        "Parte Imaginaria [Pa·s/m]",
+        color="#d55e00",
+        fontweight="bold",
+        labelpad=8,
+    )
+    axC1_i.tick_params(axis="y", labelcolor="#d55e00", width=1.2, length=5)
+
     linesIII_zc = [l for l in axC1_r.get_lines() + axC1_i.get_lines()]
     axC1_r.legend(
         linesIII_zc,
         [l.get_label() for l in linesIII_zc],
         loc="center right",
-        fontsize=8,
-        framealpha=0.6,
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
     )
-    axC1_r.set_title(t_int_zc)
+    axC1_r.set_title(t_int_zc, fontweight="bold", pad=10)
     declutter_ax(axC1)
     axC1_i.spines["right"].set_visible(True)
-    axC1_i.spines["right"].set_color("#cccccc")
+    axC1_i.spines["right"].set_color("#888888")
 
-    axC2_r.set_xlabel("Frecuencia (Hz)")
-    axC2_r.set_ylabel("Parte Real [rad / m]", color="#0072b2")
-    axC2_i.set_ylabel("Parte Imaginaria [rad / m]", color="#d55e00")
+    axC2_r.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    axC2_r.set_ylabel(
+        "Parte Real [rad/m]", color="#0072b2", fontweight="bold", labelpad=8
+    )
+    axC2_r.tick_params(axis="y", labelcolor="#0072b2", width=1.2, length=5)
+    axC2_r.tick_params(axis="x", width=1.2, length=5)
+    axC2_r.grid(True, linestyle="--", alpha=0.4)
+
+    axC2_i.set_ylabel(
+        "Parte Imaginaria [Np/m]",
+        color="#d55e00",
+        fontweight="bold",
+        labelpad=8,
+    )
+    axC2_i.tick_params(axis="y", labelcolor="#d55e00", width=1.2, length=5)
+
     linesIII_kc = [l for l in axC2_r.get_lines() + axC2_i.get_lines()]
     axC2_r.legend(
         linesIII_kc,
         [l.get_label() for l in linesIII_kc],
         loc="center right",
-        fontsize=8,
-        framealpha=0.6,
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
     )
-    axC2_r.set_title(t_int_kc)
+    axC2_r.set_title(t_int_kc, fontweight="bold", pad=10)
     declutter_ax(axC2)
     axC2_i.spines["right"].set_visible(True)
-    axC2_i.spines["right"].set_color("#cccccc")
+    axC2_i.spines["right"].set_color("#888888")
 
     figIII.suptitle(
         "Validación Intrínseca: Propiedades Complejas del Fluido Equivalente Fusionado",
-        fontsize=13,
+        fontsize=15,
         fontweight="bold",
+        y=0.98,
     )
-    plt.savefig(
+    figIII.tight_layout(rect=[0, 0, 1, 0.93])
+    figIII.savefig(
         os.path.join(scratch_dir, "fig3_val_intrinseca_zc_kc.png"),
-        dpi=200,
+        dpi=300,
+        bbox_inches="tight",
+    )
+    figIII.savefig(
+        os.path.join(scratch_dir, "fig3_val_intrinseca_zc_kc.pdf"),
         bbox_inches="tight",
     )
 
-    # Copiar archivos generados a /workspace/out/ para sincronizar de manera limpia
+    # Copiar archivos generados (PNG 300 DPI + PDF vectorial) a /workspace/out/
     out_publish_dir = "/workspace/out"
     if os.path.exists(out_publish_dir):
         import shutil
 
         for fname in [
             "fig1_mediciones_brutas.png",
+            "fig1_mediciones_brutas.pdf",
             "fig4_val_macroscopica_tmm.png",
+            "fig4_val_macroscopica_tmm.pdf",
             "fig3_val_intrinseca_zc_kc.png",
+            "fig3_val_intrinseca_zc_kc.pdf",
         ]:
             src_file = os.path.join(scratch_dir, fname)
             dst_file = os.path.join(out_publish_dir, fname)

@@ -36,7 +36,7 @@ def get_function_space(domain, elem_tuple):
 
 
 # Constantes físicas universales del aire
-RHO0 = 1.21  # Densidad del aire (kg/m3)
+RHO0 = 1.225  # Densidad del aire (kg/m3)
 C0 = 343.0  # Velocidad del sonido (m/s)
 Z0 = RHO0 * C0  # Impedancia característica del aire (Pa s / m)
 P0 = 101325.0  # Presión atmosférica estática (Pa)
@@ -293,7 +293,7 @@ def fusionar_curvas_suave(
 
 
 # =============================================================================
-# BLOQUE 6 CORREGIDO: OPTIMIZACIÓN CON ESCALADO ADIMENSIONAL [5]
+# BLOQUE 6 CORREGIDO: OPTIMIZACIÓN CON ESCALADO ADIMENSIONAL
 # =============================================================================
 def optimizar_5_parametros_jca(freqs, Zc_recuperada, kc_recuperada):
     # Rangos físicos de búsqueda [min, max]
@@ -310,11 +310,11 @@ def optimizar_5_parametros_jca(freqs, Zc_recuperada, kc_recuperada):
     p_min = bounds_fisicos[:, 0]
     p_max = bounds_fisicos[:, 1]
 
-    # Función de transformación: de x en [5] a parámetro físico
+    # Función de transformación: de x en [0, 1] a parámetros físicos reales
     def x_a_param(x):
         return p_min + x * (p_max - p_min)
 
-    # Función objetivo que trabaja en el espacio adimensional [5]
+    # Función objetivo que trabaja en el espacio adimensional
     def funcion_costo_escalada(x):
         phi, sigma, alpha_inf, Lambda_v, Lambda_t = x_a_param(x)
 
@@ -336,7 +336,7 @@ def optimizar_5_parametros_jca(freqs, Zc_recuperada, kc_recuperada):
         )
         return err_Zc + err_kc
 
-    # En el espacio adimensional, todos los límites son [5]
+    # En el espacio adimensional, todos los límites son [0, 1] para cada parámetro
     bounds_01 = [(0.0, 1.0)] * 5
 
     # Semilla inicial en el espacio adimensional (centro del rango = 0.5)
@@ -354,8 +354,8 @@ def optimizar_5_parametros_jca(freqs, Zc_recuperada, kc_recuperada):
 # =============================================================================
 if __name__ == "__main__":
     d = 0.020  # Espesor poroso [m]
-    L_cav = 0.015  # Cavidad de aire posterior [m]
-    x1, x2 = 0.100, 0.080  # Posiciones de micrófonos [m] (Pin eliminado de aquí)
+    L_cav = 0.020  # Cavidad de aire posterior [m]
+    x1, x2 = 0.100, 0.080  # Posiciones de micrófonos [m]
     freqs = np.linspace(100, 3500, 341)
 
     # IMPRESIONES DINÁMICAS (SE ADAPTAN AUTOMÁTICAMENTE AL CAMBIAR VARIABLES)
@@ -374,7 +374,6 @@ if __name__ == "__main__":
 
     H12_r, R_r = obtener_H12_y_R(P1_r, P2_r, freqs, x1, x2)
 
-    # NUEVA LLAMADA: Se inyecta P1_r y x1 para calcular dinámicamente Pin en el post-proceso
     Zc_rigido, kc_rigido = calcular_Zc_kc_rigido(
         R_vec=R_r, P1_vec=P1_r, P3_rig_vec=P3_r, freqs=freqs, d=d, x1=x1
     )
@@ -385,7 +384,7 @@ if __name__ == "__main__":
         f" d = {d * 1000:.1f} mm)..."
     )
     print("=========================================================")
-    # Se remueve Pin=Pin aquí también
+
     sim_cav = Tubo3MicrofonosFEM(d=d, L_cav=L_cav, x1=x1, x2=x2, h=2.5e-4)
     P1_c, P2_c, P3_c = (
         np.zeros(len(freqs), complex),
@@ -397,7 +396,6 @@ if __name__ == "__main__":
 
     H12_c, R_c = obtener_H12_y_R(P1_c, P2_c, freqs, x1, x2)
 
-    # NUEVA LLAMADA: Se inyecta P1_c y x1 para normalizar matemáticamente con el Pin real
     Zc_cavidad, kc_cavidad = calcular_Zc_kc_cavidad(
         R_vec=R_c, P1_vec=P1_c, P3_cav_vec=P3_c, freqs=freqs, d=d, L_cav=L_cav, x1=x1
     )
@@ -471,39 +469,55 @@ if __name__ == "__main__":
     print("=" * 74 + "\n")
 
     # =========================================================================
+    # CONFIGURACIÓN GLOBAL DE ESTILO PARA TESIS
+    # =========================================================================
+    plt.rcParams.update(
+        {
+            "font.family": "serif",
+            "font.size": 12,
+            "axes.labelsize": 13,
+            "axes.titlesize": 14,
+            "xtick.labelsize": 11.5,
+            "ytick.labelsize": 11.5,
+            "legend.fontsize": 11,
+            "axes.linewidth": 1.2,
+        }
+    )
+
+    # =========================================================================
     # FIGURA 1: TABLA VISUAL DE PARÁMETROS EN MATPLOTLIB
     # =========================================================================
-    fig1, ax_tab = plt.subplots(figsize=(10, 3.8))
+    fig1, ax_tab = plt.subplots(figsize=(11.5, 4.4), dpi=150)
     ax_tab.axis("tight")
     ax_tab.axis("off")
 
     tabla_data = [
         [
-            "Porosidad (phi)",
+            "Porosidad ($\\phi$) [-]",
             f"{p_ori[0]:.4f}",
             f"{p_rec[0]:.4f}",
             f"{err_p[0]:.2e} %",
         ],
         [
-            "Resistividad (sigma) [N s / m^4]",
+            "Resistividad al flujo ($\\sigma$) [$\\mathrm{N\\cdot s/m^4}$]",
             f"{p_ori[1]:.1f}",
             f"{p_rec[1]:.1f}",
             f"{err_p[1]:.2e} %",
         ],
         [
-            "Tortuosidad (alpha_inf)",
+            "Tortuosidad ($\\alpha_\\infty$) [-]",
             f"{p_ori[2]:.4f}",
             f"{p_rec[2]:.4f}",
             f"{err_p[2]:.2e} %",
         ],
         [
-            "Long. Viscosa (Lambda_v) [um]",
+            "Long. característica viscosa ($\\Lambda_v$) [$\\mu$m]",
             f"{p_ori[3] * 1e6:.1f}",
             f"{p_rec[3] * 1e6:.1f}",
             f"{err_p[3]:.2e} %",
         ],
         [
-            "Long. Térmica (Lambda_t) [um]",
+            "Long. característica térmica ($\\Lambda_t$) [$\\mu$m]",
             f"{p_ori[4] * 1e6:.1f}",
             f"{p_rec[4] * 1e6:.1f}",
             f"{err_p[4]:.2e} %",
@@ -513,35 +527,45 @@ if __name__ == "__main__":
         "Parámetro No Acústico",
         "Valor Entrada (Teórico)",
         "Valor Recuperado (FEM)",
-        "Error Porcentual (%)",
+        "Error Porcentual",
     ]
 
     table = ax_tab.table(
-        cellText=tabla_data, colLabels=columnas, loc="center", cellLoc="center"
+        cellText=tabla_data,
+        colLabels=columnas,
+        loc="center",
+        cellLoc="center",
+        colWidths=[0.38, 0.21, 0.22, 0.19],
     )
     table.auto_set_font_size(False)
-    table.set_fontsize(10)
-    table.scale(1.2, 1.8)
+    table.set_fontsize(11.5)
+    table.scale(1.1, 2.0)
 
     for (row, col), cell in table.get_celld().items():
+        cell.set_edgecolor("#bdc3c7")
+        cell.set_linewidth(1.0)
         if row == 0:
-            cell.set_facecolor("#1f77b4")
-            cell.set_text_props(color="white", weight="bold")
+            cell.set_facecolor("#1f4e78")
+            cell.set_text_props(color="white", weight="bold", fontsize=12)
         else:
             cell.set_facecolor("#f4f6f7" if row % 2 == 0 else "#ffffff")
+            if col == 0:
+                cell.set_text_props(weight="bold")
 
-    plt.title(
+    ax_tab.set_title(
         "RECONSTRUCCIÓN INVERSA JCA: TABLA COMPARATIVA DE PARÁMETROS",
-        fontsize=12,
+        fontsize=14,
         fontweight="bold",
-        pad=15,
+        pad=14,
     )
-    plt.tight_layout()
+    fig1.tight_layout()
+    fig1.savefig("tabla_parametros_jca.png", dpi=300, bbox_inches="tight")
+    fig1.savefig("tabla_parametros_jca.pdf", bbox_inches="tight")
 
     # =========================================================================
     # FIGURA 2: CURVAS Zc Y kc (LEYENDAS EN CENTER RIGHT EN AMBOS GRÁFICOS)
     # =========================================================================
-    fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.5))
+    fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.8), dpi=150)
 
     # -------------------------------------------------------------------------
     # Subplot 1: Impedancia Característica Zc(w)
@@ -550,36 +574,48 @@ if __name__ == "__main__":
     ax1_imag = ax1.twinx()
 
     l1 = ax1_real.plot(
-        freqs, np.real(Zc_exact), "k-", linewidth=2.0, label="Real (JCA Exacto)"
+        freqs, np.real(Zc_exact), "k-", linewidth=3.0, label="Real (JCA Exacto)"
     )
     l2 = ax1_real.plot(
         freqs,
         np.real(Zc_recuperada),
         "r--",
-        linewidth=1.5,
+        linewidth=2.5,
         label="Real (FEM Fusionado)",
     )
-    ax1_real.set_xlabel("Frecuencia [Hz]", fontsize=10)
+    ax1_real.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
     ax1_real.set_ylabel(
-        "Real($Z_c$) [Pa s / m]", color="red", fontweight="bold", fontsize=10
+        "$\\mathrm{Real}(Z_c)$ [Pa·s/m]",
+        color="#b2182b",
+        fontweight="bold",
+        labelpad=8,
     )
-    ax1_real.tick_params(axis="y", labelcolor="red")
-    ax1_real.grid(True, linestyle=":", alpha=0.6)
+    ax1_real.tick_params(axis="y", labelcolor="#b2182b", width=1.2, length=5)
+    ax1_real.tick_params(axis="x", width=1.2, length=5)
+    ax1_real.grid(True, linestyle="--", alpha=0.4)
 
     l3 = ax1_imag.plot(
-        freqs, np.imag(Zc_exact), "k:", linewidth=2.0, label="Imag (JCA Exacto)"
+        freqs,
+        np.imag(Zc_exact),
+        color="#444444",
+        linestyle="-.",
+        linewidth=2.8,
+        label="Imag (JCA Exacto)",
     )
     l4 = ax1_imag.plot(
         freqs,
         np.imag(Zc_recuperada),
         "b--",
-        linewidth=1.5,
+        linewidth=2.5,
         label="Imag (FEM Fusionado)",
     )
     ax1_imag.set_ylabel(
-        "Imag($Z_c$) [Pa s / m]", color="blue", fontweight="bold", fontsize=10
+        "$\\mathrm{Imag}(Z_c)$ [Pa·s/m]",
+        color="#004488",
+        fontweight="bold",
+        labelpad=8,
     )
-    ax1_imag.tick_params(axis="y", labelcolor="blue")
+    ax1_imag.tick_params(axis="y", labelcolor="#004488", width=1.2, length=5)
 
     lines_zc = l1 + l2 + l3 + l4
     labels_zc = [l.get_label() for l in lines_zc]
@@ -587,14 +623,15 @@ if __name__ == "__main__":
         lines_zc,
         labels_zc,
         loc="center right",
-        fontsize=8.5,
-        framealpha=0.9,
+        frameon=True,
+        facecolor="white",
         edgecolor="gray",
+        framealpha=0.95,
     )
     ax1_real.set_title(
-        f"Impedancia Característica $Z_c(\\omega)$\n[Error Global:"
-        f" {err_Zc_global:.2e}%]",
-        fontsize=11,
+        f"Impedancia Característica $Z_c(\\omega)$\nError Global: {err_Zc_global:.2e}%",
+        fontweight="bold",
+        pad=10,
     )
 
     # -------------------------------------------------------------------------
@@ -604,36 +641,48 @@ if __name__ == "__main__":
     ax2_imag = ax2.twinx()
 
     lk1 = ax2_real.plot(
-        freqs, np.real(kc_exact), "k-", linewidth=2.0, label="Real (JCA Exacto)"
+        freqs, np.real(kc_exact), "k-", linewidth=3.0, label="Real (JCA Exacto)"
     )
     lk2 = ax2_real.plot(
         freqs,
         np.real(kc_recuperada),
         "r--",
-        linewidth=1.5,
+        linewidth=2.5,
         label="Real (FEM Fusionado)",
     )
-    ax2_real.set_xlabel("Frecuencia [Hz]", fontsize=10)
+    ax2_real.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
     ax2_real.set_ylabel(
-        "Real($k_c$) [rad / m]", color="red", fontweight="bold", fontsize=10
+        "$\\mathrm{Real}(k_c)$ [rad/m]",
+        color="#b2182b",
+        fontweight="bold",
+        labelpad=8,
     )
-    ax2_real.tick_params(axis="y", labelcolor="red")
-    ax2_real.grid(True, linestyle=":", alpha=0.6)
+    ax2_real.tick_params(axis="y", labelcolor="#b2182b", width=1.2, length=5)
+    ax2_real.tick_params(axis="x", width=1.2, length=5)
+    ax2_real.grid(True, linestyle="--", alpha=0.4)
 
     lk3 = ax2_imag.plot(
-        freqs, np.imag(kc_exact), "k:", linewidth=2.0, label="Imag (JCA Exacto)"
+        freqs,
+        np.imag(kc_exact),
+        color="#444444",
+        linestyle="-.",
+        linewidth=2.8,
+        label="Imag (JCA Exacto)",
     )
     lk4 = ax2_imag.plot(
         freqs,
         np.imag(kc_recuperada),
         "b--",
-        linewidth=1.5,
+        linewidth=2.5,
         label="Imag (FEM Fusionado)",
     )
     ax2_imag.set_ylabel(
-        "Imag($k_c$) [rad / m]", color="blue", fontweight="bold", fontsize=10
+        "$\\mathrm{Imag}(k_c)$ [Np/m]",
+        color="#004488",
+        fontweight="bold",
+        labelpad=8,
     )
-    ax2_imag.tick_params(axis="y", labelcolor="blue")
+    ax2_imag.tick_params(axis="y", labelcolor="#004488", width=1.2, length=5)
 
     lines_kc = lk1 + lk2 + lk3 + lk4
     labels_kc = [l.get_label() for l in lines_kc]
@@ -641,19 +690,24 @@ if __name__ == "__main__":
         lines_kc,
         labels_kc,
         loc="center right",
-        fontsize=8.5,
-        framealpha=0.9,
+        frameon=True,
+        facecolor="white",
         edgecolor="gray",
+        framealpha=0.95,
     )
     ax2_real.set_title(
-        f"Número de Onda Complejo $k_c(\\omega)$\n[Error Global: {err_kc_global:.2e}%]",
-        fontsize=11,
+        f"Número de Onda Complejo $k_c(\\omega)$\nError Global: {err_kc_global:.2e}%",
+        fontweight="bold",
+        pad=10,
     )
 
     fig2.suptitle(
         "GEMELO NUMÉRICO JCA: RECONSTRUCCIÓN DE $Z_c(\\omega)$ Y $k_c(\\omega)$",
-        fontsize=12,
+        fontsize=15,
         fontweight="bold",
+        y=0.98,
     )
-    plt.tight_layout()
+    fig2.tight_layout(rect=[0, 0, 1, 0.93])
+    fig2.savefig("reconstruccion_jca_curvas.png", dpi=300, bbox_inches="tight")
+    fig2.savefig("reconstruccion_jca_curvas.pdf", bbox_inches="tight")
     plt.show()

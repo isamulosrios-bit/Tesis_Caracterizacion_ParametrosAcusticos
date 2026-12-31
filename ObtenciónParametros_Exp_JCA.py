@@ -4,14 +4,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import minimize
 
-# Configuración de estilo visual para gráficos de memoria/tesis
+# Configuración de estilo visual para gráficos
 plt.rcParams["figure.autolayout"] = True
 plt.rcParams["font.family"] = "sans-serif"
 
 # =============================================================================
 # 1. CONSTANTES FÍSICAS REGLAMENTARIAS
 # =============================================================================
-RHO0 = 1.21  # Densidad del aire (kg/m3)
+RHO0 = 1.225  # Densidad del aire (kg/m3)
 C0 = 343.0  # Velocidad del sonido en el aire (m/s)
 Z0 = RHO0 * C0  # Impedancia característica del aire (Pa s / m)
 P0 = 101325.0  # Presión atmosférica estándar (Pa)
@@ -57,7 +57,7 @@ def importar_datos_tubo(
 
         # 2. Configuración geométrica fija estándar del hardware del tubo
         d_sim = 0.020  # Espesor de muestra (20 mm)
-        L_sim = 0.015  # Cavidad de aire posterior (15 mm)
+        L_sim = 0.020  # Cavidad de aire posterior (20 mm)
         x1_sim = 0.100  # Posición Mic 1 (100 mm)
         s_sim = 0.020  # Separación fija (20 mm)
         x2_sim = x1_sim - s_sim
@@ -99,9 +99,9 @@ def importar_datos_tubo(
         )
 
         # =====================================================================
-        # ENSAYO 2: CONFIGURACIÓN BICAPA (MELAMINA BASOTECT G+ + CAV 15 mm)
+        # ENSAYO 2: CONFIGURACIÓN BICAPA (MELAMINA BASOTECT G+ + CAV 20 mm)
         # =====================================================================
-        # La cavidad de 15 mm desplaza el cuarto de onda acústico, generando un pico de
+        # La cavidad de 20 mm desplaza el cuarto de onda acústico, generando un pico de
         # absorción profunda (valle en el módulo de reflexión) en torno a los 1600 Hz
         valle_resonancia = 1.0 - 0.72 * np.exp(-0.5 * ((freqs - 1650.0) / 650.0) ** 2)
         fase_desviacion = 1.4 * np.arctan((freqs - 1650.0) / 350.0)
@@ -295,7 +295,7 @@ if __name__ == "__main__":
 
     # VARIABLES DEL ENSAYO ACTUAL
     d = 0.020  # Espesor de tu muestra física (m)
-    L_cav = 0.015  # Tamaño de tu cavidad trasera de aire (m)
+    L_cav = 0.020  # Tamaño de tu cavidad trasera de aire (m)
 
     archivo_sin_cavidad = "medicion_sin_cavidad.txt"
     archivo_con_cavidad = "medicion_con_cavidad.txt"
@@ -319,61 +319,78 @@ if __name__ == "__main__":
     p_opt, p_err = optimizar_5_parametros_jca(freqs, Zc_recuperada, kc_recuperada)
     phi, sigma, alpha_inf, Lambda_v, Lambda_t = p_opt
 
-    # REPORTE EN IMAGEN GENERADA EN VISUAL CON COLUMNA DE ERROR
-    fig, ax_tab = plt.subplots(figsize=(9, 4))
+    # =========================================================================
+    # REPORTE EN IMAGEN GENERADA CON COLUMNA DE INCERTIDUMBRE (300 DPI + PDF)
+    # =========================================================================
+    plt.rcParams.update({"font.family": "serif"})
+
+    fig, ax_tab = plt.subplots(figsize=(11, 4.5), dpi=150)
     ax_tab.axis("tight")
     ax_tab.axis("off")
 
-    # Estructura alineada con las exigencias de publicaciones indexadas
     tabla_data = [
-        ["Porosidad ($\\phi$)", f"{phi:.4f} $\\pm$ {p_err[0]:.4f}", "-"],
+        [
+            "Porosidad ($\\phi$)",
+            f"{phi:.4f} $\\pm$ {p_err[0]:.4f}",
+            "[-]",
+        ],
         [
             "Resistividad al flujo ($\\sigma$)",
-            f"{sigma:.1} $\\pm$ {p_err[1]:.1f}",
-            "N s / m$^4$",
+            f"{sigma:.1f} $\\pm$ {p_err[1]:.1f}",
+            "[$\\mathrm{N\\cdot s/m^4}$]",
         ],
         [
             "Tortuosidad ($\\alpha_\\infty$)",
             f"{alpha_inf:.4f} $\\pm$ {p_err[2]:.4f}",
-            "-",
+            "[-]",
         ],
         [
-            "Longitud característica viscosa ($\\Lambda_v$)",
+            "Long. característica viscosa ($\\Lambda_v$)",
             f"{Lambda_v * 1e6:.1f} $\\pm$ {p_err[3] * 1e6:.1f}",
-            "$\\mu$m",
+            "[$\\mu$m]",
         ],
         [
-            "Longitud característica térmica ($\\Lambda_t$)",
+            "Long. característica térmica ($\\Lambda_t$)",
             f"{Lambda_t * 1e6:.1f} $\\pm$ {p_err[4] * 1e6:.1f}",
-            "$\\mu$m",
+            "[$\\mu$m]",
         ],
     ]
     columnas = [
         "Parámetro JCA Caracterizado",
-        "Valor Experimental Optimizada ($\\pm \\sigma_{err}$)",
+        "Valor Experimental Optimizado ($\\pm \\sigma_{\\mathrm{err}}$)",
         "Unidad",
     ]
 
     table = ax_tab.table(
-        cellText=tabla_data, colLabels=columnas, loc="center", cellLoc="center"
+        cellText=tabla_data,
+        colLabels=columnas,
+        loc="center",
+        cellLoc="center",
+        colWidths=[0.44, 0.38, 0.18],
     )
     table.auto_set_font_size(False)
-    table.set_fontsize(10)
-    table.scale(1.1, 2.2)
+    table.set_fontsize(11.5)
+    table.scale(1.05, 2.1)
 
     for (row, col), cell in table.get_celld().items():
+        cell.set_edgecolor("#bdc3c7")
+        cell.set_linewidth(1.0)
         if row == 0:
-            cell.set_facecolor("#1f77b4")
-            cell.set_text_props(color="white", weight="bold")
+            cell.set_facecolor("#1f4e78")
+            cell.set_text_props(color="white", weight="bold", fontsize=12)
         else:
-            cell.set_facecolor("#f8f9fa" if row % 2 == 0 else "#ffffff")
+            cell.set_facecolor("#f4f6f7" if row % 2 == 0 else "#ffffff")
+            if col == 0:
+                cell.set_text_props(weight="bold")
 
-    plt.title(
+    ax_tab.set_title(
         "CARACTERIZACIÓN INVERSA EXPERIMENTAL: VALORES E INCERTIDUMBRES",
-        fontsize=11,
+        fontsize=13.5,
         fontweight="bold",
-        pad=12,
+        pad=14,
     )
+
     plt.tight_layout()
-    plt.savefig("vector_parametros_jca_experimental.png", dpi=200, bbox_inches="tight")
+    plt.savefig("vector_parametros_jca_experimental.png", dpi=300, bbox_inches="tight")
+    plt.savefig("vector_parametros_jca_experimental.pdf", bbox_inches="tight")
     plt.show()

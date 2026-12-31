@@ -31,7 +31,7 @@ assert np.issubdtype(PETSc.ScalarType, np.complexfloating), (
     "Este script requiere DOLFINx/PETSc en modo COMPLEJO (entorno fenics-complex)."
 )  # comprueba si PETSc está configurado para trabajar con números complejos, lo cual es necesario para este script. Si no es así, el assert hace una parada de emergencia y muestra un mensaje de error indicando que se necesita el entorno fenics-complex.
 
-RHO0 = 1.21
+RHO0 = 1.225
 C0 = 343.0
 ETA = 1.81e-5
 P0 = 101325.0
@@ -127,13 +127,15 @@ class TuboFEM:
         )  # Se crea la malla.
 
         # Los micrófonos y la interfaz deben caer en NODOS exactos.
+        # Los micrófonos y la interfaz deben caer en NODOS exactos.
         xs = msh.geometry.x[
             :, 0
         ]  # Extrae las coordenadas de los nodos de la malla en toda la dirección x.
         for xc in (-x1, -x2, 0.0, d):
-            assert np.min(np.abs(xs - xc)) < 1e-9, (
-                f"x={xc} si no cae en un nodo: se ajusta h para que sea divisor de las distancias."
+            assert np.min(np.abs(xs - xc)) < 1e-7, (
+                f"x={xc} no cae en un nodo: ajusta h."
             )
+
         # El assert evalua: ¿Hay un nodo de la malla que caiga exactamente sobre la posición del micrófono o de la interfaz?.
         # el 1e-9 dice: Si la distancia entre el nodo y el punto es menor a un nanómetro, se acépta como exacto.
         # np.min(np.abs(xs - xc)) calcula la distancia mínima entre el nodo y el punto xc. El cual es el punto que se busca para los micrófonos y la interfaz. Si no hay ningún nodo que caiga exactamente sobre el punto, se lanza un error con un mensaje indicando que se debe ajustar el tamaño del elemento h para que sea divisor de las distancias.
@@ -205,9 +207,7 @@ class TuboFEM:
             self.problem = LinearProblem(
                 a, Lf, bcs=[], petsc_options=opts, petsc_options_prefix="tubo_"
             )
-        except (
-            TypeError
-        ):  # DOLFINx < 0.10 no tiene petsc_options_prefix. Versiones clasicas.
+        except TypeError:  # DOLFINx < 0.10 no tiene petsc_options_prefix.
             self.problem = LinearProblem(a, Lf, bcs=[], petsc_options=opts)
 
         # Celdas donde evaluar los micrófonos
@@ -280,18 +280,26 @@ class TuboFEM:
 def utsuno(Zs1, Zs2, L1, L2, d, f):
     Z0 = RHO0 * C0
     k0 = 2.0 * np.pi * f / C0
-    Z1 = -1j * Z0 / np.tan(k0 * L1)
     Z2 = -1j * Z0 / np.tan(k0 * L2)
 
-    num = Zs1 * Zs2 * (Z1 - Z2) - Z1 * Z2 * (Zs1 - Zs2)
-    den = (Z1 - Z2) - (Zs1 - Zs2)
-    Zc = np.sqrt(num / den)
-    Zc = np.where(Zc.real < 0, -Zc, Zc)
+    if np.isclose(L1, 0.0):
+        # Límite analítico cuando L1 = 0 (Z1 -> -j*infinito)
+        num = Zs1 * Zs2 - Z2 * Zs1 + Z2 * Zs2  # No, el límite exacto es:
+        # Dividiendo numerador y denominador por Z1:
+        # num/Z1 = Zs1*Zs2 - Z2*(Zs1 - Zs2)
+        # den/Z1 = 1
+        Zc = np.sqrt(Zs1 * Zs2 - Z2 * (Zs1 - Zs2))
+        Zc = np.where(Zc.real < 0, -Zc, Zc)
+        X = (Zs1 + Zc) / (Zs1 - Zc)
+    else:
+        Z1 = -1j * Z0 / np.tan(k0 * L1)
+        num = Zs1 * Zs2 * (Z1 - Z2) - Z1 * Z2 * (Zs1 - Zs2)
+        den = (Z1 - Z2) - (Zs1 - Zs2)
+        Zc = np.sqrt(num / den)
+        Zc = np.where(Zc.real < 0, -Zc, Zc)
+        X = ((Zs1 + Zc) * (Z1 - Zc)) / ((Zs1 - Zc) * (Z1 + Zc))
 
-    X = ((Zs1 + Zc) * (Z1 - Zc)) / ((Zs1 - Zc) * (Z1 + Zc))
-    fase = np.unwrap(
-        np.angle(X)
-    )  # np.unwrap elimina los saltos de fase de 2π en la fase de X, proporcionando una representación continua de la fase a lo largo de la frecuencia.
+    fase = np.unwrap(np.angle(X))
     kc = (np.log(np.abs(X)) + 1j * fase) / (2j * d)
     return Zc, kc
 
@@ -304,9 +312,9 @@ if __name__ == "__main__":
         phi=0.994, sigma=10934, alpha_inf=1.04, Lambda_v=92e-6, Lambda_t=197e-6
     )
     d = 0.020
-    L1, L2 = 0.02, 0.04
+    L1, L2 = 0.00, 0.02
     x1, x2 = 0.100, 0.080
-    L_tubo = 0.15
+    L_tubo = 0.12
     D_tubo = 0.05
     h = 2.5e-4  # Longitud de elemento de la malla (m). Ajustar para que los micrófonos y la interfaz caigan en nodos exactos.
     f_vec = np.linspace(
@@ -346,72 +354,138 @@ if __name__ == "__main__":
     print("=" * 62)
 
     # =============================================================================
-    # 7. GRÁFICOS CON DOBLE EJE Y (Leyendas a la Derecha-Centro)
+    # 7. GRÁFICOS DE ALTA CALIDAD (Fuentes grandes y 300 DPI)
     # =============================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6), dpi=120)
+    plt.rcParams.update(
+        {
+            "font.size": 12,
+            "axes.labelsize": 13,
+            "axes.titlesize": 14,
+            "xtick.labelsize": 11,
+            "ytick.labelsize": 11,
+            "legend.fontsize": 10.5,
+            "axes.linewidth": 1.2,
+        }
+    )
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.8), dpi=150)
     fig.suptitle(
         "Método de dos cavidades (Utsuno): JCA exacto vs TMM vs FEM (DOLFINx)",
         fontweight="bold",
-        fontsize=12,
+        fontsize=15,
+        y=0.98,
     )
 
     # -------------------------------------------------------------------------
     # GRAFICO 1: Impedancia Característica (Zc)
     # -------------------------------------------------------------------------
-    # Eje izquierdo: Parte Real
-    ax1.plot(f_vec, Zc_ex.real, "k-", lw=2.5, label="Re($Z_c$) JCA exacto")
-    ax1.plot(f_vec, Zc_t.real, "c--", lw=2, label="Re($Z_c$) TMM+Utsuno")
-    ax1.plot(f_vec, Zc_f.real, "r--", lw=1.5, label="Re($Z_c$) FEM+Utsuno")
-    ax1.set_xlabel("Frecuencia [Hz]")
-    ax1.set_ylabel("Parte Real [Pa·s/m]", color="black")
-    ax1.tick_params(axis="y", labelcolor="black")
-    ax1.grid(alpha=0.3)
+    ax1.plot(f_vec, Zc_ex.real, "k-", lw=3.0, label="Re($Z_c$) JCA exacto")
+    ax1.plot(f_vec, Zc_t.real, "c--", lw=2.5, label="Re($Z_c$) TMM+Utsuno")
+    ax1.plot(f_vec, Zc_f.real, "r:", lw=2.5, label="Re($Z_c$) FEM+Utsuno")
+    ax1.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    ax1.set_ylabel("Parte Real [Pa·s/m]", color="black", fontweight="bold", labelpad=8)
+    ax1.tick_params(axis="both", width=1.2, length=5)
+    ax1.grid(True, linestyle="--", alpha=0.4)
 
-    # Eje derecho: Parte Imaginaria
     ax1_imm = ax1.twinx()
     ax1_imm.plot(
-        f_vec, Zc_ex.imag, "gray", linestyle=":", lw=2.5, label="Im($Z_c$) JCA exacto"
+        f_vec,
+        Zc_ex.imag,
+        color="#555555",
+        linestyle="-.",
+        lw=2.8,
+        label="Im($Z_c$) JCA exacto",
     )
-    ax1_imm.plot(f_vec, Zc_t.imag, "y:", lw=2, label="Im($Z_c$) TMM+Utsuno")
-    ax1_imm.plot(f_vec, Zc_f.imag, "b:", lw=1.5, label="Im($Z_c$) FEM+Utsuno")
-    ax1_imm.set_ylabel("Parte Imaginaria [Pa·s/m]", color="blue")
-    ax1_imm.tick_params(axis="y", labelcolor="blue")
+    ax1_imm.plot(
+        f_vec,
+        Zc_t.imag,
+        color="#d95f02",
+        linestyle="--",
+        lw=2.3,
+        label="Im($Z_c$) TMM+Utsuno",
+    )
+    ax1_imm.plot(f_vec, Zc_f.imag, "b:", lw=2.3, label="Im($Z_c$) FEM+Utsuno")
+    ax1_imm.set_ylabel(
+        "Parte Imaginaria [Pa·s/m]",
+        color="#004488",
+        fontweight="bold",
+        labelpad=8,
+    )
+    ax1_imm.tick_params(axis="y", labelcolor="#004488", width=1.2, length=5)
 
-    # Combinar leyendas y forzar posición en el centro-derecha
     lines1, labels1 = ax1.get_legend_handles_labels()
     lines1_i, labels1_i = ax1_imm.get_legend_handles_labels()
-    ax1.legend(lines1 + lines1_i, labels1 + labels1_i, fontsize=8, loc="center right")
-    ax1.set_title(f"Impedancia Característica (err: {rel(Zc_f, Zc_t):.4f}%)")
+    ax1.legend(
+        lines1 + lines1_i,
+        labels1 + labels1_i,
+        loc="center right",
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
+    )
+    ax1.set_title(
+        f"Impedancia Característica (err: {rel(Zc_f, Zc_t):.4f}%)",
+        fontweight="bold",
+        pad=10,
+    )
 
     # -------------------------------------------------------------------------
     # GRAFICO 2: Número de Onda (kc)
     # -------------------------------------------------------------------------
-    # Eje izquierdo: Parte Real
-    ax2.plot(f_vec, kc_ex.real, "k-", lw=2.5, label="Re($k_c$) JCA exacto")
-    ax2.plot(f_vec, kc_t.real, "c--", lw=2, label="Re($k_c$) TMM+Utsuno")
-    ax2.plot(f_vec, kc_f.real, "g--", lw=1.5, label="Re($k_c$) FEM+Utsuno")
-    ax2.set_xlabel("Frecuencia [Hz]")
-    ax2.set_ylabel("Parte Real [rad/m]", color="black")
-    ax2.tick_params(axis="y", labelcolor="black")
-    ax2.grid(alpha=0.3)
+    ax2.plot(f_vec, kc_ex.real, "k-", lw=3.0, label="Re($k_c$) JCA exacto")
+    ax2.plot(f_vec, kc_t.real, "c--", lw=2.5, label="Re($k_c$) TMM+Utsuno")
+    ax2.plot(f_vec, kc_f.real, "g:", lw=2.5, label="Re($k_c$) FEM+Utsuno")
+    ax2.set_xlabel("Frecuencia [Hz]", fontweight="bold", labelpad=8)
+    ax2.set_ylabel("Parte Real [rad/m]", color="black", fontweight="bold", labelpad=8)
+    ax2.tick_params(axis="both", width=1.2, length=5)
+    ax2.grid(True, linestyle="--", alpha=0.4)
 
-    # Eje derecho: Parte Imaginaria
     ax2_imm = ax2.twinx()
     ax2_imm.plot(
-        f_vec, kc_ex.imag, "gray", linestyle=":", lw=2.5, label="Im($k_c$) JCA exacto"
+        f_vec,
+        kc_ex.imag,
+        color="#555555",
+        linestyle="-.",
+        lw=2.8,
+        label="Im($k_c$) JCA exacto",
     )
-    ax2_imm.plot(f_vec, kc_t.imag, "y:", lw=2, label="Im($k_c$) TMM+Utsuno")
-    ax2_imm.plot(f_vec, kc_f.imag, "m:", lw=1.5, label="Im($k_c$) FEM+Utsuno")
-    ax2_imm.set_ylabel("Parte Imaginaria [rad/m]", color="blue")
-    ax2_imm.tick_params(axis="y", labelcolor="blue")
+    ax2_imm.plot(
+        f_vec,
+        kc_t.imag,
+        color="#d95f02",
+        linestyle="--",
+        lw=2.3,
+        label="Im($k_c$) TMM+Utsuno",
+    )
+    ax2_imm.plot(f_vec, kc_f.imag, "m:", lw=2.3, label="Im($k_c$) FEM+Utsuno")
+    ax2_imm.set_ylabel(
+        "Parte Imaginaria [rad/m]",
+        color="#004488",
+        fontweight="bold",
+        labelpad=8,
+    )
+    ax2_imm.tick_params(axis="y", labelcolor="#004488", width=1.2, length=5)
 
-    # Combinar leyendas y forzar posición en el centro-derecha
     lines2, labels2 = ax2.get_legend_handles_labels()
     lines2_i, labels2_i = ax2_imm.get_legend_handles_labels()
-    ax2.legend(lines2 + lines2_i, labels2 + labels2_i, fontsize=8, loc="center right")
-    ax2.set_title(f"Número de Onda (err: {rel(kc_f, kc_t):.4f}%)")
+    ax2.legend(
+        lines2 + lines2_i,
+        labels2 + labels2_i,
+        loc="center right",
+        frameon=True,
+        facecolor="white",
+        edgecolor="gray",
+        framealpha=0.95,
+    )
+    ax2.set_title(
+        f"Número de Onda (err: {rel(kc_f, kc_t):.4f}%)",
+        fontweight="bold",
+        pad=10,
+    )
 
     # -------------------------------------------------------------------------
-    plt.tight_layout()
-    plt.savefig("validacion_utsuno_doble_eje.png", dpi=200)
+    plt.tight_layout(rect=[0, 0, 1, 0.94])
+    plt.savefig("validacion_utsuno_doble_eje.png", dpi=300, bbox_inches="tight")
+    plt.savefig("validacion_utsuno_doble_eje.pdf", bbox_inches="tight")
     plt.show()

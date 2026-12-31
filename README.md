@@ -90,7 +90,7 @@ python Recu_parametros_FEM_JCA.py
 * **Curvas Intrínsecas Fusionadas (ventana sigmoidal en $f_{\text{cross}} = 800\text{ Hz}$, $\Delta f_{\text{blend}} = 100\text{ Hz}$ ):** Error relativo global de **$1{,}49 \times 10^{-7}\,\%$** en $Z_c(\omega)$ y **$1{,}45 \times 10^{-8}\,\%$** en $k_c(\omega)$.
 * **Recuperación Inversa en Gemelo Sintético (`L-BFGS-B` en $[0,1]^5$ ):** Recuperación de los cinco descriptores macroestructurales ( $\phi, \sigma_0, \alpha_\infty, \Lambda_v, \Lambda_t$ ) con errores relativos individuales entre **$1{,}54 \times 10^{-6}\,\%$** y **$1{,}37 \times 10^{-5}\,\%$**.
 
-*(Nota metodológica: los resultados anteriores corresponden a una verificación numérica determinista sin ruido sobre espuma Basotect G+. La proyección experimental hacia mezclas asfálticas porosas contempla una estrategia híbrida de doble diámetro de tubo, $D = 100\text{ mm}$ y $D = 50\text{ mm}$, espaciamiento intermicrófono múltiple y cavidades estrictamente positivas $L_1, L_2 > 0$).*
+$$(Nota metodológica: los resultados anteriores corresponden a una verificación numérica determinista sin ruido sobre espuma Basotect G+. La proyección experimental hacia mezclas asfálticas porosas contempla una estrategia híbrida de doble diámetro de tubo, $D = 100\text{ mm}$ y $D = 50\text{ mm}$, espaciamiento intermicrófono múltiple y cavidades estrictamente positivas $L_1, L_2 > 0$).$$
 
 ---
 
